@@ -205,6 +205,22 @@
     });
   }
 
+  /* 메인 '차종으로 찾기'에 자동 사례의 새 차종도 붙여요 */
+  function doCars(items) {
+    var box = d.querySelector('.cars');
+    if (!box) return;
+    var known = {};
+    box.querySelectorAll('a').forEach(function (a) { known[a.textContent.trim()] = 1; });
+    items.forEach(function (it) {
+      if (!it.brand || known[it.brand]) return;
+      known[it.brand] = 1;
+      var a = d.createElement('a');
+      a.href = up + 'cases.html?brand=' + encodeURIComponent(it.brand);
+      a.textContent = it.brand;
+      box.appendChild(a);
+    });
+  }
+
   fetch(up + 'data/auto.json', { cache: 'no-cache' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (j) {
@@ -212,6 +228,7 @@
       if (!items.length) return;
       doCases(items);
       doPosts(items);
+      doCars(items);
     })
     .catch(function () { /* 못 읽으면 지금 목록 그대로 */ });
 })();

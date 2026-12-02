@@ -279,16 +279,13 @@
       '<nav class="sstrip" aria-label="매장"><div class="wrap">' + X.stores.map(function (s, i) {
         return '<a href="stores/' + esc(s.id) + '.html"><i>' + pad2(i + 1) + '</i><span><b>' + esc(s.name) + '</b><small>' + esc(s.near) + '<br>' + esc(s.tel) + '</small></span><em aria-hidden="true">→</em></a>';
       }).join('') + '</div></nav>\n\n' +
-      '<section id="cases" class="sec-k"><div class="wrap">\n' +
-      '  <div class="sec-head">\n' +
-      '    <div><span class="eyebrow">수리 사례</span><h2 class="h2">대표 수리 사례</h2><p class="lead">' + esc(home.casesLead) + '</p></div>\n' +
-      '    <a class="btn line" href="cases.html">사례 전체 보기 →</a>\n' +
-      '  </div>\n' +
-      '  <div class="grid">' + cards(X.pick(home.featured), X, '') + '</div>\n' +
-      '  <div class="more m-only"><a class="btn line" href="cases.html">사례 전체 보기 →</a></div>\n' +
+      '<section id="blog"><div class="wrap">\n' +
       '  <div class="cars"><em>차종으로 찾기</em>' + X.brands.map(function (b) {
         return '<a href="cases.html?brand=' + encodeURIComponent(b) + '">' + esc(b) + '</a>';
       }).join('') + '</div>\n' +
+      '  <span class="eyebrow">블로그</span><h2 class="h2">블로그 새 글</h2><p class="lead">' + esc(home.blogLead) + '</p>\n' +
+      '  <div class="posts">' + posts(X.posts.slice(0, 8), X, '') + '</div>\n' +
+      '  <div class="blinks">' + blinks(X) + '</div>\n' +
       '</div></section>\n\n' +
       '<section id="services" class="sec-y"><div class="wrap">\n' +
       '  <span class="eyebrow">서비스</span><h2 class="h2">무엇을 하나요</h2>\n' +
@@ -310,10 +307,13 @@
           '</div>';
       }).join('') + '</div>\n' +
       '</div></section>\n\n' +
-      '<section id="blog"><div class="wrap">\n' +
-      '  <span class="eyebrow">블로그</span><h2 class="h2">블로그 새 글</h2><p class="lead">' + esc(home.blogLead) + '</p>\n' +
-      '  <div class="posts">' + posts(X.posts.slice(0, 8), X, '') + '</div>\n' +
-      '  <div class="blinks">' + blinks(X) + '</div>\n' +
+      '<section id="cases" class="sec-k"><div class="wrap">\n' +
+      '  <div class="sec-head">\n' +
+      '    <div><span class="eyebrow">수리 사례</span><h2 class="h2">대표 수리 사례</h2><p class="lead">' + esc(home.casesLead) + '</p></div>\n' +
+      '    <a class="btn line" href="cases.html">사례 전체 보기 →</a>\n' +
+      '  </div>\n' +
+      '  <div class="grid">' + cards(X.pick(home.featured), X, '') + '</div>\n' +
+      '  <div class="more m-only"><a class="btn line" href="cases.html">사례 전체 보기 →</a></div>\n' +
       '</div></section>\n\n' +
       '<section class="guides" id="guides"><div class="wrap">\n' +
       '  <span class="eyebrow">알아두기</span><h2 class="h2">고치기 전에 알아두기</h2>\n' +

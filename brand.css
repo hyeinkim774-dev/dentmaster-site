@@ -218,3 +218,7 @@ main p,main h1,main h2,main h3,main h4,main dd,.asklist li,.eyebrow,footer p,.sh
 .br-m,.br-pc{display:none}
 @media(max-width:760px){.br-m{display:inline}.sp-m{display:none}}
 @media(min-width:761px){.br-pc{display:inline}.sp-pc{display:none}}
+
+/* 메인: 차종으로 찾기를 블로그 새 글 위에 */
+#blog .cars{margin:0 0 64px}
+@media (max-width:720px){#blog .cars{margin:0 0 44px}}
