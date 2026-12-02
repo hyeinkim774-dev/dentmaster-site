@@ -201,7 +201,29 @@ def save_image(url, path):
         f.write(data)
 
 
+SUMMARY = []
+
+
+def note(line):
+    print(line)
+    SUMMARY.append(line)
+
+
+def write_summary():
+    path = os.environ.get('GITHUB_STEP_SUMMARY')
+    if path:
+        with open(path, 'a', encoding='utf-8') as f:
+            f.write('\n'.join(['### 네이버 블로그 새 글 확인', ''] + ['- ' + x for x in SUMMARY]) + '\n')
+
+
 def main():
+    try:
+        return run()
+    finally:
+        write_summary()
+
+
+def run():
     with open(AUTO, encoding='utf-8') as f:
         state = json.load(f)
     since = state.get('since') or '0000.00.00'
@@ -223,15 +245,15 @@ def main():
         try:
             items = read_feed(store)
         except Exception as e:
-            print('피드 실패', store, e)
+            note('%s: 피드를 읽지 못했어요 (%s)' % (BLOGS[store][1], e))
             continue
-        print(store, '피드 글', len(items))
+        note('%s: 피드 글 %d개, 최신 %s %s' % (BLOGS[store][1], len(items), items[0]['date'] if items else '-', items[0]['title'][:40] if items else ''))
         for it in items:
             if it['date'] < since or it['id'] in manual or it['id'] in have or it['id'] in skipped:
                 continue
             brand = brand_of(it['title'])
             if not is_case(it['title'], brand):
-                print('  정보성 글이라 뺌:', it['title'])
+                note('정보성 글이라 뺌: ' + it['title'])
                 skipped.add(it['id'])
                 changed = True
                 continue
@@ -239,14 +261,14 @@ def main():
             try:
                 save_image(cover_url(it), os.path.join(ROOT, img))
             except Exception as e:
-                print('  사진 실패(다음 시간에 다시):', it['id'], e)
+                note('사진을 못 받아서 다음 시간에 다시: %s (%s)' % (it['title'], e))
                 continue
             have[it['id']] = {
                 'id': it['id'], 'store': store, 'date': it['date'], 'brand': brand,
                 'title': it['title'], 'short': short_title(it['title']), 'work': work_of(it['title']),
                 'url': it['url'], 'img': img,
             }
-            print('  새 수리 글:', brand, it['title'])
+            note('새 수리 글 넣음: [%s] %s' % (brand, it['title']))
             changed = True
 
     # 관리자에서 직접 넣은 글은 자동 목록에서 빼요(사진 파일은 그대로 둬요)
@@ -256,7 +278,7 @@ def main():
             changed = True
 
     if not changed:
-        print('바뀐 것 없음')
+        note('새로 넣을 글 없음 (자동 글 %d개 유지)' % len(have))
         return
     items = sorted(have.values(), key=lambda x: (x['date'], x['id']), reverse=True)
     state['items'] = items
@@ -264,7 +286,7 @@ def main():
     with open(AUTO, 'w', encoding='utf-8') as f:
         json.dump(state, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    print('저장: 자동 글', len(items))
+    note('저장: 자동 글 %d개' % len(items))
 
 
 if __name__ == '__main__':
