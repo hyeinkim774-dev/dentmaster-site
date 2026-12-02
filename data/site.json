@@ -1,0 +1,629 @@
+{
+ "version": 1,
+ "site": {
+  "name": "덴트마스터",
+  "areas": "강남 · 서초 · 동탄",
+  "origin": "https://dentmaster.site",
+  "title": "덴트마스터 홈페이지 미리보기",
+  "year": "2026",
+  "hours": {
+   "week": "평일 9–19시",
+   "sat": "토 9–17시",
+   "off": "일요일 · 공휴일 휴무"
+  }
+ },
+ "home": {
+  "description": "덴트마스터 강남 · 서초 · 동탄. 덴트 복원 · 부분 판금도색 · 휠 복원, 교체보다 복원을 먼저 검토해요. 사진 두 장으로 먼저 상담하세요.",
+  "ogTitle": "덴트마스터 강남 · 서초 · 동탄 — 바꾸기 전에, 펴 볼 수 있는지부터",
+  "eyebrow": "덴트 · 판금도색 · 휠 복원",
+  "title": "교체 하기 전에,\n복원할 수 있는지 {m}먼저 봅니다. ",
+  "lead": "",
+  "heroCase": "macan",
+  "heroModel": "포르쉐 마칸",
+  "heroText": "본넷 깊은 눌림, {m}{pc}교체 없이 펴고 칠하기",
+  "featured": [
+   "macan",
+   "v90",
+   "spur",
+   "bmw420",
+   "wheel",
+   "gv80m"
+  ],
+  "casesLead": "매장 블로그에 올린 실제 수리 사진이에요.",
+  "blogLead": "세 매장 블로그에 올라온 글이에요."
+ },
+ "consult": {
+  "title": "사진 두 장이면, 먼저 봐 드려요",
+  "text": "다친 곳 가까이 한 장 · 차 전체 한 장",
+  "photoTitle": "어느 매장으로 사진을 보낼까요?",
+  "photoText": "다친 곳 가까이 한 장, 차 전체 한 장이면 돼요.",
+  "callTitle": "어느 매장에 전화할까요?",
+  "callText": ""
+ },
+ "stores": [
+  {
+   "id": "gangnam",
+   "name": "강남점",
+   "near": "강남 · 역삼 · 선릉 인근",
+   "address": "서울 강남구 선릉로69길 5-8",
+   "tel": "02-536-9119",
+   "mobile": "010-2725-9841",
+   "place": "751880027",
+   "blog": "https://blog.naver.com/dentmaster7",
+   "insta": "dentmaster_gangnam",
+   "headline": "벤츠 · BMW · 아우디는 물론, *포르쉐 · 마세라티 · 벤틀리* 오너가 소개로 찾는 곳",
+   "intro": "한 번 맡겨 본 분이 지인에게 권하는, 입소문으로 알려진 수입차 매장이에요.",
+   "seo": "강남 · 송파",
+   "cases": [
+    "macan",
+    "levante",
+    "spur",
+    "boxster",
+    "spurrear",
+    "ghibli"
+   ]
+  },
+  {
+   "id": "seocho",
+   "name": "서초점",
+   "near": "방배역 · 반포 인근",
+   "address": "서울 서초구 동광로 56-1 방배오피스텔",
+   "tel": "02-592-5280",
+   "mobile": "010-5766-9841",
+   "place": "1015284797",
+   "blog": "https://blog.naver.com/dentseocho",
+   "insta": "",
+   "headline": "반포 · 방배 생활권의 *수입차 전문점*",
+   "intro": "강남까지 나가지 않아도, 반포 · 방배 생활권 안에서 수입차를 맡길 수 있어요.",
+   "seo": "서초 · 반포 · 방배",
+   "cases": []
+  },
+  {
+   "id": "dongtan",
+   "name": "동탄점",
+   "near": "동탄구청 · 동탄여울공원 인근",
+   "address": "경기 화성시 동탄구\n동탄기흥로257번가길 36-3 1층",
+   "tel": "031-377-9117",
+   "mobile": "010-3907-9842",
+   "place": "2023031254",
+   "blog": "https://blog.naver.com/dent_dt",
+   "insta": "dentmaster_dongtan",
+   "headline": "젊은 신도시 동탄, 특히 *테슬라 수리*가 많은 곳",
+   "intro": "길에서 테슬라가 흔한 동탄이라, 모델Y · 모델3 범퍼 · 휀더 · 문짝 수리를 자주 맡아요.",
+   "seo": "동탄 · 기흥 · 용인",
+   "cases": [
+    "mygap",
+    "myfront",
+    "v90",
+    "explorer",
+    "gv80m",
+    "xc90"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "id": "gla",
+   "store": "gangnam",
+   "brand": "벤츠",
+   "date": "2026.10.26",
+   "title": "벤츠 GLA 문짝 꺾임, 새 문 안 샀어요",
+   "work": "운전석 앞문 · 판금도색",
+   "alt": "벤츠 GLA 문짝 꺾임",
+   "url": "https://blog.naver.com/dentmaster7/224454444610",
+   "before": "img/cases/gla_b.jpg",
+   "after": "img/cases/gla_a.jpg"
+  },
+  {
+   "id": "v90",
+   "store": "dongtan",
+   "brand": "볼보",
+   "date": "2026.10.14",
+   "title": "볼보 V90 옆면 긁힘·찌그러짐 복원",
+   "work": "조수석 측면 · 판금도색",
+   "alt": "볼보 V90 옆면 긁힘·찌그러짐 복원",
+   "url": "https://blog.naver.com/dent_dt/224441348674",
+   "before": "img/cases/v90_b.jpg",
+   "after": "img/cases/v90_a.jpg"
+  },
+  {
+   "id": "explorer",
+   "store": "dongtan",
+   "brand": "포드",
+   "date": "2026.10.12",
+   "title": "포드 익스플로러 뒷문 하단, 교체 없이 복원",
+   "work": "뒷문 · 판금도색 · 몰딩",
+   "alt": "포드 익스플로러 뒷문 하단",
+   "url": "https://blog.naver.com/dent_dt/224439003770",
+   "before": "img/cases/explorer_b.jpg",
+   "after": "img/cases/explorer_a.jpg"
+  },
+  {
+   "id": "gle",
+   "store": "gangnam",
+   "brand": "벤츠",
+   "date": "2026.10.07",
+   "title": "벤츠 GLE 범퍼 코너 긁힘, 교체 없이 도색",
+   "work": "앞범퍼 코너 · 부분 도색",
+   "alt": "벤츠 GLE 범퍼 코너 긁힘",
+   "url": "https://blog.naver.com/dentmaster7/224434246062",
+   "before": "img/cases/gle_b.jpg",
+   "after": "img/cases/gle_a.jpg"
+  },
+  {
+   "id": "gv80m",
+   "store": "dongtan",
+   "brand": "제네시스",
+   "date": "2026.10.06",
+   "title": "제네시스 GV80 무광 범퍼, 무광 그대로 복원",
+   "work": "앞범퍼 코너 · 무광 도색",
+   "alt": "제네시스 GV80 무광 범퍼",
+   "url": "https://blog.naver.com/dent_dt/224432892583",
+   "before": "img/cases/gv80m_b.jpg",
+   "after": "img/cases/gv80m_a.jpg"
+  },
+  {
+   "id": "jetta",
+   "store": "gangnam",
+   "brand": "폭스바겐",
+   "date": "2026.10.02",
+   "title": "폭스바겐 제타 양쪽 뒷문 찌그러짐 복원",
+   "work": "덴트 · 판금도색 나눠서",
+   "alt": "폭스바겐 제타 양쪽 뒷문 찌그러짐 복원",
+   "url": "https://blog.naver.com/dentmaster7/224429663542",
+   "before": "img/cases/jetta_b.jpg",
+   "after": "img/cases/jetta_a.jpg"
+  },
+  {
+   "id": "x5f",
+   "store": "gangnam",
+   "brand": "BMW",
+   "date": "2026.10.01",
+   "title": "BMW X5 범퍼 긁힘, 새 부품 안 샀어요",
+   "work": "앞범퍼 · 휠아치 · 보험수리",
+   "alt": "BMW X5 범퍼 긁힘",
+   "url": "https://blog.naver.com/dentmaster7/224428472118",
+   "before": "img/cases/x5f_b.jpg",
+   "after": "img/cases/x5f_a.jpg"
+  },
+  {
+   "id": "xc90",
+   "store": "dongtan",
+   "brand": "볼보",
+   "date": "2026.10.01",
+   "title": "볼보 XC90 범퍼 거미줄 크랙, 교체 없이 복원",
+   "work": "범퍼 · 떼어 내서 도색",
+   "alt": "볼보 XC90 범퍼 거미줄 크랙",
+   "url": "https://blog.naver.com/dent_dt/224427962102",
+   "before": "img/cases/xc90_b.jpg",
+   "after": "img/cases/xc90_a.jpg"
+  },
+  {
+   "id": "bmw420",
+   "store": "dongtan",
+   "brand": "BMW",
+   "date": "2026.09.29",
+   "title": "BMW 420d 앞범퍼 긁힘 복원",
+   "work": "앞범퍼 · 도색 · 몰딩",
+   "alt": "BMW 420d 앞범퍼 긁힘 복원",
+   "url": "https://blog.naver.com/dent_dt/224425991965",
+   "before": "img/cases/bmw420_b.jpg",
+   "after": "img/cases/bmw420_a.jpg"
+  },
+  {
+   "id": "macan",
+   "store": "gangnam",
+   "brand": "포르쉐",
+   "date": "2026.09.09",
+   "title": "포르쉐 마칸 본넷 눌림, 교체 없이 폈어요",
+   "work": "알루미늄 본넷 · 판금도색",
+   "alt": "포르쉐 마칸 본넷 눌림",
+   "url": "https://blog.naver.com/dentmaster7/224405120422",
+   "before": "img/cases/macan_b.jpg",
+   "after": "img/cases/macan_a.jpg"
+  },
+  {
+   "id": "mygap",
+   "store": "dongtan",
+   "brand": "테슬라",
+   "date": "2026.09.02",
+   "title": "테슬라 모델Y 범퍼 틈, 맞물리게 교정",
+   "work": "범퍼 떼어 내서 도색 · 틈 교정",
+   "alt": "테슬라 모델Y 범퍼 틈",
+   "url": "https://blog.naver.com/dent_dt/224398306631",
+   "before": "img/cases/mygap_b.jpg",
+   "after": "img/cases/mygap_a.jpg"
+  },
+  {
+   "id": "myfront",
+   "store": "dongtan",
+   "brand": "테슬라",
+   "date": "2026.08.21",
+   "title": "테슬라 모델Y 앞범퍼·휀더 긁힘 복원",
+   "work": "앞범퍼 · 휀더 · 도색",
+   "alt": "테슬라 모델Y 앞범퍼·휀더 긁힘 복원",
+   "url": "https://blog.naver.com/dent_dt/224385456078",
+   "before": "img/cases/myfront_b.jpg",
+   "after": "img/cases/myfront_a.jpg"
+  },
+  {
+   "id": "levante",
+   "store": "gangnam",
+   "brand": "마세라티",
+   "date": "2026.08.19",
+   "title": "마세라티 르반떼 블랙 범퍼 자국 복원",
+   "work": "뒷범퍼 · 떼어 내서 도색",
+   "alt": "마세라티 르반떼 블랙 범퍼 자국 복원",
+   "url": "https://blog.naver.com/dentmaster7/224382221122",
+   "before": "img/cases/levante_b.jpg",
+   "after": "img/cases/levante_a.jpg"
+  },
+  {
+   "id": "spur",
+   "store": "gangnam",
+   "brand": "벤틀리",
+   "date": "2026.06.27",
+   "title": "벤틀리 휀더 교환 판정, 칠 없이 살렸어요",
+   "work": "앞 휀더 · 덴트 복원 · 자차보험",
+   "alt": "벤틀리 휀더 교환 판정",
+   "url": "https://blog.naver.com/dentmaster7/224328826665",
+   "before": "img/cases/spur_b.jpg",
+   "after": "img/cases/spur_a.jpg"
+  },
+  {
+   "id": "boxster",
+   "store": "gangnam",
+   "brand": "포르쉐",
+   "date": "2026.06.24",
+   "title": "포르쉐 박스터 문, 교환 대신 펴서 이틀",
+   "work": "운전석 앞문 · 판금도색",
+   "alt": "포르쉐 박스터 문",
+   "url": "https://blog.naver.com/dentmaster7/224325624126",
+   "before": "img/cases/boxster_b.jpg",
+   "after": "img/cases/boxster_a.jpg"
+  },
+  {
+   "id": "spurrear",
+   "store": "gangnam",
+   "brand": "벤틀리",
+   "date": "2026.05.04",
+   "title": "벤틀리 뒤 휀더 절단 판정, 자르지 않고 복원",
+   "work": "뒤 휀더 · 판금도색",
+   "alt": "벤틀리 뒤 휀더 절단 판정",
+   "url": "https://blog.naver.com/dentmaster7/224274144130",
+   "before": "img/cases/spurrear_b.jpg",
+   "after": "img/cases/spurrear_a.jpg"
+  },
+  {
+   "id": "lime",
+   "store": "gangnam",
+   "brand": "제네시스",
+   "date": "2025.12.12",
+   "title": "지하주차장 석회물, 누가 고쳐 줄까요?",
+   "work": "GV80 지붕 · 광택 · 관리사무소 보험 접수",
+   "alt": "지하주차장 석회물",
+   "url": "https://blog.naver.com/dentmaster7/224107549937",
+   "before": "img/cases/lime_b.jpg",
+   "after": "img/cases/lime_a.jpg"
+  },
+  {
+   "id": "ghibli",
+   "store": "gangnam",
+   "brand": "마세라티",
+   "date": "2025.12.12",
+   "title": "마세라티 기블리 교환 판정, 안 바꾸고 이틀",
+   "work": "뒷문 · 뒤 휀더 · 사이드스텝",
+   "alt": "마세라티 기블리 교환 판정",
+   "url": "https://blog.naver.com/dentmaster7/224107108489",
+   "before": "img/cases/ghibli_b.jpg",
+   "after": "img/cases/ghibli_a.jpg"
+  },
+  {
+   "id": "wheel",
+   "store": "gangnam",
+   "brand": "포르쉐",
+   "date": "2025.12.08",
+   "title": "포르쉐 파나메라 휠 긁힘, 새 휠 안 샀어요",
+   "work": "휠 테두리 · 깎아서 복원",
+   "alt": "포르쉐 파나메라 휠 긁힘",
+   "url": "https://blog.naver.com/dentmaster7/224102150544",
+   "before": "img/cases/wheel_b.jpg",
+   "after": "img/cases/wheel_a.jpg"
+  }
+ ],
+ "posts": [
+  {
+   "id": "224482245912",
+   "store": "gangnam",
+   "date": "2026.11.18",
+   "title": "강남 아우디 Q5 뒷범퍼 코너 긁힘·찢김, 교체 없이 범퍼 복원 후 도장 | 역삼동",
+   "url": "https://blog.naver.com/dentmaster7/224482245912",
+   "img": "img/blog/224482245912.jpg"
+  },
+  {
+   "id": "224474270374",
+   "store": "seocho",
+   "date": "2026.11.18",
+   "title": "서초 벤츠 S580 돌빵 보험수리, 작은 스톤칩도 판금도색까지 해야 할까",
+   "url": "https://blog.naver.com/dentseocho/224474270374",
+   "img": "img/blog/224474270374.jpg"
+  },
+  {
+   "id": "224481657645",
+   "store": "dongtan",
+   "date": "2026.11.18",
+   "title": "벤츠 GLA 앞범퍼 양쪽 모서리 긁힘·들뜸, 교체 없이 범퍼 도장과 하단 무광 플라스틱 복원 | 동탄호수공원 주차장 경계석",
+   "url": "https://blog.naver.com/dent_dt/224481657645",
+   "img": "img/blog/224481657645.jpg"
+  },
+  {
+   "id": "224475855809",
+   "store": "gangnam",
+   "date": "2026.11.16",
+   "title": "BMW 528i 조수석 옆면 긁힘, 보험 판금도색으로 복원했습니다 | 개포동",
+   "url": "https://blog.naver.com/dentmaster7/224475855809",
+   "img": "img/blog/224475855809.jpg"
+  },
+  {
+   "id": "224473350942",
+   "store": "seocho",
+   "date": "2026.11.16",
+   "title": "서초 포르쉐 카이엔 뒷문 판금도색, 들뜬 휠아치 가니쉬는 왜 떼어 냈을까",
+   "url": "https://blog.naver.com/dentseocho/224473350942",
+   "img": "img/blog/224473350942.jpg"
+  },
+  {
+   "id": "224473351940",
+   "store": "gangnam",
+   "date": "2026.11.13",
+   "title": "강남 랜드로버 디펜더 앞도어 찍힘, 원래 도장 그대로 덴트 복원 | 잠실동",
+   "url": "https://blog.naver.com/dentmaster7/224473351940",
+   "img": "img/blog/224473351940.jpg"
+  },
+  {
+   "id": "224473349592",
+   "store": "seocho",
+   "date": "2026.11.13",
+   "title": "서초 닛산 알티마 앞범퍼·휀더 판금도색, 긁힌 헤드라이트도 교체해야 할까",
+   "url": "https://blog.naver.com/dentseocho/224473349592",
+   "img": "img/blog/224473349592.jpg"
+  },
+  {
+   "id": "224475998079",
+   "store": "dongtan",
+   "date": "2026.11.13",
+   "title": "동탄 덴트 견적, 업체마다 다른 이유와 맡기기 전 확인할 4가지 | 제네시스 G70 뒤휀더 덴트 사례",
+   "url": "https://blog.naver.com/dent_dt/224475998079",
+   "img": "img/blog/224475998079.jpg"
+  },
+  {
+   "id": "224472837002",
+   "store": "gangnam",
+   "date": "2026.11.11",
+   "title": "강남 마이바흐 GLS 앞범퍼 긁힘, 교체 없이 판금도색하고 1일 만에 출고 | 신천동",
+   "url": "https://blog.naver.com/dentmaster7/224472837002",
+   "img": "img/blog/224472837002.jpg"
+  },
+  {
+   "id": "224471655150",
+   "store": "gangnam",
+   "date": "2026.11.10",
+   "title": "강남 포르쉐 카이엔 뒷도어 긁힘·찍힘, 교체 없이 뒷도어 한 판만 복원 | 개포동",
+   "url": "https://blog.naver.com/dentmaster7/224471655150",
+   "img": "img/blog/224471655150.jpg"
+  },
+  {
+   "id": "224459041631",
+   "store": "seocho",
+   "date": "2026.11.03",
+   "title": "서초 포르쉐 카이엔 후도어 긁힘 판금도색, 검게 번진 자국은 광택으로 지워질까",
+   "url": "https://blog.naver.com/dentseocho/224459041631",
+   "img": "img/blog/224459041631.jpg"
+  },
+  {
+   "id": "224459197711",
+   "store": "dongtan",
+   "date": "2026.11.03",
+   "title": "동탄 판금도색 벤츠 E300 조수석 뒷문·뒤휀더 찌그러짐, 깨진 사이드미러 프레임은 새 부품으로",
+   "url": "https://blog.naver.com/dent_dt/224459197711",
+   "img": "img/blog/224459197711.jpg"
+  },
+  {
+   "id": "224459035125",
+   "store": "seocho",
+   "date": "2026.11.02",
+   "title": "서초 벤츠 CLS 400d 후도어·후휀더 판금도색, 두 판이 만나는 자리가 함께 눌렸다면",
+   "url": "https://blog.naver.com/dentseocho/224459035125",
+   "img": "img/blog/224459035125.jpg"
+  },
+  {
+   "id": "224459181227",
+   "store": "dongtan",
+   "date": "2026.11.02",
+   "title": "동탄 판금도색 아우디 A6 45 TDI 앞범퍼·전휀더 쓸림, 범퍼는 한 판 통째로 도색",
+   "url": "https://blog.naver.com/dent_dt/224459181227",
+   "img": "img/blog/224459181227.jpg"
+  },
+  {
+   "id": "224456896081",
+   "store": "gangnam",
+   "date": "2026.10.30",
+   "title": "강남 BMW X5 조수석 후도어 긁힘, 휠아치 가니쉬까지 두 부품만 판금도색 | 삼성동",
+   "url": "https://blog.naver.com/dentmaster7/224456896081",
+   "img": "img/blog/224456896081.jpg"
+  },
+  {
+   "id": "224459048935",
+   "store": "seocho",
+   "date": "2026.10.30",
+   "title": "서초 테슬라 모델X 후도어 찌그러짐 판금도색, 크게 눌린 문짝도 교체 없이 살릴 수 있을까",
+   "url": "https://blog.naver.com/dentseocho/224459048935",
+   "img": "img/blog/224459048935.jpg"
+  },
+  {
+   "id": "224459233378",
+   "store": "dongtan",
+   "date": "2026.10.30",
+   "title": "동탄 판금도색 테슬라 모델3 신형 운전석 뒷문·뒤휀더 긁힘, 두 판에 걸친 손상 복원",
+   "url": "https://blog.naver.com/dent_dt/224459233378",
+   "img": "img/blog/224459233378.jpg"
+  },
+  {
+   "id": "224456888954",
+   "store": "gangnam",
+   "date": "2026.10.29",
+   "title": "강남 벤츠 C200 본넷 찌그러짐, 칠하지 않고 덴트로 3시간 만에 복원 | 도곡동",
+   "url": "https://blog.naver.com/dentmaster7/224456888954",
+   "img": "img/blog/224456888954.jpg"
+  },
+  {
+   "id": "224456952386",
+   "store": "dongtan",
+   "date": "2026.10.29",
+   "title": "동탄 판금도색 테슬라 모델Y 주니퍼 앞범퍼 모서리 긁힘, 휠아치 가니쉬는 새 부품으로",
+   "url": "https://blog.naver.com/dent_dt/224456952386",
+   "img": "img/blog/224456952386.jpg"
+  },
+  {
+   "id": "224456486171",
+   "store": "seocho",
+   "date": "2026.10.28",
+   "title": "서초 아우디 A6 앞범퍼 긁힘 판금도색, 쓸린 헤드라이트는 바꿔야 할까",
+   "url": "https://blog.naver.com/dentseocho/224456486171",
+   "img": "img/blog/224456486171.jpg"
+  },
+  {
+   "id": "224456946402",
+   "store": "dongtan",
+   "date": "2026.10.28",
+   "title": "동탄 판금도색 지프 체로키 조수석 측면 긁힘, 휠아치 몰딩만 새 부품으로",
+   "url": "https://blog.naver.com/dent_dt/224456946402",
+   "img": "img/blog/224456946402.jpg"
+  },
+  {
+   "id": "224454428281",
+   "store": "seocho",
+   "date": "2026.10.27",
+   "title": "서초 포르쉐 마칸 후도어 찌그러짐, 덴트로 될까 판금도색일까",
+   "url": "https://blog.naver.com/dentseocho/224454428281",
+   "img": "img/blog/224454428281.jpg"
+  },
+  {
+   "id": "224454444610",
+   "store": "gangnam",
+   "date": "2026.10.26",
+   "title": "강남 벤츠 GLA200d 앞도어 꺾임 교체 없이 원래 도어 살린 판금도색 | 개포동",
+   "url": "https://blog.naver.com/dentmaster7/224454444610",
+   "img": "img/blog/224454444610.jpg"
+  },
+  {
+   "id": "224451260043",
+   "store": "dongtan",
+   "date": "2026.10.26",
+   "title": "동탄 판금도색 BMW X5 본넷 찌그러짐 떼어 내고 칠한 이유",
+   "url": "https://blog.naver.com/dent_dt/224451260043",
+   "img": "img/blog/224451260043.jpg"
+  }
+ ],
+ "services": [
+  {
+   "title": "덴트 복원",
+   "text": "칠 없이 눌린 곳만 펴고,{m}원래 도장을 그대로 지켜요."
+  },
+  {
+   "title": "부분 판금도색",
+   "text": "펴기 어려운 곳만 골라 칠하고 {m}색은 차 색 번호로 맞춰요."
+  },
+  {
+   "title": "휠 복원",
+   "text": "긁힌 휠 테두리를 깎아서 되살려요."
+  },
+  {
+   "title": "보험 · 배상 사고",
+   "text": "주차장 낙하물 · 석회물처럼 {m}배상이 얽힌 사고도 처리 순서를 안내해 드려요."
+  },
+  {
+   "title": "PPF · 신차패키지",
+   "text": "새 차 도장을 보호 필름(PPF)으로 감싸고, {m}출고 때 필요한 작업을 상담해요."
+  },
+  {
+   "title": "디테일링",
+   "text": "세정과 광택으로 차 상태에 맞춰 관리해요."
+  }
+ ],
+ "guides": [
+  {
+   "tag": "덴트 vs 판금도색",
+   "title": "칠을 해야 할까, 펴기만 하면 될까?",
+   "text": "칠이 갈라졌는지가 첫 번째 기준이에요.",
+   "url": "https://blog.naver.com/dentmaster7/224429663542"
+  },
+  {
+   "tag": "배상 사고",
+   "title": "지하주차장 석회물, 누가 고쳐 줄까요?",
+   "text": "누수 원인과 아파트 보험, 기록에 따라 달라져요.",
+   "url": "https://blog.naver.com/dentmaster7/224107549937"
+  },
+  {
+   "tag": "알루미늄 차체",
+   "title": "알루미늄 본넷도 펼 수 있을까요?",
+   "text": "갈라지지 않은 눌림이라면 먼저 검토해 볼 만해요.",
+   "url": "https://blog.naver.com/dentmaster7/224405120422"
+  }
+ ],
+ "b2b": {
+  "title": "법인 · 전시장 차량\n덴트마스터가 관리해요",
+  "lead": "차량이 여러 곳에 흩어져 있어도 괜찮아요. 강남 · 서초 · 동탄 세 지점 중 가까운 곳에서 맡아, 여러 대 관리를 한결 쉽게 해 드려요.",
+  "pageLead": "전시장, 렌터카, 법인 차량처럼 \n여러 대를 운영하는 업체라면 덴트마스터에 맡겨주세요.\n\n강남 · 서초 · 동탄 세 지점에서, 차가 있는 곳 \n가까이에서 편하게 관리해 드려요.",
+  "pageDescription": "수입차 전시장, 렌터카 · 리스, 법인 차량, 중고차 상사를 위한 덴트마스터 기업 제휴 안내. 사진으로 먼저 판단하고 강남 · 서초 · 동탄 매장에서 진행합니다.",
+  "who": [
+   "수입차 전시장 · 딜러",
+   "렌터카 · 리스",
+   "법인 차량",
+   "중고차 상사",
+   "광택 · PPF 매장",
+   "아파트 · 건물 관리"
+  ],
+  "points": [
+   {
+    "title": "출고 · 반납 전에 빠르게",
+    "text": "전시차나 렌터카는 하루만 못 써도 손해죠. 출고 · 반납 일정에 맞춰 작업 날짜를 먼저 잡아 드려요."
+   },
+   {
+    "title": "판매 전 상품화까지",
+    "text": "문콕 · 눌림 · 휠 긁힘을 원래 도장을 살려 복원해서, 중고차와 전시차의 상품 가치를 지켜요."
+   },
+   {
+    "title": "세 지점에서 나눠 관리",
+    "text": "강남 · 서초 · 동탄 중 차가 있는 곳과 가까운 지점에서 맡고, 여러 대도 지점끼리 나눠 진행해요."
+   }
+  ],
+  "processLead": "처음 한 번 담당자를 정해 두면, 그다음부터는 어느 지점이든 연락 한 번이면 돼요.",
+  "steps": [
+   {
+    "title": "문의",
+    "text": "가까운 매장에 전화나 문자로 업체명과 차량 대수를 알려 주세요."
+   },
+   {
+    "title": "사진으로 먼저 판단",
+    "text": "부위별 사진을 보내 주시면 가능 여부와 작업 범위를 먼저 안내해요."
+   },
+   {
+    "title": "입고 · 작업",
+    "text": "일정을 맞춰 입고하고, 작업 전후 사진을 남겨 드려요."
+   },
+   {
+    "title": "정산",
+    "text": "정산 방식은 업체 상황에 맞춰 상의해서 정해요."
+   }
+  ],
+  "ask": [
+   "업체명과 담당자 연락처",
+   "월 평균 차량 대수와 주요 차종",
+   "주로 생기는 손상 (문콕 · 눌림 · 우박 등)",
+   "차량이 있는 위치 (가까운 매장 선택용)"
+  ],
+  "callBtn": "전화 문의",
+  "photoBtn": "문자 문의"
+ }
+}
