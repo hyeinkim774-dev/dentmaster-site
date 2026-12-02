@@ -210,6 +210,8 @@ def note(line):
 
 
 def write_summary():
+    if os.environ.get('GITHUB_ACTIONS'):  # 실행 화면 'Annotations' 에 한 줄로 보여요(로그인 없이도)
+        print('::notice title=네이버 새 글 확인::' + ' ／ '.join(SUMMARY).replace('%', '%25').replace('\n', ' '))
     path = os.environ.get('GITHUB_STEP_SUMMARY')
     if path:
         with open(path, 'a', encoding='utf-8') as f:
