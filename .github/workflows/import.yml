@@ -1,0 +1,30 @@
+name: import-from-netlify
+on:
+  push:
+    paths: ['.github/import-list.txt', '.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download site files
+        run: |
+          set -e
+          fail=0
+          while read -r src dst; do
+            [ -z "$src" ] && continue
+            mkdir -p "$(dirname "$dst")"
+            code=$(curl -sL -o "$dst" -w '%{http_code}' "https://dentmaster.site$src")
+            echo "$code $src -> $dst"
+            [ "$code" = "200" ] || fail=1
+          done < .github/import-list.txt
+          echo "fail=$fail"
+          git rm -q .github/import-list.txt .github/workflows/import.yml
+          git config user.name "dentmaster-bot"
+          git config user.email "dentmaster-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Netlify 사이트 파일 가져오기 (dentmaster.site 원본)"
+          git push
+          exit $fail
