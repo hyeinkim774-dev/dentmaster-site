@@ -1,75 +1,98 @@
-/* dentmaster.site 관리자 저장: 바뀐 파일만 Netlify에 올려요.
-   관리자 화면(admin.js)이 쓰는 저장 함수(publish)를 Netlify용으로 바꿔 끼워요. */
+/* dentmaster.site 관리자 저장: 바뀐 파일만 GitHub 저장소(hyeinkim774-dev/dentmaster-site)에 올려요.
+   올리면 GitHub Pages 가 1분 안팎으로 홈페이지에 반영해요(요금 없음).
+   관리자 화면(admin.js)이 쓰는 저장 함수(publish)를 GitHub용으로 바꿔 끼워요. */
 (function () {
-  var API = 'https://api.netlify.com/api/v1';
-  var KEY = 'dmNetlifyToken';
-  var SITE = location.hostname;
+  var OWNER = 'hyeinkim774-dev', REPO = 'dentmaster-site', BRANCH = 'main';
+  var API = 'https://api.github.com';
+  var KEY = 'dmGithubToken';
 
   function getToken() {
     try { return sessionStorage.getItem(KEY) || ''; } catch (e) { return ''; }
   }
   function setToken(t) { try { sessionStorage.setItem(KEY, t); } catch (e) {} }
-  try { localStorage.removeItem(KEY); } catch (e) {}  /* 예전 방식으로 남은 키는 지워요 */
+  try { localStorage.removeItem(KEY); } catch (e) {}
   function fail(code, message) { var e = new Error(message || code); e.code = code; return e; }
 
-  async function api(method, path, body, raw) {
-    var token = getToken();
+  async function api(method, path, body, soft) {
     var res;
     try {
       res = await fetch(API + path, {
         method: method,
-        headers: Object.assign({ Authorization: 'Bearer ' + token }, raw ? { 'Content-Type': 'application/octet-stream' } : body ? { 'Content-Type': 'application/json' } : {}),
-        body: raw ? body : body ? JSON.stringify(body) : undefined
+        cache: 'no-store',
+        headers: Object.assign({ Authorization: 'Bearer ' + getToken(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+          body ? { 'Content-Type': 'application/json' } : {}),
+        body: body ? JSON.stringify(body) : undefined
       });
     } catch (e) { throw fail('upstream_error'); }
-    if (res.status === 401 || res.status === 403) { try { sessionStorage.removeItem(KEY); } catch (e) {} throw fail('bad_token'); }
-    if (res.status === 404) throw fail('no_site');
+    if (soft && !res.ok) return null;
+    if (res.status === 401) { try { sessionStorage.removeItem(KEY); } catch (e) {} throw fail('bad_token'); }
+    if (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0') throw fail('rate_limited');
+    if (res.status === 403 || res.status === 404) throw fail('no_site');
+    if (res.status === 409 || res.status === 422) throw fail('conflict', 'GitHub ' + res.status);
     if (res.status === 429) throw fail('rate_limited');
-    if (!res.ok) throw fail('upstream_error', 'Netlify ' + res.status);
+    if (!res.ok) throw fail('upstream_error', 'GitHub ' + res.status);
     var txt = await res.text();
     return txt ? JSON.parse(txt) : null;
   }
+  var R = '/repos/' + OWNER + '/' + REPO;
 
-  async function sha1(bytes) {
-    var h = new Uint8Array(await crypto.subtle.digest('SHA-1', bytes));
-    return Array.prototype.map.call(h, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  function b64bytes(u) {
+    var s = '', CH = 0x8000;
+    for (var i = 0; i < u.length; i += CH) s += String.fromCharCode.apply(null, u.subarray(i, i + CH));
+    return btoa(s);
   }
-  function encPath(p) { return p.split('/').map(encodeURIComponent).join('/'); }
 
-  async function currentFiles() {
-    var all = {}, page = 1;
-    while (true) {
-      var list = await api('GET', '/sites/' + SITE + '/files?per_page=500&page=' + page);
-      list.forEach(function (f) { all[f.path] = f.sha; });
-      if (list.length < 500) break;
-      page++;
+  /* 파일 여러 개를 커밋 하나로 올려요. 그사이 자동 반영(블로그 새 글)이 먼저 올라가 있으면 그 위에 다시 얹어요. */
+  async function commitOnce(files, blobs) {
+    var ref = await api('GET', R + '/git/ref/heads/' + BRANCH);
+    var head = ref.object.sha;
+    var base = await api('GET', R + '/git/commits/' + head);
+    var tree = Object.keys(files).map(function (p) {
+      return { path: p, mode: '100644', type: 'blob', sha: files[p] === null ? null : blobs[p] };
+    });
+    var t;
+    try { t = await api('POST', R + '/git/trees', { base_tree: base.tree.sha, tree: tree }); }
+    catch (e) {
+      /* 지우려는 파일이 이미 없으면 GitHub 가 거절해요 → 지우기는 빼고 다시 */
+      var keep = tree.filter(function (x) { return x.sha !== null; });
+      if (e.code !== 'conflict' || keep.length === tree.length) throw e;
+      t = await api('POST', R + '/git/trees', { base_tree: base.tree.sha, tree: keep });
     }
-    return all;
+    var names = Object.keys(files);
+    var msg = '관리자 저장: ' + names.slice(0, 3).join(', ') + (names.length > 3 ? ' 외 ' + (names.length - 3) + '개' : '');
+    var c = await api('POST', R + '/git/commits', { message: msg, tree: t.sha, parents: [head] });
+    await api('PATCH', R + '/git/refs/heads/' + BRANCH, { sha: c.sha, force: false });
+    return c.sha;
+  }
+
+  async function waitPages(sha) {
+    /* GitHub Pages 반영을 최대 2분 기다려요. 확인할 권한이 없으면 그냥 넘어가요. */
+    for (var k = 0; k < 40; k++) {
+      await new Promise(function (r) { setTimeout(r, 3000); });
+      var b = await api('GET', R + '/pages/builds/latest', null, true);
+      if (!b) return;
+      if (b.commit === sha && b.status === 'built') return;
+      if (b.commit === sha && b.status === 'errored') throw fail('upstream_error', 'Pages build error');
+    }
   }
 
   async function publish(files) {
     if (!getToken()) throw fail('bad_token');
-    var manifest = await currentFiles(), bodies = {};
-    var paths = Object.keys(files);
+    var blobs = {}, paths = Object.keys(files);
     for (var i = 0; i < paths.length; i++) {
-      var p = paths[i], key = '/' + p, v = files[p];
-      if (v === null) { delete manifest[key]; continue; }
+      var v = files[paths[i]];
+      if (v === null) continue;
       var bytes = typeof v === 'string' ? new TextEncoder().encode(v) : new Uint8Array(await v.arrayBuffer());
-      manifest[key] = await sha1(bytes);
-      bodies[key] = bytes;
+      var bl = await api('POST', R + '/git/blobs', { content: b64bytes(bytes), encoding: 'base64' });
+      blobs[paths[i]] = bl.sha;
     }
-    var d = await api('POST', '/sites/' + SITE + '/deploys', { files: manifest });
-    var need = d.required || [];
-    var keys = Object.keys(bodies);
-    for (var j = 0; j < keys.length; j++) {
-      if (need.indexOf(manifest[keys[j]]) >= 0) await api('PUT', '/deploys/' + d.id + '/files' + encPath(keys[j]), bodies[keys[j]], true);
+    var sha, last;
+    for (var n = 0; n < 4; n++) {
+      try { sha = await commitOnce(files, blobs); break; }
+      catch (e) { last = e; if (e.code !== 'conflict') throw e; await new Promise(function (r) { setTimeout(r, 1500); }); }
     }
-    for (var k = 0; k < 40; k++) {
-      var st = await api('GET', '/deploys/' + d.id);
-      if (st.state === 'ready') return;
-      if (st.state === 'error') throw fail('upstream_error', st.error_message || 'deploy error');
-      await new Promise(function (r) { setTimeout(r, 1500); });
-    }
+    if (!sha) throw last;
+    await waitPages(sha);
   }
 
   window.claude = {
@@ -147,9 +170,9 @@
 
   function setupView(again) {
     var app = view('<form novalidate><h1>' + (again ? '아이디 · 비밀번호 새로 정하기' : '처음 한 번만 설정해요') + '</h1>' +
-      '<p>앞으로 들어올 때 쓸 아이디와 비밀번호를 정해 주세요. 확인을 위해 Netlify 접속 키(토큰)도 한 번 넣어 주세요.</p>' +
+      '<p>앞으로 들어올 때 쓸 아이디와 비밀번호를 정해 주세요. GitHub 접속 키(토큰)도 한 번 넣어 주세요. 키는 아이디·비밀번호로 잠가서 저장돼요.</p>' +
       field('id', '아이디', 'text', 'username') + field('pw', '비밀번호 (10자 이상)', 'password', 'new-password') +
-      field('pw2', '비밀번호 한 번 더', 'password', 'new-password') + field('tk', 'Netlify 접속 키 (토큰)', 'password', 'off') +
+      field('pw2', '비밀번호 한 번 더', 'password', 'new-password') + field('tk', 'GitHub 접속 키 (토큰)', 'password', 'off') +
       '<div class="err" role="alert"></div><button type="submit">저장하고 들어가기</button>' +
       (again ? '<button class="lnk" type="button" data-back>돌아가기</button>' : '') + '</form>');
     var f = app.querySelector('form'), err = app.querySelector('.err'), btn = f.querySelector('[type=submit]');
@@ -161,21 +184,35 @@
       if (id.length < 3) { err.textContent = '아이디는 3자 이상으로 정해 주세요.'; return; }
       if (pw.length < 10) { err.textContent = '비밀번호는 10자 이상으로 정해 주세요.'; return; }
       if (pw !== f.pw2.value) { err.textContent = '두 비밀번호가 서로 달라요.'; return; }
-      if (!tk) { err.textContent = 'Netlify 접속 키를 넣어 주세요.'; return; }
+      if (!tk) { err.textContent = 'GitHub 접속 키를 넣어 주세요.'; return; }
       btn.disabled = true; btn.textContent = '저장하는 중… (1분 정도 걸려요)';
       setToken(tk);
       try {
-        await api('GET', '/sites/' + SITE);
+        var rp = await api('GET', R);
+        if (!rp.permissions || !rp.permissions.push) throw fail('no_site');
         await publish(Object.fromEntries([[KEYFILE, await lock(id, pw, tk)]]));
         start();
       } catch (x) {
         try { sessionStorage.removeItem(KEY); } catch (e2) {}
-        err.textContent = x.code === 'bad_token' ? '접속 키가 맞지 않아요. Netlify에서 다시 확인해 주세요.'
-          : x.code === 'no_site' ? '이 사이트를 그 접속 키로 찾을 수 없어요.' : '저장하지 못했어요. 잠시 뒤 다시 해 주세요.';
+        err.textContent = x.code === 'bad_token' ? '접속 키가 맞지 않아요. GitHub에서 다시 확인해 주세요.'
+          : x.code === 'no_site' ? '그 접속 키로는 dentmaster-site 저장소에 저장할 수 없어요. 키 권한(Contents: Read and write)을 확인해 주세요.' : '저장하지 못했어요. 잠시 뒤 다시 해 주세요.';
         btn.disabled = false; btn.textContent = '저장하고 들어가기';
       }
     };
   }
+
+  /* 관리자 화면은 홈페이지 내용(data/site.json)을 GitHub 저장소에서 바로 읽어요.
+     GitHub Pages 는 파일을 최대 10분 캐시해서, 방금 저장한 내용이 늦게 보일 수 있기 때문이에요. */
+  var origFetch = window.fetch.bind(window);
+  window.fetch = function (u, o) {
+    if (typeof u === 'string' && u.split('?')[0] === 'data/site.json' && getToken()) {
+      return origFetch(API + R + '/contents/data/site.json?ref=' + BRANCH + '&t=' + Date.now(), {
+        cache: 'no-store',
+        headers: { Authorization: 'Bearer ' + getToken(), Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' }
+      }).then(function (r) { return r.ok ? r : origFetch(u, o); }, function () { return origFetch(u, o); });
+    }
+    return origFetch(u, o);
+  };
 
   function start() {
     var app = document.getElementById('app');

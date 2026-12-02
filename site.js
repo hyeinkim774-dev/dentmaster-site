@@ -119,4 +119,96 @@
     apply(true);
   });
   apply(false);
+  window.dmCasesApply = function () { apply(false); };  /* 자동 사례가 들어온 뒤 다시 걸러요 */
+})();
+
+/* 네이버 블로그 새 수리 글 자동 반영
+   GitHub 가 한 시간마다 data/auto.json 과 img/auto/ 를 고쳐 둬요(scripts/naver_sync.py).
+   - 수리 사례(/cases): 날짜 순서에 맞춰 대표 사진 1장짜리 카드로 넣어요. 새 차종이면 필터 버튼도 생겨요.
+   - 블로그 새 글 목록(메인 · 매장 페이지 · 서초점 사례 안내): 날짜순으로 끼워 넣고 원래 개수만큼만 보여요.
+   - 관리자에서 같은 글을 넣으면(같은 글 번호) 자동 카드는 빠져요. */
+(function () {
+  var d = document;
+  var up = /\/stores\/[^\/]*$/.test(location.pathname) ? '../' : '';
+  var STORE = { gangnam: '강남점', seocho: '서초점', dongtan: '동탄점' };
+  var here = (location.pathname.match(/\/stores\/([a-z]+)/) || [])[1] || '';
+  var list = d.getElementById('case-list');
+  var boxes = d.querySelectorAll('.posts');
+  if (!list && !boxes.length) return;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function idOf(a) { var m = (a.getAttribute('href') || '').match(/\/(\d{9,})/); return m ? m[1] : ''; }
+  function dateIn(el) { var m = (el.textContent || '').match(/(\d{4})\.(\d{2})\.(\d{2})/); return m ? m[0] : ''; }
+  function later(a, b) { return a.date !== b.date ? (a.date > b.date ? -1 : 1) : (a.i - b.i); }  /* 같은 날이면 새 글 먼저, 나머지는 원래 순서 */
+
+  var st = d.createElement('style');
+  st.textContent = '.card .ph.one{grid-template-columns:1fr}.card .ph.one img{object-position:center}';
+  d.head.appendChild(st);
+
+  function caseCard(it) {
+    return '<a class="card auto" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-store="' + esc(it.store) + '" data-brand="' + esc(it.brand) + '">\n' +
+      '  <div class="ph one"><div><img src="' + up + esc(it.img) + '" width="720" height="450" loading="lazy" alt="' + esc(it.short) + '"></div></div>\n' +
+      '  <div class="bd"><div class="meta"><span class="st">' + esc(STORE[it.store] || '') + '</span>' + esc(it.brand) + ' · ' + esc(it.date) + '</div><h3>' + esc(it.short) + '</h3>' +
+      (it.work ? '<p>' + esc(it.work) + '</p>' : '') + '</div>\n</a>';
+  }
+  function postCard(it) {
+    return '<a class="post auto" href="' + esc(it.url) + '" target="_blank" rel="noopener"><div class="th"><img src="' + up + esc(it.img) + '" width="640" height="480" loading="lazy" alt=""></div>' +
+      '<div class="bd"><div class="meta"><span class="st">' + esc(STORE[it.store] || '') + '</span>' + esc(it.date) + '</div><h3>' + esc(it.title) + '</h3></div></a>';
+  }
+
+  function doCases(items) {
+    if (!list) return;
+    var have = {};
+    list.querySelectorAll('a[href]').forEach(function (a) { var i = idOf(a); if (i) have[i] = 1; });
+    var all0 = 0;
+    var all = Array.prototype.map.call(list.querySelectorAll(':scope > a'), function (a) { return { date: dateIn(a.querySelector('.meta') || a), id: idOf(a), el: a, i: all0++ }; });
+    var add = items.filter(function (it) { return !have[it.id]; });
+    if (!add.length) return;
+    add.forEach(function (it) {
+      var tmp = d.createElement('div'); tmp.innerHTML = caseCard(it);
+      all.push({ date: it.date, id: it.id, el: tmp.firstElementChild, i: -1 });
+    });
+    all.sort(later);
+    all.forEach(function (x) { list.appendChild(x.el); });
+    /* 필터에 없는 차종이면 버튼 추가 */
+    var grp = d.querySelector('[data-f="brand"]') && d.querySelector('[data-f="brand"]').parentNode;
+    if (grp) {
+      var known = {};
+      grp.querySelectorAll('[data-f="brand"]').forEach(function (b) { known[b.getAttribute('data-v')] = 1; });
+      add.forEach(function (it) {
+        if (!it.brand || known[it.brand]) return;
+        known[it.brand] = 1;
+        var b = d.createElement('button');
+        b.type = 'button'; b.setAttribute('data-f', 'brand'); b.setAttribute('data-v', it.brand); b.setAttribute('aria-pressed', 'false');
+        b.textContent = it.brand;
+        grp.appendChild(b);
+      });
+    }
+    if (window.dmCasesApply) window.dmCasesApply();
+  }
+
+  function doPosts(items) {
+    boxes.forEach(function (box) {
+      var only = here || (box.closest('[data-for]') ? box.closest('[data-for]').getAttribute('data-for') : '');
+      var mine = items.filter(function (it) { return !only || it.store === only; });
+      var k = 0, cur = Array.prototype.map.call(box.querySelectorAll(':scope > a.post'), function (a) { return { date: dateIn(a.querySelector('.meta') || a), id: idOf(a), el: a, i: k++ }; });
+      var have = {}; cur.forEach(function (x) { have[x.id] = 1; });
+      var add = mine.filter(function (it) { return !have[it.id]; });
+      if (!add.length) return;
+      var max = cur.length || 8;
+      add.forEach(function (it) { var t = d.createElement('div'); t.innerHTML = postCard(it); cur.push({ date: it.date, id: it.id, el: t.firstElementChild, i: -1 }); });
+      cur.sort(later);
+      cur.forEach(function (x, i) { if (i < max) box.appendChild(x.el); else if (x.el.parentNode) x.el.parentNode.removeChild(x.el); });
+    });
+  }
+
+  fetch(up + 'data/auto.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var items = (j && j.items) || [];
+      if (!items.length) return;
+      doCases(items);
+      doPosts(items);
+    })
+    .catch(function () { /* 못 읽으면 지금 목록 그대로 */ });
 })();
