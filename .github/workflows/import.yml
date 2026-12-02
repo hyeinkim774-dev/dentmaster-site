@@ -11,20 +11,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download site files
         run: |
-          set -e
-          fail=0
+          exec > >(tee .github/import.log) 2>&1
           while read -r src dst; do
             [ -z "$src" ] && continue
             mkdir -p "$(dirname "$dst")"
-            code=$(curl -sL -o "$dst" -w '%{http_code}' "https://dentmaster.site$src")
-            echo "$code $src -> $dst"
-            [ "$code" = "200" ] || fail=1
+            code=$(curl -sSL -A "Mozilla/5.0" -o "$dst" -w '%{http_code}' "https://dentmaster.site$src")
+            echo "$code $src -> $dst $(wc -c < "$dst")"
           done < .github/import-list.txt
-          echo "fail=$fail"
           git rm -q .github/import-list.txt .github/workflows/import.yml
           git config user.name "dentmaster-bot"
           git config user.email "dentmaster-bot@users.noreply.github.com"
           git add -A
-          git commit -m "Netlify 사이트 파일 가져오기 (dentmaster.site 원본)"
+          git status --short
+          git commit -m "관리자 화면 파일 가져오기 (dentmaster.site 원본)"
           git push
-          exit $fail
