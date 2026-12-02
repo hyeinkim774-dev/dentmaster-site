@@ -1,7 +1,7 @@
 name: 네이버 블로그 새 글 반영
 on:
   schedule:
-    - cron: '17 * * * *'   # 한 시간마다(매시 17분)
+    - cron: '0 9 * * *'    # 하루 한 번, 한국 시간 저녁 6시(GitHub 시간은 UTC라 9시)
   workflow_dispatch:        # Actions 화면에서 지금 바로 돌리기
   push:                     # 확인 코드를 고치면 한 번 바로 돌려요
     branches: [main]

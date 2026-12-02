@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """네이버 블로그 3곳의 새 수리 글을 data/auto.json 과 img/auto/ 에 넣어요.
 
-GitHub Actions 가 한 시간마다 실행해요(.github/workflows/naver-sync.yml).
+GitHub Actions 가 하루 한 번(저녁 6시) 실행해요(.github/workflows/naver-sync.yml).
 - 피드: rss.blog.naver.com/<블로그>.xml
 - 수리 글만 넣어요. 정보성 글(제목에 차종이 없거나 '3가지'·'차이'·'방법' 같은 표현)은 빼요.
   다만 제목에 '사례'가 있으면 수리 글로 봐요.
