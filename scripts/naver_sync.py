@@ -87,7 +87,7 @@ INFO_WORDS = r'\d\s*가지|차이|방법|이유와|정리|확인할|체크|비�
 
 
 def http(url, binary=False):
-    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9'})
+    req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9', 'Referer': 'https://m.blog.naver.com/'})
     with urllib.request.urlopen(req, timeout=30) as r:
         data = r.read()
     return data if binary else data.decode('utf-8', 'replace')
@@ -180,10 +180,38 @@ def cover_url(item):
     return item['thumb']
 
 
-def save_image(url, path):
+def image_candidates(url):
     url = url.replace('http://', 'https://')
-    url = re.sub(r'([?&])type=[^&]*', r'\1type=w966', url) if 'pstatic.net' in url else url
-    data = http(url, binary=True)
+    out = []
+    if 'pstatic.net' in url:
+        base = url.split('?')[0]
+        for t in ('w966', 'w800', 'w773'):
+            out.append(base + '?type=' + t)
+        out += [url, base]
+        if '//blogthumb.pstatic.net' in base:  # 썸네일 서버 대신 원본 서버
+            out.append(base.replace('//blogthumb.pstatic.net', '//postfiles.pstatic.net') + '?type=w966')
+    else:
+        out.append(url)
+    seen, res = set(), []
+    for u in out:
+        if u not in seen:
+            seen.add(u)
+            res.append(u)
+    return res
+
+
+def save_image(url, path):
+    data, last = None, None
+    for u in image_candidates(url):
+        try:
+            data = http(u, binary=True)
+            if len(data) >= 1000:
+                break
+        except Exception as e:
+            last = e
+            data = None
+    if data is None:
+        raise ValueError('%s → %s' % (url[:100], last or '사진 없음'))
     if len(data) < 1000:
         raise ValueError('사진이 너무 작아요')
     try:  # 너무 크면 줄여요(Pillow 가 있을 때만)
