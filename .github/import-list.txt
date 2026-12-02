@@ -1,0 +1,2 @@
+/admin.js admin.js
+/img/logo.svg img/logo.svg
