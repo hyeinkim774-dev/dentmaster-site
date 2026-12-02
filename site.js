@@ -124,7 +124,7 @@
 
 /* 네이버 블로그 새 수리 글 자동 반영
    GitHub 가 한 시간마다 data/auto.json 과 img/auto/ 를 고쳐 둬요(scripts/naver_sync.py).
-   - 수리 사례(/cases): 날짜 순서에 맞춰 대표 사진 1장짜리 카드로 넣어요. 새 차종이면 필터 버튼도 생겨요.
+   - 수리 사례(/cases): 날짜 순서에 맞춰 넣어요. 전·후 사진 짝이 있으면 두 장, 없으면 대표 사진 1장. 새 차종이면 필터 버튼도 생겨요.
    - 블로그 새 글 목록(메인 · 매장 페이지 · 서초점 사례 안내): 날짜순으로 끼워 넣고 원래 개수만큼만 보여요.
    - 관리자에서 같은 글을 넣으면(같은 글 번호) 자동 카드는 빠져요. */
 (function () {
@@ -147,7 +147,10 @@
 
   function caseCard(it) {
     return '<a class="card auto" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-store="' + esc(it.store) + '" data-brand="' + esc(it.brand) + '">\n' +
-      '  <div class="ph one"><div><img src="' + up + esc(it.img) + '" width="720" height="450" loading="lazy" alt="' + esc(it.short) + '"></div></div>\n' +
+      (it.before && it.after
+        ? '  <div class="ph"><div><img src="' + up + esc(it.before) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 전"><span class="tag">수리 전</span></div>' +
+          '<div><img src="' + up + esc(it.after) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 후"><span class="tag a">수리 후</span></div></div>\n'
+        : '  <div class="ph one"><div><img src="' + up + esc(it.img) + '" width="720" height="450" loading="lazy" alt="' + esc(it.short) + '"></div></div>\n') +
       '  <div class="bd"><div class="meta"><span class="st">' + esc(STORE[it.store] || '') + '</span>' + esc(it.brand) + ' · ' + esc(it.date) + '</div><h3>' + esc(it.short) + '</h3>' +
       (it.work ? '<p>' + esc(it.work) + '</p>' : '') + '</div>\n</a>';
   }

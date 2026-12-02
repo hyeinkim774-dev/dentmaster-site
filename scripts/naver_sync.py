@@ -5,7 +5,9 @@ GitHub Actions 가 한 시간마다 실행해요(.github/workflows/naver-sync.ym
 - 피드: rss.blog.naver.com/<블로그>.xml
 - 수리 글만 넣어요. 정보성 글(제목에 차종이 없거나 '3가지'·'차이'·'방법' 같은 표현)은 빼요.
   다만 제목에 '사례'가 있으면 수리 글로 봐요.
-- 사진은 글의 대표 사진(og:image) 한 장을 img/auto/<글번호>.jpg 로 받아 둬요.
+- 사진은 글의 대표 사진(og:image)을 img/auto/<글번호>.jpg 로 받아 둬요(블로그 새 글 목록용).
+- 수리 사례 카드용으로 수리 전 · 수리 후 사진 한 쌍을 찾아 <글번호>_b.jpg · _a.jpg 로 받아요
+  (scripts/pair_photos.py). 확실한 짝이 없으면 대표 사진 1장으로 보여요.
 - data/auto.json 의 since 날짜부터 올라온 글만 봐요. 관리자에서 직접 넣은 글(site.json)은 빼요.
 """
 import email.utils
@@ -200,6 +202,35 @@ def image_candidates(url):
     return res
 
 
+def post_page(item):
+    return http('https://m.blog.naver.com/PostView.naver?blogId=%s&logNo=%s' % (item['blog'], item['id']))
+
+
+def add_pair(entry, blog):
+    """수리 전·후 사진 한 쌍을 찾아 img/auto/<번호>_b.jpg · _a.jpg 로 받아요. 못 찾으면 그대로(대표 사진 1장)."""
+    entry['pairTried'] = True
+    try:
+        from pair_photos import pick_pair
+        r = pick_pair(post_page({'blog': blog, 'id': entry['id']}))
+    except Exception as e:
+        note('전후 사진 찾기 실패: %s (%s)' % (entry['title'], e))
+        entry.pop('pairTried', None)  # 다음 시간에 다시
+        return
+    if not r:
+        note('전후 짝이 확실하지 않아 대표 사진 1장으로: ' + entry['title'])
+        return
+    try:
+        b, a = 'img/auto/%s_b.jpg' % entry['id'], 'img/auto/%s_a.jpg' % entry['id']
+        save_image(r['before'], os.path.join(ROOT, b))
+        save_image(r['after'], os.path.join(ROOT, a))
+    except Exception as e:
+        note('전후 사진 받기 실패(다음 시간에 다시): %s (%s)' % (entry['title'], e))
+        entry.pop('pairTried', None)
+        return
+    entry['before'], entry['after'] = b, a
+    note('전후 사진 넣음(%s): %s' % (r['how'], entry['title']))
+
+
 def save_image(url, path):
     data, last = None, None
     for u in image_candidates(url):
@@ -299,7 +330,14 @@ def run():
                 'url': it['url'], 'img': img,
             }
             note('새 수리 글 넣음: [%s] %s' % (brand, it['title']))
+            add_pair(have[it['id']], it['blog'])
             changed = True
+
+    # 전후 짝을 아직 안 찾아본 자동 글은 찾아봐요(한 번에 최대 20개)
+    blog_of = {k: v[0] for k, v in BLOGS.items()}
+    for x in [x for x in have.values() if not x.get('pairTried')][:20]:
+        add_pair(x, blog_of[x['store']])
+        changed = True
 
     # 관리자에서 직접 넣은 글은 자동 목록에서 빼요(사진 파일은 그대로 둬요)
     for i in list(have):

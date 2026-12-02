@@ -5,7 +5,7 @@ on:
   workflow_dispatch:        # Actions 화면에서 지금 바로 돌리기
   push:                     # 확인 코드를 고치면 한 번 바로 돌려요
     branches: [main]
-    paths: ['scripts/naver_sync.py', '.github/workflows/naver-sync.yml']
+    paths: ['scripts/naver_sync.py', 'scripts/pair_photos.py', '.github/workflows/naver-sync.yml']
 permissions:
   contents: write
 concurrency:
