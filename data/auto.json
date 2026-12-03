@@ -6,6 +6,34 @@
  ],
  "items": [
   {
+   "id": "224501574281",
+   "store": "dongtan",
+   "date": "2026.12.03",
+   "brand": "테슬라",
+   "title": "동탄 외형복원 테슬라 모델3 판금도색, 조수석 뒤휀더 긁힘 복원 후기",
+   "short": "외형복원 테슬라 모델3 판금도색, 조수석 뒤휀더 긁힘 복원 후기",
+   "work": "판금도색",
+   "url": "https://blog.naver.com/dent_dt/224501574281",
+   "img": "img/auto/224501574281.jpg",
+   "pairTried": true,
+   "before": "img/auto/224501574281_b.jpg",
+   "after": "img/auto/224501574281_a.jpg"
+  },
+  {
+   "id": "224501559206",
+   "store": "seocho",
+   "date": "2026.12.03",
+   "brand": "벤츠",
+   "title": "벤츠 GLB 조수석 도어 긁힘, 앞뒤 도어 2판 도색 복원 후기｜서초 수입차 외형복원",
+   "short": "벤츠 GLB 조수석 도어 긁힘, 앞뒤 도어 2판 도색 복원 후기｜서초 수입차 외형복원",
+   "work": "판금도색",
+   "url": "https://blog.naver.com/dentseocho/224501559206",
+   "img": "img/auto/224501559206.jpg",
+   "pairTried": true,
+   "before": "img/auto/224501559206_b.jpg",
+   "after": "img/auto/224501559206_a.jpg"
+  },
+  {
    "id": "224501400204",
    "store": "seocho",
    "date": "2026.12.02",
