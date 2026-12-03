@@ -205,6 +205,21 @@
     });
   }
 
+  /* 메인 '대표 수리 사례': 전·후 사진이 있는 새 수리 글을 날짜순으로 앞에 넣고, 원래 개수(6개)만 보여요 */
+  function doFeatured(items) {
+    var grid = d.querySelector('#cases .grid');
+    if (!grid) return;
+    var k = 0, cur = Array.prototype.map.call(grid.querySelectorAll(':scope > a.card'), function (a) { return { date: dateIn(a.querySelector('.meta') || a), id: idOf(a), el: a, i: k++ }; });
+    var max = cur.length || 6;
+    var have = {}; cur.forEach(function (x) { have[x.id] = 1; });
+    items.filter(function (it) { return it.before && it.after && !have[it.id]; }).forEach(function (it) {
+      var t = d.createElement('div'); t.innerHTML = caseCard(it);
+      cur.push({ date: it.date, id: it.id, el: t.firstElementChild, i: -1 });
+    });
+    cur.sort(later);
+    cur.forEach(function (x, i) { if (i < max) grid.appendChild(x.el); else if (x.el.parentNode) x.el.parentNode.removeChild(x.el); });
+  }
+
   /* 메인 '차종으로 찾기'에 자동 사례의 새 차종도 붙여요 */
   function doCars(items) {
     var box = d.querySelector('.cars');
@@ -229,6 +244,7 @@
       doCases(items);
       doPosts(items);
       doCars(items);
+      doFeatured(items);
     })
     .catch(function () { /* 못 읽으면 지금 목록 그대로 */ });
 })();
