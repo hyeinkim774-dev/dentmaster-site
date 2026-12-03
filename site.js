@@ -205,8 +205,8 @@
     });
   }
 
-  /* 메인 '대표 수리 사례': 전·후 사진이 있는 새 수리 글을 날짜순으로 앞에 넣고, 원래 개수(6개)만 보여요 */
-  function doFeatured(items) {
+  /* 메인 '대표 수리 사례': 고정 글(auto.json featuredPin) 먼저, 그다음 전·후 사진이 있는 새 수리 글을 날짜순으로. 원래 개수(6개)만 보여요 */
+  function doFeatured(items, pins) {
     var grid = d.querySelector('#cases .grid');
     if (!grid) return;
     var k = 0, cur = Array.prototype.map.call(grid.querySelectorAll(':scope > a.card'), function (a) { return { date: dateIn(a.querySelector('.meta') || a), id: idOf(a), el: a, i: k++ }; });
@@ -216,7 +216,19 @@
       var t = d.createElement('div'); t.innerHTML = caseCard(it);
       cur.push({ date: it.date, id: it.id, el: t.firstElementChild, i: -1 });
     });
-    cur.sort(later);
+    /* 고정 글(featuredPin)은 맨 앞. 자동 글이면 카드로 만들고, 관리자 사례면 cases 목록에 있는 것만 */
+    pins.forEach(function (pid) {
+      if (have[pid] || cur.some(function (x) { return x.id === pid; })) return;
+      var it = items.filter(function (x) { return x.id === pid; })[0];
+      if (!it) return;
+      var t = d.createElement('div'); t.innerHTML = caseCard(it);
+      cur.push({ date: it.date, id: it.id, el: t.firstElementChild, i: -1 });
+    });
+    cur.sort(function (a, b) {
+      var pa = pins.indexOf(a.id), pb = pins.indexOf(b.id);
+      if (pa !== pb) return (pa < 0 ? 1e9 : pa) - (pb < 0 ? 1e9 : pb);
+      return later(a, b);
+    });
     cur.forEach(function (x, i) { if (i < max) grid.appendChild(x.el); else if (x.el.parentNode) x.el.parentNode.removeChild(x.el); });
   }
 
@@ -244,7 +256,7 @@
       doCases(items);
       doPosts(items);
       doCars(items);
-      doFeatured(items);
+      doFeatured(items, (j && j.featuredPin) || []);
     })
     .catch(function () { /* 못 읽으면 지금 목록 그대로 */ });
 })();
