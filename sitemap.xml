@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 구글 · 네이버에 홈페이지 페이지 목록을 알려 주는 파일이에요. 매장을 새로 만들면 여기에도 한 줄 추가해 주세요. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://dentmaster.site/</loc></url>
+  <url><loc>https://dentmaster.site/stores/gangnam</loc></url>
+  <url><loc>https://dentmaster.site/stores/seocho</loc></url>
+  <url><loc>https://dentmaster.site/stores/dongtan</loc></url>
+  <url><loc>https://dentmaster.site/cases</loc></url>
+  <url><loc>https://dentmaster.site/business</loc></url>
+</urlset>
