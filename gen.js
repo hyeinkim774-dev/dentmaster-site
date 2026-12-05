@@ -407,6 +407,17 @@
     if (spec.length) ld.openingHoursSpecification = spec;
     ld.sameAs = same;
     ld.parentOrganization = { '@type': 'Organization', name: n, url: o };
+    if (s.about) ld.description = flat(s.about);
+    /* 매장 소개 · 자주 묻는 질문 · 주차: site.json 매장 항목에 about · faq · parking 이 있을 때만 보여요 */
+    var aboutSec = s.about ? '<section class="about-s"><div class="wrap">\n' +
+      '  <div class="eyebrow">매장 소개</div><h2 class="h2">' + esc(full) + ' 소개</h2>\n' +
+      '  <p class="lead">' + esc(flat(s.about)) + '</p>\n' +
+      '</div></section>\n\n' : '';
+    var faqs = (s.faq || []).filter(function (f) { return f && f.q && f.a; });
+    var faqSec = faqs.length ? '<section class="faq-s"><div class="wrap">\n' +
+      '  <div class="eyebrow">자주 묻는 질문</div><h2 class="h2">' + esc(s.name) + ' 자주 묻는 질문</h2>\n' +
+      '  <dl class="faq">' + faqs.map(function (f) { return '<dt>' + esc(f.q) + '</dt><dd>' + esc(f.a) + '</dd>'; }).join('') + '</dl>\n' +
+      '</div></section>\n\n' : '';
     var mine = X.pick(s.cases).filter(function (c) { return c.store === s.id; });
     var casesSec = mine.length ? '<section style="padding-top:24px"><div class="wrap">\n' +
       '  <div class="sec-head"><div><div class="eyebrow">수리 사례</div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기 →</a></div>\n' +
@@ -425,7 +436,7 @@
       '  <p>' + esc(s.address) + '<br>전화 ' + esc(s.tel) + ' · 휴대폰 ' + esc(s.mobile) + '</p>\n' +
       '  <div class="cta"><a class="btn pri" href="tel:' + t + '">' + IC.tel + esc(s.tel) + '</a><a class="btn ghost" href="' + m + '">' + IC.cam + '문자로 사진</a>' +
       '<a class="btn ghost" href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">' + IC.pin + '길찾기</a></div>\n' +
-      '</div></div>\n\n' +
+      '</div></div>\n\n' + aboutSec +
       '<section class="tight"><div class="wrap info">\n' +
       '  <div class="box"><h2>매장 정보</h2>\n' +
       '    <dl class="dl">\n' +
@@ -434,7 +445,7 @@
       '      <dt>휴대폰</dt><dd><a href="tel:' + digits(s.mobile) + '">' + esc(s.mobile) + '</a> · <a class="sms" href="' + m + '">문자로 사진 상담</a></dd>\n' +
       '      <dt>영업시간</dt><dd>' + esc(X.hoursOpen) + '</dd>\n' +
       '      <dt>휴무</dt><dd>' + esc(h.off) + '</dd>\n' +
-      '      \n' +
+      (s.parking ? '      <dt>주차</dt><dd>' + esc(s.parking) + '</dd>\n' : '      \n') +
       '    </dl>\n' +
       '  </div>\n' +
       '  <div class="box"><h2>바로가기</h2>\n' +
@@ -449,7 +460,7 @@
       '</div></section>\n\n' +
       casesSec + '\n' +
       '<section class="blog"><div class="wrap">\n' +
-      '  <div class="sec-head"><div><div class="eyebrow">블로그</div><h2 class="h2">블로그 새 글</h2></div>' + blogBtn + '</div>\n' +
+      '  <div class="sec-head"><div><div class="eyebrow">블로그</div><h2 class="h2">' + esc(s.name) + (mine.length ? ' 최근 수리 기록' : ' 최근 수리 사례') + '</h2></div>' + blogBtn + '</div>\n' +
       '  <div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id; }).slice(0, 8), X, '../') + '</div>\n' +
       (blogBtn ? '  <div class="more m-only">' + blogBtn + '</div>\n' : '') +
       '</div></section>\n\n' +
@@ -458,7 +469,7 @@
       '  <div class="others' + (others.length <= 2 ? ' two' : '') + '">' + others.map(function (x) {
         return '<a href="' + esc(x.id) + '.html"><small>' + esc(n) + '</small><b>' + esc(x.name) + '</b><span>' + esc(x.near) + '</span></a>';
       }).join('') + '</div>\n' +
-      '</div></section>\n\n' +
+      '</div></section>\n\n' + faqSec +
       consult(X, '<a class="btn" href="' + m + '">' + esc(s.name) + ro(s.name) + ' 사진 보내기 →</a>') +
       '</main>\n' +
       bottom(X, '../', '<a href="tel:' + t + '">' + IC.tel + '전화</a><a class="k" href="' + m + '">' + IC.cam + '문자로 사진 보내기</a>') +

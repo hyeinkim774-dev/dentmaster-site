@@ -467,3 +467,16 @@ footer .f-bt{display:block;margin-top:40px;padding-top:20px;border-top:1px solid
   .sheet .nm,.sheet .sa{flex-basis:100%}
   .sheet .sa a{flex:1;height:46px}
 }
+
+/* 매장 페이지 · 매장 소개 · 자주 묻는 질문 (매장 항목에 about · faq 가 있을 때만 나와요). 색은 brand.css에서 정해요 */
+.about-s{padding:72px 0 0}
+.about-s .lead{max-width:760px;line-height:1.75}
+.faq{max-width:760px;margin-top:28px;border-top:2px solid currentColor}
+.faq dt{padding-top:22px;font-size:17px;font-weight:800;line-height:1.5}
+.faq dt:before{content:"Q. "}
+.faq dd{margin:8px 0 0;padding-bottom:22px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.7}
+@media (max-width:760px){
+  .about-s{padding-top:40px}
+  .faq dt{font-size:16px}
+  .faq dd{font-size:15px}
+}
