@@ -115,7 +115,7 @@ body{background:var(--bg);color:var(--tx)}
 .sub{background:var(--bg);border-bottom:1px solid var(--ln)}
 .box{background:var(--bg2);border-top:1px solid var(--ln);color:var(--tx)}
 .dl dt,.links a small{color:var(--sub)}
-.dl a.sms{color:var(--ink)}
+.dl a.sms{color:var(--tx)}
 .links a{border-color:var(--ln)}
 .links a:hover{background:var(--bg);color:var(--y)}
 .filters button{border:1px solid #4A4A50;color:var(--tx)}
@@ -222,3 +222,11 @@ main p,main h1,main h2,main h3,main h4,main dd,.asklist li,.eyebrow,footer p,.sh
 /* 메인: 차종으로 찾기를 블로그 새 글 위에 */
 #blog .cars{margin:0 0 64px}
 @media (max-width:720px){#blog .cars{margin:0 0 44px}}
+
+/* 매장 페이지 · 매장 소개 · 자주 묻는 질문 */
+.about-s,.faq-s { background:var(--bg);color:var(--tx) }
+.faq-s { border-top:1px solid var(--ln) }
+.about-s .lead { color:#D9D9DD }
+.faq { border-top-color:var(--tx) }
+.faq dt:before { color:var(--logo) }
+.faq dd { color:var(--sub);border-bottom-color:var(--ln) }

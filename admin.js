@@ -315,6 +315,8 @@
       field({ label: '휴대폰 (사진 문자 받는 번호)', bind: b + 'mobile', value: s.mobile, type: 'tel', mode: 'tel' }) + '</div>' +
       field({ label: '한 줄 소개', bind: b + 'headline', value: s.headline, rows: 2, hint: '매장 페이지 맨 위 큰 글씨예요. 강조할 곳을 *별표*로 감싸면 <em>노란 글씨</em>가 돼요' }) +
       field({ label: '소개 문장', bind: b + 'intro', value: s.intro, rows: 3 }) +
+      field({ label: '매장 소개 글', bind: b + 'about', value: s.about, rows: 4, opt: true, hint: '매장 페이지의 「매장 소개」 칸에 들어가요. 비워 두면 그 칸이 안 보여요' }) +
+      field({ label: '주차 안내', bind: b + 'parking', value: s.parking, opt: true, ph: '예: 매장 앞 주차 가능', hint: '매장 페이지 「매장 정보」에 주차 줄로 들어가요' }) +
       '<div class="grid2">' + field({ label: '네이버 플레이스 번호', bind: b + 'place', fmt: 'place', value: s.place, mode: 'numeric', hint: '플레이스 주소를 통째로 붙여 넣어도 번호만 남겨요' }) +
       field({ label: '블로그 주소', bind: b + 'blog', fmt: 'blog', value: s.blog, type: 'url', ph: 'https://blog.naver.com/…' }) + '</div>' +
       '<div class="grid2">' + field({ label: '인스타그램 아이디', bind: b + 'insta', fmt: 'insta', value: s.insta, opt: true, ph: '예: dentmaster_gangnam' }) +
