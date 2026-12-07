@@ -79,12 +79,12 @@
    ],
    "seo": "강남 · 송파",
    "cases": [
+    "cybertruck",
+    "myrear",
+    "cayenne",
+    "glc300",
     "macan",
-    "levante",
-    "spur",
-    "boxster",
-    "spurrear",
-    "ghibli"
+    "levante"
    ]
   },
   {
@@ -171,16 +171,100 @@
    ],
    "seo": "동탄 · 기흥 · 용인",
    "cases": [
+    "model3dt",
+    "e350",
+    "tiguan",
     "mygap",
     "myfront",
-    "v90",
-    "explorer",
-    "gv80m",
-    "xc90"
+    "v90"
    ]
   }
  ],
  "cases": [
+  {
+   "id": "cybertruck",
+   "store": "gangnam",
+   "brand": "테슬라",
+   "date": "2026.12.01",
+   "title": "테슬라 사이버트럭 뒷범퍼 찢김, 교체 없이 복원",
+   "work": "뒷범퍼 · 판금도색 · 무광 블랙 도장",
+   "alt": "테슬라 사이버트럭 뒷범퍼 찍힘·찢김",
+   "url": "https://blog.naver.com/dentmaster7/224500065197",
+   "before": "img/cases/cybertruck_b.jpg",
+   "after": "img/cases/cybertruck_a.jpg"
+  },
+  {
+   "id": "myrear",
+   "store": "gangnam",
+   "brand": "테슬라",
+   "date": "2026.11.27",
+   "title": "테슬라 모델Y 뒤휀더 밀림·뒷범퍼 긁힘 복원",
+   "work": "뒤휀더 · 뒷범퍼 · 판금도색",
+   "alt": "테슬라 모델Y 뒤휀더 밀림",
+   "url": "https://blog.naver.com/dentmaster7/224485070210",
+   "before": "img/cases/myrear_b.jpg",
+   "after": "img/cases/myrear_a.jpg"
+  },
+  {
+   "id": "cayenne",
+   "store": "gangnam",
+   "brand": "포르쉐",
+   "date": "2026.11.25",
+   "title": "포르쉐 카이엔 조수석 앞뒤 문 긁힘·눌림 복원",
+   "work": "조수석 앞뒤 도어 · 판금도색",
+   "alt": "포르쉐 카이엔 조수석 문 긁힘",
+   "url": "https://blog.naver.com/dentmaster7/224485067093",
+   "before": "img/cases/cayenne_b.jpg",
+   "after": "img/cases/cayenne_a.jpg"
+  },
+  {
+   "id": "glc300",
+   "store": "gangnam",
+   "brand": "벤츠",
+   "date": "2026.11.23",
+   "title": "벤츠 GLC300 뒷문·앞범퍼 긁힘, 교체 없이 도장",
+   "work": "뒷도어 · 앞범퍼 · 보수도장",
+   "alt": "벤츠 GLC300 뒷문 긁힘",
+   "url": "https://blog.naver.com/dentmaster7/224484669626",
+   "before": "img/cases/glc300_b.jpg",
+   "after": "img/cases/glc300_a.jpg"
+  },
+  {
+   "id": "model3dt",
+   "store": "dongtan",
+   "brand": "테슬라",
+   "date": "2026.12.03",
+   "title": "테슬라 모델3 조수석 뒤휀더 긁힘 복원",
+   "work": "조수석 뒤휀더 · 판금도색",
+   "alt": "테슬라 모델3 뒤휀더 긁힘",
+   "url": "https://blog.naver.com/dent_dt/224501574281",
+   "before": "img/cases/model3dt_b.jpg",
+   "after": "img/cases/model3dt_a.jpg"
+  },
+  {
+   "id": "e350",
+   "store": "dongtan",
+   "brand": "벤츠",
+   "date": "2026.11.30",
+   "title": "벤츠 E350 뒷범퍼 긁힘, 교체 없이 보험 수리",
+   "work": "뒷범퍼 · 도색 · 보험 수리",
+   "alt": "벤츠 E350 뒷범퍼 긁힘",
+   "url": "https://blog.naver.com/dent_dt/224494906980",
+   "before": "img/cases/e350_b.jpg",
+   "after": "img/cases/e350_a.jpg"
+  },
+  {
+   "id": "tiguan",
+   "store": "dongtan",
+   "brand": "폭스바겐",
+   "date": "2026.11.23",
+   "title": "폭스바겐 티구안 뒷문 심한 찌그러짐 복원",
+   "work": "뒷문 · 판금도색",
+   "alt": "폭스바겐 티구안 뒷문 찌그러짐",
+   "url": "https://blog.naver.com/dent_dt/224485017369",
+   "before": "img/cases/tiguan_b.jpg",
+   "after": "img/cases/tiguan_a.jpg"
+  },
   {
    "id": "glb",
    "store": "seocho",
