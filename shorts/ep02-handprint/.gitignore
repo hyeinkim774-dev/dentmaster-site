@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+out/shots/
+out/stills/
+out/*.wav
+out/*.txt
+out/contact_sheet.png
+out/preview_nosound.mp4
+out/video_noaudio.mp4
+out/handprint.mp4
+out/handprint_share.mp4
