@@ -545,7 +545,7 @@ def note_hz(n):
 
 def score(total, starts):
     """Quiet score: tense pizzicato (hail/body shop), music-box night, oom-pah morning that
-    cuts out at the belly crunch and limps back for the ending."""
+    cuts out with a record scratch at the belly crunch; two low plucks button the deadpan ending."""
     n = int(total * SR)
     x = np.zeros((n, 2))
 
@@ -560,7 +560,6 @@ def score(total, starts):
     s_night = starts[8] / FPS
     s_morn = starts[16] / FPS
     crunch = (starts[17] + 33) / FPS
-    end_bell = (starts[19] + 141) / FPS
     # A: D minor pizzicato ostinato, 132 bpm eighths
     beat = 60 / 132 / 2
     line = [50, 57, 53, 57, 50, 57, 52, 57, 50, 57, 53, 57, 49, 57, 52, 57]
@@ -604,23 +603,9 @@ def score(total, starts):
     ph, _ = sweep(900, 120, 0.35)
     put(np.sin(ph) * bell_env(len(ph)) * 0.5 + 0.3 * bp(noise(0.35, 'scr'), 400, 3000) * bell_env(len(ph)),
         crunch - 0.02, 0, 0.35)
-    # D: sheepish, slower minor oom-pah after the dent, resolves on the final bell
-    beat = 60 / 96
-    prog = [(45, [60, 64, 69]), (40, [59, 64, 67]), (41, [60, 65, 69]), (40, [59, 62, 68])]
-    k = 0
-    t = crunch + 1.6
-    while t < end_bell - 0.1:
-        b, ch = prog[(k // 4) % 4]
-        if k % 2 == 0:
-            put(pluck(note_hz(b), 0.6, 0.25, 0.995, k + 500), t, -0.2, 0.5)
-        else:
-            for j, c in enumerate(ch):
-                put(pluck(note_hz(c), 0.35, 0.5, 0.99, k * 10 + j + 500), t, 0.25, 0.14)
-        t += beat
-        k += 1
-    # final: bright major chord tag with the bell
-    for j, c in enumerate((48, 60, 64, 67, 72, 76)):
-        put(pluck(note_hz(c), 2.4, 0.6, 0.998, 900 + j), end_bell + j * 0.03, -0.3 + j * 0.12, 0.35)
+    # ending button on the old man's deadpan: two low plucks, then nothing
+    for k, (nn, dt) in enumerate(((43, 1.05), (31, 0.6))):
+        put(pluck(note_hz(nn), 1.4, 0.25, 0.996, 700 + k), total - dt, -0.1, 0.7)
     return x
 
 

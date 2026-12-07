@@ -1230,45 +1230,41 @@ class SH18(Shot):
 
 
 class SH19(Shot):
-    name = '말없이 막대를'
-    dur = 99
-    chunks = ch('영감이', '말없이', '막대를 꺼낸다.')
+    name = '영감 · 어이없음'
+    dur = 66
+    chunks = ch('영감은', '말을 잃는다.')
     trans = 'soft'
-    sfx = [(0, 'morning', 0.4), (40, 'sigh', 0.6), (70, 'slide', 0.5), (80, 'shing', 0.8), (96, 'whoosh', 0.6)]
+    sfx = [(0, 'morning', 0.35), (10, 'boing', 0.28), (30, 'sigh', 0.65), (46, 'tsk', 0.6), (53, 'tsk', 0.45)]
 
     def frame(self, f):
         Mp = root(PARK_DAY[0], PARK_DAY[1], CS, flip=True)
         ph = apply(Mp, (8, -318 - 150))
-        cx, cy, Z = camk(f, [(0, ph[0] - 30, ph[1] + 80, 3.0), (60, ph[0] - 40, ph[1] + 80, 3.2),
-                             (99, ph[0] - 50, ph[1] + 60, 2.9)], drift=(2, 2))
+        cx, cy, Z = camk(f, [(0, ph[0] - 4, ph[1] + 46, 4.5), (9, ph[0] - 4, ph[1] + 44, 4.7),
+                             (12, ph[0] - 4, ph[1] + 38, 5.4), (66, ph[0] - 4, ph[1] + 34, 5.9)], drift=(1.2, 1.2))
         cam = clampcam(Cam(cx, cy, Z), LOC('alley', True)[1])
         items = alley_day_back(cam, f, blur=6)
-        # boss behind, sheepish, out of focus
+        # boss behind, sheepish, out of focus, rubbing the dent
         bfc = face(f, [(0, 'sad', {'sweat': 1})], seed=21)
-        bpose = merge({'body': {'sy': breathe(f, 50)}, 'head': {'var': bfc, 'rot': 6}},
-                      ik('boss', 'L', (-40, -420), 1), ik('boss', 'R', (40, -420), -1),
-                      {'handL': {'var': 'fist'}, 'handR': {'var': 'fist'}})
+        bpose = merge({'body': {'sy': breathe(f, 50)}, 'head': {'var': bfc, 'rot': 6 + wob(f, 22, 3)}},
+                      ik('boss', 'L', (-40, -420 + wob(f, 9, 10)), 1), ik('boss', 'R', (40, -420), -1),
+                      {'handL': {'var': 'open'}, 'handR': {'var': 'fist'}})
         items += rig_items(BOSS, cam, PARK_DAY[0] - 470, PARK_DAY[1] - 120, bpose, blur=5)
-        sigh = snap([(0, 0), (40, 1), (52, 0)], f)
-        pp = park_base(f, [(0, 'normal', {'lid': 0.6, 'px': 0.0}), (33, 'normal', {'lid': 0.66, 'brow': 6}),
-                           (40, 'angry', {'kind': 'closed', 'open': 0, 'flare': 1.0}),
-                           (48, 'angry', {'kind': 'closed', 'open': 0}),
-                           (66, 'normal', {'lid': 0.66, 'brow': 8})], seed=22, loupe=0.0)
-        pp['body']['sy'] = breathe(f, 90, 0.015) + 0.03 * sigh
-        rise = 0 if f < 66 else ease_out(min(1, (f - 66) / 12))
-        pp = merge(pp, ik('park', 'R', (90 + 80 * rise, -100 - 230 * rise), -1), ik('park', 'L', (-60, -110), 1),
-                   {'handR': {'var': 'grip' if f >= 66 else 'rest'}, 'handL': {'var': 'rest'}})
-        att = []
-        if f >= 66:
-            att.append(('handR', lambda m: held(P(PR.rod, 420, True, sc=2.5), m, 'handR', cam, 0.6, (0, 40), rot=-90,
-                                                offset=(-60, 0))))
-        items += park_items(cam, PARK_DAY[0], PARK_DAY[1], pp, flip=True, attach=att)
-        if f >= 80:
-            t = f - 80
-            mm = world_mats(PARK, PARK_DAY[0], PARK_DAY[1], pp, flip=True)
-            rt = apply(mm['handR'], (0, 40))
-            rt = (rt[0], rt[1] - 0.6 * 480)
-            items.append(It(P(PR.sparkle, 30), cam.M() @ T(rt[0], rt[1]) @ S(1.6), max(0, 1 - t / 12)))
+        # dumbfounded: blank stare -> brows shoot up -> lids sag -> long sigh -> deadpan head shake
+        keys = [(0, 'normal', {'lid': 0.5, 'brow': -4, 'px': 0.0}),
+                (10, 'normal', {'lid': 0.15, 'psize': 0.42, 'brow': -20, 'px': 0.0, 'kind': 'frown', 'smile': 3}),
+                (22, 'normal', {'lid': 0.68, 'psize': 0.6, 'brow': -13, 'px': 0.0, 'kind': 'frown', 'smile': 4}),
+                (30, 'normal', {'lid': 0.86, 'brow': -6, 'px': 0.0, 'flare': 1.0, 'kind': 'closed', 'smile': -3}),
+                (44, 'normal', {'lid': 0.66, 'psize': 0.6, 'brow': -15, 'px': 0.0, 'kind': 'frown', 'smile': 5})]
+        pp = park_base(f, keys, seed=22, loupe=0.0)
+        pp['head']['var'] = face(f, keys, seed=22, micro=0)
+        sigh = snap([(0, 0), (30, 1), (42, 0)], f)
+        pp['body']['sy'] = breathe(f, 90, 0.012) + 0.035 * sigh
+        shakeh = 5 * math.sin((f - 44) * 2 * math.pi / 12) * math.exp(-(f - 44) / 14) if f >= 44 else 0
+        pp['head']['rot'] = snap([(0, 0), (10, -4), (30, 3), (44, 0)], f) + shakeh
+        pp['head']['dy'] = snap([(0, 0), (10, -6), (30, 4), (44, 0)], f)
+        pp = merge(pp, ik('park', 'R', (60, -110), -1), ik('park', 'L', (-60, -110), 1),
+                   {'handR': {'var': 'rest'}, 'handL': {'var': 'rest'}})
+        items += park_items(cam, PARK_DAY[0], PARK_DAY[1], pp, flip=True)
         items += alley_day_front(cam, f, blur=6)
         return items, cam, {}
 
@@ -1319,4 +1315,6 @@ class SH20(Shot):
 
 
 SHOTS = [SH01(), SH02(), SH03(), SH04(), SH05(), SH06(), SH07(), SH08(), SH09(), SH10(), SH11(), SH12(), SH13(),
-         SH14(), SH15(), SH16(), SH17(), SH18(), SH19(), SH20()]
+         SH14(), SH15(), SH16(), SH17(), SH18(), SH19()]
+# SH20 (the 'one night / one second' tag) is kept in this file but cut from the edit: the short now ends on
+# Park's dumbfounded face.
