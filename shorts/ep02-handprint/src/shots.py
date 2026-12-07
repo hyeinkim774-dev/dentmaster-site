@@ -819,7 +819,7 @@ class S16(Shot):
         vx = self.VX - 1.6 * f
         hands = (vx + 800, -330)
         cx, cy, Z = camk(f, [(0, hands[0] - 40, hands[1] + 40, 1.9), (10, hands[0] - 60, hands[1] + 30, 1.8),
-                             (46, vx + 600, -330, 0.86), (99, vx + 560, -340, 0.9)], drift=(5, 4))
+                             (46, vx + 720, -330, 0.78), (99, vx + 700, -340, 0.82)], drift=(5, 4))
         bg, b = MEMS('mem_snow_bg', sc=1.0)
         cam = clampcam(Cam(cx, cy, Z), b)
         items = [It(bg, cam.M(0.9))]
