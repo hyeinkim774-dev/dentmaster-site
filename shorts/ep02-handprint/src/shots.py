@@ -669,8 +669,8 @@ class S12(_Mem):
 
     def frame(self, f):
         D1 = cu_dent(1)
-        cam_keys = [(0, D1[0], D1[1], 0.95), (16, D1[0] + 180, D1[1] + 80, 0.72), (50, D1[0] + 60, D1[1] + 20, 0.78),
-                    (84, D1[0] + 20, D1[1] - 10, 0.9)]
+        cam_keys = [(0, D1[0], D1[1], 0.95), (16, D1[0] + 180, D1[1] + 420, 0.7), (50, D1[0] - 90, D1[1] + 390, 0.74),
+                    (84, D1[0] - 110, D1[1] + 330, 0.8)]
         items, cam, st = self.base(f, cam_keys, pops_before=(0,))
         if f >= self.HIT:
             dx, dy = shake(f, [self.HIT], 9, 6)
@@ -683,7 +683,7 @@ class S12(_Mem):
             tilt = 0 if f < self.HIT - 5 else 16 * ease(min(1, (f - self.HIT + 5) / 5))
             tilt = round(tilt / 2) * 2
             sp, tr = MEMS('movers', (f // 6) % 4, float(tilt))
-            sc = 2.1 + 0.25 * ease(min(1, (f - 14) / 40))
+            sc = 1.6 + 0.2 * ease(min(1, (f - 14) / 40))
             k = min(1, (f - 14) / (self.HIT - 14))
             hx, hy = D1
             ox_hit = hx - tr[0] * sc

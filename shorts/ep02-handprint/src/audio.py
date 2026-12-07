@@ -404,10 +404,18 @@ def main():
         g_ = BED_LEVEL[name] * e
         mix[:, 0] += sig * g_
         mix[:, 1] += np.roll(sig, 240) * g_
+    # keep the effects sparse (about 8-10 per 10 s): the transition whoosh plus the loudest one or two cues per shot
+    keep = set()
+    for i, s in enumerate(SHOTS):
+        cues = [(vol, k) for k, (f, name, vol) in enumerate(s.sfx) if name not in BEDS and name != 'whoosh']
+        budget = 1 if s.dur < 90 else 2
+        keep |= {(i, k) for _, k in sorted(cues, reverse=True)[:budget]}
+        keep |= {(i, k) for k, (f, name, vol) in enumerate(s.sfx) if name == 'whoosh'}
+    sfx_bus = np.zeros((n, 2))
     count = 0
     for i, s in enumerate(SHOTS):
         for k, (f, name, vol) in enumerate(s.sfx):
-            if name in BEDS:
+            if name in BEDS or (i, k) not in keep:
                 continue
             seed = 2000 + i * 100 + k
             sig = norm(FX[name](seed)) * vol * 0.55
@@ -417,10 +425,21 @@ def main():
             ia = max(0, int(t0 * SR))
             m = min(len(sig), n - ia)
             pan = rng('pan', seed).uniform(-0.35, 0.35)
-            mix[ia:ia + m, 0] += sig[:m] * (1 - pan)
-            mix[ia:ia + m, 1] += sig[:m] * (1 + pan)
+            g = 0.8 if name == 'whoosh' else 1.0
+            sfx_bus[ia:ia + m, 0] += sig[:m] * (1 - pan) * g
+            sfx_bus[ia:ia + m, 1] += sig[:m] * (1 + pan) * g
             count += 1
-    mix += score(total, starts) * 0.34
+    mus = score(total, starts) * 0.34
+    # a small room: short decaying-noise reverb so the synthetic sounds sit in a space instead of in a vacuum
+    from scipy.signal import fftconvolve
+    ir_t = tt(0.7)
+    for ch_ in range(2):
+        ir = lp(noise(0.7, 'ir%d' % ch_), 5000) * np.exp(-ir_t / 0.16)
+        ir /= np.sqrt((ir ** 2).sum())
+        wet = fftconvolve(sfx_bus[:, ch_] + 0.6 * mus[:, ch_], ir)[:n]
+        mix[:, ch_] += sfx_bus[:, ch_] * 0.9 + mus[:, ch_] + 0.22 * wet
+    # faint tape hiss and wow, like an old print
+    mix += 0.004 * lp(hp(noise(total, 'hiss'), 2000), 9000)[:n, None]
     mix = lp(mix.T, 14000).T
     mix = np.tanh(mix * 1.3) / np.tanh(1.3)
     mix = mix / np.abs(mix).max() * 0.89
