@@ -1,0 +1,11 @@
+build/
+out/frames/
+__pycache__/
+*.pyc
+out/shots/
+out/stills/
+out/*.wav
+out/*.txt
+out/contact_sheet.png
+out/preview_nosound.mp4
+out/video_noaudio.mp4
