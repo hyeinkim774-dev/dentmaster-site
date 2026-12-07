@@ -344,7 +344,7 @@ class S06(Shot):
     POS = (330, 262)
 
     def frame(self, f):
-        cx, cy, Z = camk(f, [(0, 270, -190, 1.7), (16, 250, -200, 1.78), (30, 230, -205, 1.86), (66, 250, -190, 1.8)],
+        cx, cy, Z = camk(f, [(0, 270, -120, 1.7), (16, 250, -130, 1.78), (30, 230, -135, 1.86), (66, 250, -120, 1.8)],
                          drift=(3, 3))
         if f >= 17:
             Z *= 1 + 0.03 * math.exp(-(f - 17) / 4)
@@ -448,8 +448,8 @@ class S08(Shot):
            (70, 'buzz', 0.35), (74, 'gasp', 0.4), (96, 'whoosh', 0.6)]
 
     def frame(self, f):
-        cx, cy, Z = camk(f, [(0, -590, -120, 1.45), (30, -560, -120, 1.52), (40, -470, -130, 1.2),
-                             (64, -430, -130, 1.15), (70, -10, -150, 0.76), (99, 10, -150, 0.79)])
+        cx, cy, Z = camk(f, [(0, -590, -10, 1.45), (30, -560, -10, 1.52), (40, -470, -40, 1.2),
+                             (64, -430, -40, 1.15), (70, -10, -150, 0.76), (99, 10, -150, 0.79)])
         cam = clampcam(Cam(cx, cy, Z), LOC('shop', False)[1])
         items = layer_items('shop', cam, ['back'], args=(False,))
         items += shop_dressing(cam, f)
@@ -766,7 +766,7 @@ class S14(Shot):
 
     def frame(self, f):
         x, y = DAU_SHOP
-        cam = dau_head_cam(x, y, f, [(0, 4.2), (33, 4.5), (66, 4.9)])
+        cam = dau_head_cam(x, y, f, [(0, 6.0), (33, 6.2), (66, 6.4)], dy_screen=-230)
         cam = clampcam(cam, LOC('shop', False)[1])
         items = layer_items('shop', cam, ['back'], args=(False,), blur=10)
         vi, _ = van_items(cam, VAN[0], VAN[1], k=12, blur=9)
@@ -887,7 +887,7 @@ class S17(Shot):
     sfx = [(0, 'hum', 0.25), (9, 'grab', 0.6), (11, 'tok', 0.15)]
 
     def frame(self, f):
-        cam = Cam(260 + 2 * f, 150, 1.3)
+        cam = Cam(260 + 2 * f, 230, 1.3)
         cam = clampcam(cam, PANEL_B)
         items = [It(CU2('van_rear_cu', 1.0, True)[0], cam.M(), 1.0, 10)]
         k = 1 + 0.05 * ease(f / 36)
