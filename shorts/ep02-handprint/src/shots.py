@@ -124,9 +124,27 @@ def motes(cam, f, n=14, seed=0, area=None, scale=1.6, op=1.0):
     return out
 
 
+_DARK = {}
+
+
+def _dark(sp):
+    """Same sprite filled with the shade colour (alpha kept): a dark rim that makes light figures read."""
+    d = _DARK.get(id(sp))
+    if d is None:
+        from ink import Sprite
+        from PIL import Image
+        img = sp.img.convert('RGBA')
+        c = tuple(int(SHADE[i:i + 2], 16) for i in (1, 3, 5))
+        solid = Image.new('RGBA', img.size, c + (255,))
+        solid.putalpha(img.getchannel('A'))
+        d = _DARK[id(sp)] = (sp, Sprite(solid, sp.origin, sp.scale))
+    return d[1]
+
+
 def glowing(sp, M, op=1.0, blur=12):
-    """Memory figure: soft glow underneath, crisp light on top."""
-    return [It(sp, M @ S(1.04), op * 0.6, blur), It(sp, M, op * 0.92, 0)]
+    """Memory figure: dark rim, soft glow, then crisp light on top."""
+    return [It(_dark(sp), M, op * 0.7, max(5, blur * 0.6)), It(sp, M @ S(1.04), op * 0.7, blur),
+            It(sp, M, op, 0)]
 
 
 def pop_state(f, pops, base=ALL1):
@@ -651,8 +669,8 @@ class S12(_Mem):
 
     def frame(self, f):
         D1 = cu_dent(1)
-        cam_keys = [(0, D1[0], D1[1], 0.95), (16, D1[0] + 180, D1[1] + 300, 0.72), (50, D1[0] + 60, D1[1] + 260, 0.78),
-                    (84, D1[0] + 20, D1[1] + 220, 0.9)]
+        cam_keys = [(0, D1[0], D1[1], 0.95), (16, D1[0] + 180, D1[1] + 80, 0.72), (50, D1[0] + 60, D1[1] + 20, 0.78),
+                    (84, D1[0] + 20, D1[1] - 10, 0.9)]
         items, cam, st = self.base(f, cam_keys, pops_before=(0,))
         if f >= self.HIT:
             dx, dy = shake(f, [self.HIT], 9, 6)
@@ -794,11 +812,12 @@ class S15(Shot):
             items.append(prop(P(P2.glow, 300, OCHRE_L, sc=0.5), cam, 90, 160, 1.6, op=0.25 * min(1, (f - 30) / 12)))
         if f >= 50:
             k = ease_out(min(1, (f - 50) / 16))
-            hx = 120 + 600 * (1 - k) + E.wob(f, 30, 6)
-            hy = 380 + 500 * (1 - k) + E.wob(f, 24, 5)
+            # arm reaches in from the right so it stays clear of the subtitle band
+            hx = 330 + 700 * (1 - k) + E.wob(f, 30, 6)
+            hy = 150 + 200 * (1 - k) + E.wob(f, 24, 5)
             if f >= 74:
                 hy -= 10 * snap([(74, 0), (75, 1)], f)
-            M = cam.M() @ T(hx, hy) @ R(184) @ S(5.4)
+            M = cam.M() @ T(hx, hy) @ R(138) @ S(5.4)
             items += [It(P(PR.sleeve, 700, True, sc=4.0), M), It(HAND_HI('parkR', 'open', True, 0.95, 0.85, False, 8.0), M)]
         items += motes(cam, f, 12, seed=15)
         return items, cam, {}
