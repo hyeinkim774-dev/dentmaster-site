@@ -81,9 +81,6 @@ def van_panel_cu(state, lit=True):
         with cv.group(1.0, blur=30):
             cv.poly(np.array([(300, 1300), (900, 400), (900, 1300)]), OCHRE_D, 0.8)
         # the dents are there, but almost invisible
-        for (px, py, r), s in zip(CU_DENTS, state):
-            if s > 0:
-                cv.poly(ell(px, py + r * 0.1, r * 0.9, r * 0.5, 14), INK, 0.035 * s)
         cv.sub('scratch')
         rr = cv.rng('scr')
         for i in range(14):
@@ -128,7 +125,7 @@ def _handprint():
         d = np.array([np.sin(a), -np.cos(a)])
         c = np.array([-110, 140]) + d * 200 * t
         E.append((c[0], c[1], 44, rx, a + np.pi / 2))
-    return E
+    return [(cx * 1.45 + 20, cy * 1.45 - 40, rx * 1.45, ry * 1.45, a) for cx, cy, rx, ry, a in E]
 
 
 HANDPRINT = _handprint()
@@ -160,7 +157,7 @@ def van_rear_cu(depth=1.0, lit=True):
     cv.ink([(-900, -620), (900, -620)], 14, STEEL_D, taper=(0.01, 0.01), press=0.05)
     cv.ink([(-900, -628), (900, -628)], 3, WHITE, 0.8, taper=(0.01, 0.01))
     cv.sub('hatch')
-    hatch = rect(-900, -606, 900, 1120)
+    hatch = rect(-900, -626, 900, 1120)
     cv.poly(hatch, OCHRE if not lit else mix(OCHRE_D, INK, 0.25))
     E = HANDPRINT
     with cv.clip(hatch):
@@ -173,8 +170,8 @@ def van_rear_cu(depth=1.0, lit=True):
                     out = np.zeros_like(ys)
                     for e in E:
                         d2 = _ell_d2(e, np.full_like(ys, xx), ys)
-                        out += depth * 22 * np.exp(-d2 * 0.9) * np.sign(xx - e[0] + 1e-6)
-                    return np.clip(out, -70, 70)
+                        out += depth * 34 * np.exp(-d2 * 0.8) * np.sign(xx - e[0] + 1e-6)
+                    return np.clip(out, -95, 95)
                 xa = x + dx(x)
                 xb = x + 58 + dx(x + 58)
                 P = np.vstack([np.c_[xa, ys], np.c_[xb, ys][::-1]])
@@ -184,7 +181,7 @@ def van_rear_cu(depth=1.0, lit=True):
             with cv.group(1.0, blur=60):
                 cv.poly(np.array([(-900, -200), (-200, -606), (200, -606), (-900, 600)]), OCHRE_L, 0.8)
         cv.sub('print')
-        with cv.group(0.2 * depth if lit else 0.03 * depth):
+        with cv.group(0.34 * depth if lit else 0.03 * depth):
             for e in E:
                 cx, cy, rx, ry, a = e
                 cv.poly(ell(cx, cy, rx, ry, 20, rot=a), INK, 1.0)

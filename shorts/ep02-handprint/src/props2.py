@@ -171,7 +171,7 @@ def _van_dents():
     r = rng_for('van_dents_v1')
     out = []
     tries = 0
-    while len(out) < 30 and tries < 20000:
+    while len(out) < 29 and tries < 20000:
         tries += 1
         if len(out) < 6:
             x, y = r.uniform(-620, -290), r.uniform(-420, -270)
@@ -192,7 +192,7 @@ VAN_DENTS = _van_dents()
 
 
 def van_dents(k=0):
-    """Dents k..29 still in (the first k are pushed out)."""
+    """Dents k..28 still in (the first k are pushed out)."""
     cv = Cv(('van_dents', k))
     for i, (x, y, r) in enumerate(VAN_DENTS):
         if i < k:
@@ -253,14 +253,15 @@ def father_photo():
                 mix(COBALT_L, CREAM, 0.55))
         cv.poly(rect(-130, 60, 130, 170), mix(OCHRE_L, CREAM, 0.4))
         cv.sub('van')
-        v = np.array([(-130, -40), (20, -44), (34, -30), (40, 90), (-130, 96)], float)
+        v = np.array([(-130, -40), (-40, -44), (-26, -30), (-20, 90), (-130, 96)], float)
         cv.fill(v, mix(OCHRE, CREAM, 0.25), wob=0.3, smooth=False)
-        cv.poly(np.array([(-130, -36), (14, -38), (24, -20), (-130, -14)]), mix(GLASS2, CREAM, 0.3), 0.9)
-        cv.ink([(-130, -10), (36, -10)], 5, mix(BRICK, CREAM, 0.2))
-        cv.fill(ell(-60, 96, 30, 30, 14), mix(INK, OCHRE_D, 0.4), wob=0.2)
-        cv.fill(ell(-60, 96, 14, 14, 10), mix(STEEL, CREAM, 0.3), wob=0.1)
+        cv.poly(np.array([(-130, -36), (-46, -38), (-36, -20), (-130, -14)]), mix(GLASS2, CREAM, 0.3), 0.9)
+        cv.ink([(-130, -10), (-24, -10)], 5, mix(BRICK, CREAM, 0.2))
+        cv.fill(ell(-84, 96, 30, 30, 14), mix(INK, OCHRE_D, 0.4), wob=0.2)
+        cv.fill(ell(-84, 96, 14, 14, 10), mix(STEEL, CREAM, 0.3), wob=0.1)
         cv.outline(v, 2.4, pieces=2, smooth=False)
         cv.sub('dad')
+        cv.raw('<g transform="translate(-56,0)">')
         body = np.array([(40, 160), (46, 40), (70, 4), (110, -4), (150, 6), (170, 60), (176, 170)], float)
         cv.fill(body, mix(COBALT_L, CREAM, 0.25), wob=0.4)
         cv.outline(body, 2.4, pieces=2)
@@ -276,8 +277,8 @@ def father_photo():
         cv.ink([(88, -24), (104, -20), (120, -24)], 3.6, HAIR_FIX)
         cv.ink([(92, -14), (104, -6), (116, -14)], 2.2)
         # arm resting on the van
-        cv.ink([(50, 50), (20, 30), (0, 20)], 16, mix(COBALT_L, CREAM, 0.25), taper=(0.05, 0.05))
-        cv.fill(ell(-4, 20, 12, 10, 10), mix(SKIN, CREAM, 0.15), wob=0.2)
+        cv.ink([(50, 50), (30, 30), (20, 20)], 16, mix(COBALT_L, CREAM, 0.25), taper=(0.05, 0.05))
+        cv.fill(ell(16, 20, 12, 10, 10), mix(SKIN, CREAM, 0.15), wob=0.2)
         cv.sub('girl')
         g = ell(112, -112, 20, 22, 14)
         cv.fill(np.array([(86, -86), (138, -86), (132, -64), (92, -64)]), mix(BRICK_L, CREAM, 0.2), wob=0.3)
@@ -289,6 +290,7 @@ def father_photo():
         cv.fill(np.array([(92, -128), (100, -138), (124, -138), (132, -126), (112, -124)]), HAIR_FIX, wob=0.2)
         cv.ink([(104, -100), (112, -96), (120, -100)], 2.0)
         cv.ink([(92, -80), (70, -100)], 7, mix(BRICK_L, CREAM, 0.2))
+        cv.raw('</g>')
         cv.sub('fade')
         cv.poly(np.array([(-130, -170), (40, -170), (-130, 40)]), WHITE, 0.25)
         stipple(cv, pic, 30, (0.6, 1.4), mix(OCHRE_D, CREAM_D, 0.5), 0.5)

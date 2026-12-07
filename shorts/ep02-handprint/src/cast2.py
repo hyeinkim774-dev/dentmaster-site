@@ -315,3 +315,27 @@ def dau_rig():
 
 
 DAU = dau_rig()
+
+
+def coat_sleeve(L=600, dark=False):
+    """Forearm from the wrist (0,0) back along -y into the raincoat cuff and sleeve (close-ups)."""
+    cv = Cv(('coat_sleeve', L, dark))
+    cv.sub('arm')
+    arm = np.array([(-14, 8), (14, 8), (16, -40), (-16, -40)], float)
+    cv.shape(arm, SKIN_D if dark else SKIN, 3.0, wob=0.3, smooth=False)
+    cv.sub('sleeve')
+    sl = np.array([(-26, -34), (26, -34), (34, -L), (-34, -L)], float)
+    S_ = cv.shape(sl, COAT_D if dark else COAT, 3.4, wob=0.4, smooth=False)
+    with cv.clip(S_):
+        cv.fill(np.array([(8, -20), (40, -20), (40, -L - 10), (12, -L - 10)], float), COAT_D, wob=0.3)
+        for k in range(4):
+            cv.fine([(-18, -150 - k * 110), (0, -140 - k * 110), (18, -150 - k * 110)], 1.4, 0.6)
+    cuff = np.array([(-27, -30), (27, -30), (29, -74), (-29, -74)], float)
+    cv.shape(cuff, COAT_D, 2.8, wob=0.3, smooth=False)
+    cv.shape(ell(14, -52, 6, 6, 8), CREAM, 1.6, wob=0.1)
+    return cv
+
+
+@lru_cache(maxsize=None)
+def HAND2(who, pose, dark, ring, size, chubby, mirror, sc):
+    return hand(who, pose, dark, ring, size, chubby, mirror).render(sc)

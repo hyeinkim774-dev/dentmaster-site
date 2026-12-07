@@ -327,11 +327,12 @@ class Cv:
         h = hashlib.md5(s.encode()).hexdigest()
         png = os.path.join(CACHE, h + '.png')
         if not os.path.exists(png):
-            svgp = os.path.join(CACHE, h + '.svg')
+            tag = f'.{os.getpid()}'     # unique per worker: parallel renders may hit the same sprite
+            svgp = os.path.join(CACHE, h + tag + '.svg')
             with open(svgp, 'w') as f:
                 f.write(s)
-            subprocess.run(['rsvg-convert', '-f', 'png', '-o', png + '.tmp', svgp], check=True)
-            os.replace(png + '.tmp', png)
+            subprocess.run(['rsvg-convert', '-f', 'png', '-o', png + tag + '.tmp', svgp], check=True)
+            os.replace(png + tag + '.tmp', png)
             os.remove(svgp)
         img = Image.open(png).convert('RGBA')
         img.load()
