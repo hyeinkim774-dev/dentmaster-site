@@ -419,6 +419,8 @@
       '  <dl class="faq">' + faqs.map(function (f) { return '<dt>' + esc(f.q) + '</dt><dd>' + esc(f.a) + '</dd>'; }).join('') + '</dl>\n' +
       '</div></section>\n\n' : '';
     var mine = X.pick(s.cases).filter(function (c) { return c.store === s.id; });
+    /* 위 수리 사례 카드로 이미 보여 준 블로그 글은 아래 블로그 목록에서 빼요(같은 글이 두 번 안 보이게) */
+    var shown = {}; mine.forEach(function (c) { var m = /\/(\d{9,})/.exec(str(c.url)); if (m) shown[m[1]] = 1; });
     var casesSec = mine.length ? '<section style="padding-top:24px"><div class="wrap">\n' +
       '  <div class="sec-head"><div><div class="eyebrow">수리 사례</div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기 →</a></div>\n' +
       '  <div class="grid">' + cards(mine, X, '../') + '</div>\n' +
@@ -461,7 +463,7 @@
       casesSec + '\n' +
       '<section class="blog"><div class="wrap">\n' +
       '  <div class="sec-head"><div><div class="eyebrow">블로그</div><h2 class="h2">' + esc(s.name) + (mine.length ? ' 최근 수리 기록' : ' 최근 수리 사례') + '</h2></div>' + blogBtn + '</div>\n' +
-      '  <div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id; }).slice(0, 8), X, '../') + '</div>\n' +
+      '  <div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id && !shown[p.id]; }).slice(0, 8), X, '../') + '</div>\n' +
       (blogBtn ? '  <div class="more m-only">' + blogBtn + '</div>\n' : '') +
       '</div></section>\n\n' +
       '<section><div class="wrap">\n' +

@@ -191,12 +191,15 @@
   }
 
   function doPosts(items) {
+    /* 매장 페이지: 위 수리 사례 카드로 이미 보여 준 글은 블로그 목록에 다시 넣지 않아요 */
+    var shown = {};
+    if (here) d.querySelectorAll('a.card[href]').forEach(function (a) { var i = idOf(a); if (i) shown[i] = 1; });
     boxes.forEach(function (box) {
       var only = here || (box.closest('[data-for]') ? box.closest('[data-for]').getAttribute('data-for') : '');
       var mine = items.filter(function (it) { return !only || it.store === only; });
       var k = 0, cur = Array.prototype.map.call(box.querySelectorAll(':scope > a.post'), function (a) { return { date: dateIn(a.querySelector('.meta') || a), id: idOf(a), el: a, i: k++ }; });
       var have = {}; cur.forEach(function (x) { have[x.id] = 1; });
-      var add = mine.filter(function (it) { return !have[it.id]; });
+      var add = mine.filter(function (it) { return !have[it.id] && !shown[it.id]; });
       if (!add.length) return;
       var max = cur.length || 8;
       add.forEach(function (it) { var t = d.createElement('div'); t.innerHTML = postCard(it); cur.push({ date: it.date, id: it.id, el: t.firstElementChild, i: -1 }); });

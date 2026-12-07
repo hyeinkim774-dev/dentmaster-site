@@ -124,7 +124,14 @@
     }
    ],
    "seo": "서초 · 반포 · 방배",
-   "cases": []
+   "cases": [
+    "glb",
+    "e300",
+    "q8",
+    "macanev",
+    "model3",
+    "bmw320"
+   ]
   },
   {
    "id": "dongtan",
@@ -174,6 +181,78 @@
   }
  ],
  "cases": [
+  {
+   "id": "glb",
+   "store": "seocho",
+   "brand": "벤츠",
+   "date": "2026.12.03",
+   "title": "벤츠 GLB 조수석 도어 긁힘, 앞뒤 2판 도색",
+   "work": "조수석 앞뒤 도어 · 판금도색",
+   "alt": "벤츠 GLB 조수석 도어 긁힘",
+   "url": "https://blog.naver.com/dentseocho/224501559206",
+   "before": "img/cases/glb_b.jpg",
+   "after": "img/cases/glb_a.jpg"
+  },
+  {
+   "id": "e300",
+   "store": "seocho",
+   "brand": "벤츠",
+   "date": "2026.12.02",
+   "title": "벤츠 E300 앞범퍼·휀더 긁힘, 교체 없이 복원",
+   "work": "앞범퍼 · 휀더 · 판금도색",
+   "alt": "벤츠 E300 앞범퍼·휀더 긁힘",
+   "url": "https://blog.naver.com/dentseocho/224501400204",
+   "before": "img/cases/e300_b.jpg",
+   "after": "img/cases/e300_a.jpg"
+  },
+  {
+   "id": "q8",
+   "store": "seocho",
+   "brand": "아우디",
+   "date": "2026.11.30",
+   "title": "아우디 Q8 앞범퍼·휀더 도색, 광택·유리막까지",
+   "work": "앞범퍼 · 휀더 · 판금도색 · 유리막코팅",
+   "alt": "아우디 Q8 앞범퍼·휀더 도색",
+   "url": "https://blog.naver.com/dentseocho/224494904558",
+   "before": "img/cases/q8_b.jpg",
+   "after": "img/cases/q8_a.jpg"
+  },
+  {
+   "id": "macanev",
+   "store": "seocho",
+   "brand": "포르쉐",
+   "date": "2026.11.26",
+   "title": "포르쉐 마칸 일렉트릭 뒷범퍼 코너, 당일 복원",
+   "work": "뒷범퍼 코너 · 부분 도색",
+   "alt": "포르쉐 마칸 일렉트릭 뒷범퍼 코너 긁힘",
+   "url": "https://blog.naver.com/dentseocho/224492711108",
+   "before": "img/cases/macanev_b.jpg",
+   "after": "img/cases/macanev_a.jpg"
+  },
+  {
+   "id": "model3",
+   "store": "seocho",
+   "brand": "테슬라",
+   "date": "2026.11.24",
+   "title": "테슬라 모델3 뒷문·뒤휀더 긁힘 도색",
+   "work": "뒷문 · 뒤휀더 · 판금도색",
+   "alt": "테슬라 모델3 뒷문·뒤휀더 긁힘",
+   "url": "https://blog.naver.com/dentseocho/224485071732",
+   "before": "img/cases/model3_b.jpg",
+   "after": "img/cases/model3_a.jpg"
+  },
+  {
+   "id": "bmw320",
+   "store": "seocho",
+   "brand": "BMW",
+   "date": "2026.11.23",
+   "title": "BMW 320i 뒷범퍼 모서리 긁힘 도색",
+   "work": "뒷범퍼 모서리 · 판금도색",
+   "alt": "BMW 320i 뒷범퍼 모서리 긁힘",
+   "url": "https://blog.naver.com/dentseocho/224485067348",
+   "before": "img/cases/bmw320_b.jpg",
+   "after": "img/cases/bmw320_a.jpg"
+  },
   {
    "id": "gla",
    "store": "gangnam",

@@ -8,7 +8,8 @@ GitHub Actions 가 하루 한 번(저녁 6시) 실행해요(.github/workflows/na
 - 사진은 글의 대표 사진(og:image)을 img/auto/<글번호>.jpg 로 받아 둬요(블로그 새 글 목록용).
 - 수리 사례 카드용으로 수리 전 · 수리 후 사진 한 쌍을 찾아 <글번호>_b.jpg · _a.jpg 로 받아요
   (scripts/pair_photos.py). 확실한 짝이 없으면 대표 사진 1장으로 보여요.
-- data/auto.json 의 since 날짜부터 올라온 글만 봐요. 관리자에서 직접 넣은 글(site.json)은 빼요.
+- data/auto.json 의 since 날짜부터 올라온 글만 봐요. 관리자 '블로그 글'에 직접 넣은 글(site.json posts)은 빼요.
+  '수리 사례'로만 넣은 글은 그대로 둬요. 메인 '대표 수리 사례' · '블로그 새 글'에 새 글로 계속 보여야 해서요.
 """
 import email.utils
 import json
@@ -292,13 +293,12 @@ def run():
     skipped = set(state.get('skipped', []))
     with open(os.path.join(ROOT, 'data', 'site.json'), encoding='utf-8') as f:
         site = json.load(f)
-    manual = set()
+    manual = set()  # 관리자 '블로그 글'에 직접 넣은 글
     for p in site.get('posts', []):
         manual.add(str(p.get('id', '')))
-    for c in site.get('cases', []):
-        m = re.search(r'/(\d{9,})', c.get('url', ''))
-        if m:
-            manual.add(m.group(1))
+    # 관리자 '수리 사례'로만 넣은 글은 자동 목록에 남겨 둬요. 빼면 메인 '대표 수리 사례' · '블로그 새 글'에서
+    # 새 글이 사라져요. 수리 사례 페이지 · 매장 페이지에서는 같은 글이 사례 카드로 이미 있으면
+    # site.js 가 글 번호로 걸러서 두 번 안 보여요.
 
     os.makedirs(IMG_DIR, exist_ok=True)
     changed = False
@@ -339,7 +339,7 @@ def run():
         add_pair(x, blog_of[x['store']])
         changed = True
 
-    # 관리자에서 직접 넣은 글은 자동 목록에서 빼요(사진 파일은 그대로 둬요)
+    # 관리자 '블로그 글'에 직접 넣은 글은 자동 목록에서 빼요(사진 파일은 그대로 둬요)
     for i in list(have):
         if i in manual:
             del have[i]
