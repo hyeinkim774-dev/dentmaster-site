@@ -341,7 +341,7 @@
   /* ---------- 수리 사례 ---------- */
   function pageCases(X) {
     var site = X.site, o = site.origin, n = site.name;
-    var title = '수리 사례 — ' + n;
+    var title = String(site.areas).replace(/ · /g, '·') + ' 덴트·판금도색 수리 전후 사례 | ' + n;
     var desc = n + ' ' + site.areas + ' 매장의 실제 수리 전후 사진. 문콕 · 찌그러짐 · 긁힘 복원 사례를 매장과 차종으로 골라 볼 수 있어요.';
     var has = {}; X.cases.forEach(function (c) { has[c.store] = 1; });
     var fallback = X.stores.filter(function (s) { return !has[s.id]; }).map(function (s) {
@@ -396,7 +396,7 @@
   function pageStore(X, s) {
     var site = X.site, o = site.origin, n = site.name, h = site.hours || {};
     var full = n + ' ' + s.name, t = digits(s.tel), m = sms(s.mobile), b = blogLink(s), ig = insta(s);
-    var title = full + ' — ' + (s.seo ? s.seo + ' ' : '') + '덴트 · 판금도색';
+    var title = s.pageTitle || full + ' — ' + (s.seo ? s.seo + ' ' : '') + '덴트 · 판금도색';
     var desc = full + '. ' + plain(s.headline) + '. ' + flat(s.address) + ' · ' + s.tel + ' · ' + s.mobile + (X.hoursOpen ? ' · ' + X.hoursOpen : '') + '. 사진으로 먼저 상담하세요.';
     var same = ['https://m.place.naver.com/place/' + s.place + '/home'];
     if (b) same.push(b);
@@ -482,7 +482,7 @@
   function who(X) { return '<div class="who">' + (X.b2b.who || []).map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>'; }
   function pageBusiness(X) {
     var site = X.site, o = site.origin, n = site.name, B = X.b2b;
-    return DOC_TOP + head(X, { P: '', title: '기업 제휴 — ' + n, desc: plain(B.pageDescription), canon: o + '/business', page: 'business' }) +
+    return DOC_TOP + head(X, { P: '', title: '법인·렌터카 차량 덴트·판금도색 제휴 | ' + n, desc: plain(B.pageDescription), canon: o + '/business', page: 'business' }) +
       '</head>\n<body>\n' + top(X, '', 'business') +
       '<main id="main">\n\n' +
       '<div class="sub biz"><picture class="biz-bg"><source media="(max-width:760px)" srcset="img/b2b-m.jpg"><img src="img/b2b.jpg" alt="여러 대의 수입차가 전시된 매장" width="1269" height="713" fetchpriority="high"></picture><div class="wrap">\n' +
