@@ -156,7 +156,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=4">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=5">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -500,27 +500,26 @@
     var site = X.site, o = site.origin, n = site.name, B = X.b2b;
     return DOC_TOP + head(X, { P: '', title: '법인·렌터카 차량 덴트·판금도색 제휴 | ' + n, desc: plain(B.pageDescription), canon: o + '/business', page: 'business' }) +
       '</head>\n<body>\n' + top(X, '', 'business') +
-      '<main id="main">\n\n' +
+      '<main id="main" class="biz-page">\n\n' +
       '<div class="sub biz"><picture class="biz-bg"><source media="(max-width:760px)" srcset="img/b2b-m.jpg"><img src="img/b2b.jpg" alt="여러 대의 수입차가 전시된 매장" width="1269" height="713" fetchpriority="high"></picture><div class="wrap">\n' +
       '  <div class="eyebrow">기업 제휴</div><h1>' + lines(B.title) + '</h1>\n' +
       '  <p>' + lines(B.pageLead) + '</p>\n' +
       '  <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="call">' + IC.tel + esc(B.callBtn || '매장에 전화로 문의') + '</button><button class="btn ghost" type="button" data-open="sheet" data-mode="photo">' + IC.cam + esc(B.photoBtn || '문자 문의') + '</button></div>\n' +
       '</div></div>\n\n' +
       '<section><div class="wrap">\n' +
-      '  <span class="eyebrow">대상</span><h2 class="h2">이런 곳이라면 편해져요</h2>\n' +
-      '  ' + who(X) + '\n' +
+      '  <h2 class="h2">업체별로 이렇게 해 드려요</h2>\n' +
       '  <div class="pts">' + (B.points || []).map(function (v, i) {
-        return '<div class="pt"><i>' + (i + 1) + '</i><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>';
+        return '<div class="pt"><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>';
       }).join('') + '</div>\n' +
       '</div></section>\n\n' +
       '<section><div class="wrap">\n' +
-      '  <span class="eyebrow">진행 순서</span><h2 class="h2">이렇게 진행해요</h2><p class="lead">' + esc(B.processLead) + '</p>\n' +
+      '  <h2 class="h2">이렇게 진행해요</h2><p class="lead">' + esc(B.processLead) + '</p>\n' +
       '  <ol class="steps">' + (B.steps || []).map(function (v, i) {
         return '<li><b>' + (i + 1) + '</b><div><h4>' + esc(v.title) + '</h4><p>' + esc(v.text) + '</p></div></li>';
       }).join('') + '</ol>\n' +
       '</div></section>\n\n' +
       '<section><div class="wrap ask">\n' +
-      '  <div><span class="eyebrow">문의</span><h2 class="h2">문의할 때 알려 주세요</h2>\n' +
+      '  <div><h2 class="h2">문의할 때 알려 주세요</h2>\n' +
       '    <ol class="asklist">' + (B.ask || []).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol></div>\n' +
       '  <div class="contact">' + X.stores.map(function (s) {
         return '<div class="ct"><b>' + esc(n) + ' ' + esc(s.name) + '</b><small>' + esc(s.near) + '</small>' +

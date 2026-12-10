@@ -507,3 +507,16 @@ html.b-dent.js .home-blog:not(.open) .more-box{display:none}
 
 /* 아래 고정 버튼을 없애서 남는 여백도 정리 */
 @media (max-width:760px){.b-dent footer{padding-bottom:40px}.b-dent .chero{min-height:0}}
+
+/* 기업 제휴: 간격 · 줄바꿈 · 업체별 칸 */
+.b-dent .biz-page > section{padding:56px 0}
+.b-dent .biz-page h2{margin:0 0 20px}
+.b-dent .biz-page p,.b-dent .biz-page .asklist li{word-break:keep-all;text-wrap:pretty}
+.b-dent .biz-page .pt p,.b-dent .biz-page .steps p,.b-dent .biz-page .lead{text-wrap:balance}
+.b-dent .biz-page .pt,.b-dent .biz-page .pt+.pt{padding:22px 20px;border:0;border-bottom:1px solid var(--ln)}
+.b-dent .biz-page .pt h3{margin-top:0}
+@media (max-width:760px){
+  .b-dent .biz-page > section{padding:36px 0}
+  .b-dent .biz-page .pt,.b-dent .biz-page .pt+.pt{padding:18px 0}
+  .b-dent .biz-page .steps li{padding:16px 0}
+}
