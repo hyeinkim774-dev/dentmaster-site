@@ -307,3 +307,45 @@
     update();
   });
 })();
+
+/* 처음 화면: 부위 고르기 · 매장 탭 · 글 더 보기 */
+(function () {
+  var d = document;
+  if (!d.querySelector('.pick')) return;
+  d.documentElement.classList.add('js');
+  function choose(sel, attr, val, prefix) {
+    d.querySelectorAll(sel).forEach(function (a) { a.classList.toggle('on', a.getAttribute(attr) === val); });
+    d.querySelectorAll('[id^="' + prefix + '"]').forEach(function (p) { p.classList.toggle('on', p.id === prefix + val); });
+  }
+  function part(k) {
+    var chip = d.querySelector('.pchips [data-part="' + k + '"]');
+    if (!chip) return;
+    choose('.pchips a', 'data-part', k, 'p-');
+    var label = d.querySelector('.flow-part');
+    if (label) label.textContent = chip.textContent + ' 사진';
+  }
+  function openInfo() {
+    var el = location.hash.length > 1 && d.getElementById(location.hash.slice(1));
+    if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+  }
+  d.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-part]');
+    if (p) {
+      e.preventDefault();
+      part(p.getAttribute('data-part'));
+      if (p.classList.contains('ptile')) d.getElementById('parts').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    var s = e.target.closest('[data-st]');
+    if (s) { e.preventDefault(); choose('.stabs a', 'data-st', s.getAttribute('data-st'), 'st-'); return; }
+    var m = e.target.closest('[data-more]');
+    if (m) {
+      var sec = m.closest('.home-blog'), on = sec.classList.toggle('open');
+      m.setAttribute('aria-expanded', on ? 'true' : 'false');
+      m.textContent = on ? '접기' : '블로그 글 더 보기';
+    }
+  });
+  part('bumper');
+  window.addEventListener('hashchange', openInfo);
+  openInfo();
+})();

@@ -149,12 +149,12 @@
       '<meta property="og:image:width" content="1200">\n' +
       '<meta property="og:image:height" content="630">\n' +
       '<meta name="twitter:card" content="summary_large_image">\n' +
-      '<meta name="theme-color" content="#0B0B0C">\n' +
+      '<meta name="theme-color" content="#102A43">\n' +
       '<meta name="format-detection" content="telephone=no">\n' +
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=3">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -225,7 +225,7 @@
       '  <button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '문자 문의</button>\n' +
       '</div>\n' +
       '<div class="mbar">' + mbar + '</div>\n' +
-      '<script src="' + P + 'site.js"></script>\n';
+      '<script src="' + P + 'site.js?v=3"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -240,111 +240,118 @@
   }
 
   /* ---------- 처음 화면 ---------- */
+  /* 부위 고르기: [열쇠, 이름, 짧은 이름, 설명, 첫 화면 사진, [[사례 번호, 사진 설명], ...]] */
+  var PARTS = [
+    ['bumper', '범퍼', '범퍼', '긁힘 · 찢김', 'cybertruck_bumper', [['cybertruck_bumper', '테슬라 사이버트럭 뒷범퍼', 'cybertruck'], ['x5f', 'BMW X5 앞범퍼']]],
+    ['door', '문짝', '문짝', '꺾임 · 찌그러짐', 'gla', [['gla', '벤츠 GLA 운전석 문'], ['glb', '벤츠 GLB 조수석 문']]],
+    ['fender', '휀더', '휀더', '긁힘 · 밀림', 'model3dt', [['model3dt', '테슬라 모델3 뒤휀더'], ['spur', '벤틀리 앞 휀더']]],
+    ['dent', '눌림 · 문콕', '눌림', '칠 없이 펴기', 'macan_hood', [['macan_hood', '포르쉐 마칸 앞바퀴 위', 'macan'], ['jetta', '폭스바겐 제타 뒷문']]],
+    ['wheel', '휠', '휠', '테두리 긁힘', 'wheel', [['wheel', '포르쉐 파나메라 휠']]],
+    ['etc', '석회수 · 보험', '석회수', '얼룩 · 사고 접수', 'lime', [['lime', '제네시스 GV80 지붕']]]
+  ];
+
+  function pickSec(X) {
+    var home = X.home;
+    var tiles = PARTS.map(function (p) {
+      return '<a class="ptile" href="#p-' + p[0] + '" data-part="' + p[0] + '"><img src="img/cases/' + p[4] + '_b.jpg" width="720" height="900" alt="' + esc(p[1] + ' ' + p[3]) + ' 수리 전"><span><b>' + esc(p[1]) + '</b><small>' + esc(p[3]) + '</small></span></a>';
+    }).join('');
+    return '<section class="pick"><div class="wrap">\n' +
+      '  <h1>내 차,<br><em>어디가</em> 다쳤나요?</h1>\n' +
+      '  <p class="pick-sub">부위를 누르면 고친 사진부터 보여 드려요</p>\n' +
+      '  <div class="ptiles">' + tiles + '</div>\n' +
+      '</div></section>\n\n';
+  }
+
+  function partsSec(X) {
+    var chips = PARTS.map(function (p, i) {
+      return '<a href="#p-' + p[0] + '" data-part="' + p[0] + '"' + (i ? '' : ' class="on"') + '>' + esc(p[2]) + '</a>';
+    }).join('');
+    var panels = PARTS.map(function (p, i) {
+      var pairs = p[5].map(function (q) {
+        var c = X.cmap[q[2] || q[0]];
+        if (!c) return '';
+        var url = safeUrl(c.url), s = X.store(c.store), name = esc(q[1]);
+        var cap = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + name + ' ↗</a>' : '<b>' + name + '</b>';
+        return '<figure class="pair"><div class="two">' +
+          '<div><img src="img/cases/' + q[0] + '_b.jpg" width="720" height="900" loading="lazy" alt="' + name + ' 수리 전"><span>전</span></div>' +
+          '<div><img src="img/cases/' + q[0] + '_a.jpg" width="720" height="900" loading="lazy" alt="' + name + ' 수리 후"><span class="a">후</span></div></div>' +
+          '<figcaption>' + cap + '<small>' + esc(s.name) + '</small></figcaption></figure>';
+      }).join('');
+      return '<div class="panel' + (i ? '' : ' on') + '" id="p-' + p[0] + '">\n' +
+        '    <h2>' + esc(p[1]) + ', 이렇게 고쳤어요</h2>\n' +
+        '    <div class="pairs">' + pairs + '</div>\n' +
+        '  </div>';
+    }).join('\n  ');
+    return '<section id="parts" class="parts"><div class="wrap">\n' +
+      '  <nav class="pchips" aria-label="부위">' + chips + '</nav>\n  ' + panels + '\n' +
+      '  <a class="more-line" href="cases.html">수리 사례 전체 보기 →</a>\n' +
+      '  <div class="flow"><h3>맡기는 순서</h3><ol><li><b>1</b>사진 두 장 문자로 보내기</li><li><b>2</b>가견적 · 수리 방법 안내</li><li><b>3</b>입고 · 수리</li></ol>' +
+      '<button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '<span><span class="flow-part">사진</span> 문자 문의</span></button></div>\n' +
+      '</div></section>\n\n';
+  }
+
+  function nearSec(X) {
+    var h = X.site.hours || {}, n = esc(X.site.name);
+    return '<section id="stores" class="near-s"><div class="wrap">\n' +
+      '  <h2>어느 매장이 가까우세요?</h2>\n' +
+      '  <div class="stabs">' + X.stores.map(function (s, i) {
+        return '<a href="#st-' + esc(s.id) + '" data-st="' + esc(s.id) + '"' + (i ? '' : ' class="on"') + '>' + esc(s.name.replace(/점$/, '')) + '</a>';
+      }).join('') + '</div>\n' +
+      '  <div class="scards">' + X.stores.map(function (s, i) {
+        var t = digits(s.tel);
+        return '<div class="scard' + (i ? '' : ' on') + '" id="st-' + esc(s.id) + '">\n' +
+          '    <h3><a href="stores/' + esc(s.id) + '.html">' + n + ' ' + esc(s.name) + '</a></h3>\n' +
+          '    <p>' + lines(s.address) + '<br>' + esc(s.near) + '<br>' + [h.week, h.sat].filter(Boolean).map(esc).join(' · ') + (h.off ? '<br>' + esc(h.off) : '') + '</p>\n' +
+          '    <a class="num" href="tel:' + t + '">' + esc(s.tel) + '</a>\n' +
+          '    <div class="acts"><a class="k" href="tel:' + t + '">전화 문의</a><a href="' + sms(s.mobile) + '">문자 문의</a>' +
+          '<a href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">길찾기</a></div>\n' +
+          '    <div class="subl"><a href="stores/' + esc(s.id) + '.html">매장 소개</a><a href="https://m.place.naver.com/place/' + esc(s.place) + '/review/visitor" target="_blank" rel="noopener">리뷰</a>' +
+          '<a href="tel:' + digits(s.mobile) + '">' + esc(s.mobile) + '</a></div>\n' +
+          '  </div>';
+      }).join('\n  ') + '</div>\n' +
+      '</div></section>\n\n';
+  }
+
   function pageIndex(X) {
-    var site = X.site, home = X.home, hc = X.hero, n = esc(site.name), o = site.origin;
+    var site = X.site, home = X.home, o = site.origin;
     var ld = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: o,
       subOrganization: X.stores.map(function (s) {
         return { '@type': 'AutoRepair', name: site.name + ' ' + s.name, url: o + '/stores/' + s.id, telephone: s.tel };
       }) };
-    var hero = '';
-    if (hc) {
-      var hs = X.store(hc.store), hurl = safeUrl(hc.url);
-      hero = '<section class="ba-sec"><div class="wrap ba-grid">\n' +
-        '  <div class="ba-txt">\n' +
-        '    <span class="eyebrow">수리 전 · 후</span>\n' +
-        '    <h2 class="h2">' + esc(home.heroText) + '</h2>\n' +
-        '    <p class="ba-hint">가운데 막대를 좌우로 밀어 보세요</p>\n' +
-        '  </div>\n' +
-        '  <div class="shot ba-col"><div class="ba" style="--p:70%">\n' +
-        '    <img src="' + esc(hc.heroAfter || hc.after) + '" width="720" height="720" alt="' + esc(hc.alt) + ' 수리 후">\n' +
-        '    <div class="ba-b"><img src="' + esc(hc.heroBefore || hc.before) + '" width="720" height="720" alt="' + esc(hc.alt) + ' 수리 전"></div>\n' +
-        '    <span class="ba-line" aria-hidden="true"></span>\n' +
-        '    <span class="t b">수리 전</span><span class="t a">수리 후</span>\n' +
-        '    <input type="range" min="0" max="100" value="70" aria-label="수리 전후 비교 — 좌우로 밀어 보기">\n' +
-        '  </div>\n' +
-        '  <p class="cap">' + (hurl ? '<a href="' + esc(hurl) + '" target="_blank" rel="noopener">' : '<span>') +
-        '<b>' + esc(hc.alt) + ' 복원</b>' + (hurl ? '</a>' : '</span>') +
-        '<a class="pill" href="stores/' + esc(hs.id) + '.html">' + esc(hs.name) + '</a></p></div>\n' +
-        '</div></section>\n\n';
-    }
-    var servicesSec = '<section id="services" class="sec-y"><div class="wrap">\n' +
-      '  <span class="eyebrow">서비스</span><h2 class="h2">무엇을 하나요</h2>\n' +
-      '  <div class="svc-list">' + (X.data.services || []).map(function (v, i) {
-        return '<div class="svc-row"><i>' + pad2(i + 1) + '</i><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>';
-      }).join('') + '</div>\n' +
-      '</div></section>\n\n';
-    var storesSec = '<section id="stores" class="sec-w"><div class="wrap">\n' +
-      '  <span class="eyebrow">매장 안내</span><h2 class="h2">가까운 매장</h2>\n' +
-      '  <div class="srows">' + X.stores.map(function (s) {
-        var t = digits(s.tel), h = site.hours || {};
-        return '<div class="srow">\n' +
-          '  <div class="sn"><small>' + n + '</small><h3><a href="stores/' + esc(s.id) + '.html">' + esc(s.name) + '</a></h3><span class="near">' + esc(s.near) + '</span></div>\n' +
-          '  <div class="si"><span>주소</span>' + lines(s.address) + '</div>\n' +
-          '  <div class="si"><span>전화 · 휴대폰</span><a href="tel:' + t + '">' + esc(s.tel) + '</a><br><a href="tel:' + digits(s.mobile) + '">' + esc(s.mobile) + '</a></div>\n' +
-          '  <div class="si"><span>영업시간</span>' + [h.week, h.sat, h.off].filter(Boolean).map(esc).join('<br>') + '</div>\n' +
-          '  <div class="sa"><a href="tel:' + t + '">전화</a><a href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">길찾기</a>' +
-          '<a class="k" href="https://m.place.naver.com/place/' + esc(s.place) + '/review/visitor" target="_blank" rel="noopener">리뷰</a></div>\n' +
-          '</div>';
-      }).join('') + '</div>\n' +
-      '</div></section>\n\n';
-    var casesSec = '<section id="cases" class="sec-k"><div class="wrap">\n' +
-      '  <div class="sec-head">\n' +
-      '    <div><span class="eyebrow">수리 사례</span><h2 class="h2">대표 수리 사례</h2><p class="lead">' + esc(home.casesLead) + '</p></div>\n' +
-      '    <a class="btn line" href="cases.html">사례 전체 보기 →</a>\n' +
-      '  </div>\n' +
-      '  <div class="grid">' + cards(X.pick(home.featured), X, '') + '</div>\n' +
-      '  <div class="more m-only"><a class="btn line" href="cases.html">사례 전체 보기 →</a></div>\n' +
-      '</div></section>\n\n';
-    return INDEX_TOP +
-      head(X, { P: '', title: site.title, ogTitle: home.ogTitle, desc: home.description, canon: o + '/', ld: ld }) +
-      '</head>\n<body>\n' + top(X, '', '') +
-      '<main id="main">\n\n' +
-      '<section class="chero"><div class="wrap">\n' +
-      '  <div class="copy">\n' +
-      '    <span class="eyebrow">' + esc(home.eyebrow) + '</span>\n' +
-      '    <h1>' + lines(home.title).replace('교체', '<span class="w-swap">교체</span>').replace('복원', '<span class="w-fix">복원</span>') + '</h1>\n' +
-      (home.lead ? '    <p class="lead">' + lines(home.lead) + '</p>\n' : '') +
-      '    <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="photo">문자 문의</button><a class="btn ghost" href="#stores">가까운 매장</a></div>\n' +
-      '  </div>\n' +
-      (hc ? '  <figure class="shot"><img src="' + esc(hc.after) + '" width="720" height="900" fetchpriority="high" alt="' + esc(hc.alt) + ' 수리 후">' +
-        '<figcaption class="cap"><b>' + esc(hc.alt) + ' 복원</b><span class="pill">' + esc(X.store(hc.store).name) + '</span></figcaption></figure>\n'
-        : '  <img src="img/hero-m.jpg" alt="">\n') +
-      '</div></section>\n\n' +
-      /* 검정 배너: 사진과 문구를 바꾸려면 여기를 고쳐요 */
-      '<section class="promo"><div class="wrap">\n' +
-      '  <h2 class="h2 quote"><i aria-hidden="true">“</i>사이버트럭도 교체 없이<i aria-hidden="true">”</i></h2>\n' +
-      '  </div><p class="swipe-hint">가운데 막대를 좌우로 밀어 보세요</p><div class="shot"><div class="ba" style="--p:70%">' +
-      '<img src="img/cases/cybertruck_bumper_a.jpg" width="720" height="720" loading="lazy" alt="뒷범퍼를 복원한 테슬라 사이버트럭">' +
-      '<div class="ba-b"><img src="img/cases/cybertruck_bumper_b.jpg" width="720" height="720" loading="lazy" alt="찍히고 찢긴 테슬라 사이버트럭 뒷범퍼 수리 전"></div>' +
-      '<span class="ba-line" aria-hidden="true"></span><span class="t b">수리 전</span><span class="t a">수리 후</span>' +
-      '<input type="range" min="0" max="100" value="70" aria-label="사이버트럭 수리 전후 비교 — 좌우로 밀어 보기"></div>' +
-      '<p class="cap"><span><b>테슬라 사이버트럭 뒷범퍼 복원</b></span><span class="pill">강남점</span></p></div>\n' +
-      '</section>\n\n' +
-      casesSec +
-      hero +
-      servicesSec +
-      storesSec +
-      '<section id="blog"><div class="wrap">\n' +
-      '  <div class="cars"><em class="eyebrow">차종별 수리 사례 찾기</em>' + X.brands.map(function (b) {
+    var blogSec = '<section id="blog" class="home-blog"><div class="wrap">\n' +
+      '  <h2>최근 수리 글</h2>\n' +
+      '  <div class="posts">' + posts(X.posts.slice(0, 8), X, '') + '</div>\n' +
+      '  <button class="more-btn" type="button" data-more aria-expanded="false">블로그 글 더 보기</button>\n' +
+      '  <div class="more-box">\n' +
+      '    <p>' + esc(home.blogLead) + '</p>\n' +
+      '    <div class="blinks">' + blinks(X) + '</div>\n' +
+      '    <div class="cars"><em class="eyebrow">차종별 수리 사례 찾기</em>' + X.brands.map(function (b) {
         return '<a href="cases.html?brand=' + encodeURIComponent(b) + '">' + esc(b) + '</a>';
       }).join('') + '</div>\n' +
-      '  <span class="eyebrow">블로그</span><h2 class="h2">블로그 새 글</h2><p class="lead">' + esc(home.blogLead) + '</p>\n' +
-      '  <div class="posts">' + posts(X.posts.slice(0, 8), X, '') + '</div>\n' +
-      '  <div class="blinks">' + blinks(X) + '</div>\n' +
-      '</div></section>\n\n' +
-      '<section class="guides" id="guides"><div class="wrap">\n' +
-      '  <span class="eyebrow">알아두기</span><h2 class="h2">고치기 전에 알아두기</h2>\n' +
-      '  <div class="g-grid">' + (X.data.guides || []).map(function (g) {
+      '  </div>\n' +
+      '</div></section>\n\n';
+    var bizSec = X.b2b.title ? '<section class="home-biz"><div class="wrap"><a href="business.html">\n' +
+      '  <small>기업 제휴</small><b>' + lines(X.b2b.title) + '</b><span>안내 보기 →</span>\n' +
+      '</a></div></section>\n\n' : '';
+    var infoSec = '<section class="home-info"><div class="wrap">\n' +
+      '  <h2>' + lines(home.title) + '</h2>\n' +
+      '  <details id="services"><summary>서비스 · 무엇을 하나요</summary>\n' +
+      '    <div class="svc-list">' + (X.data.services || []).map(function (v) {
+        return '<div class="svc-row"><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>';
+      }).join('') + '</div></details>\n' +
+      '  <details id="guides"><summary>고치기 전에 알아두기</summary>\n' +
+      '    <div class="g-grid">' + (X.data.guides || []).map(function (g) {
         var u = safeUrl(g.url);
         var inner = '<i>' + esc(g.tag) + '</i><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p>';
         return u ? '<a class="g" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '<span class="go">블로그에서 읽기 ↗</span></a>'
           : '<div class="g">' + inner + '</div>';
-      }).join('') + '</div>\n' +
-      '</div></section>\n\n' +
-      (X.b2b.title ? '<section class="b2b-band"><div class="wrap">\n' +
-      '  <div><span class="eyebrow">기업 제휴</span><h2 class="h2">' + lines(X.b2b.title) + '</h2><p class="lead">' + esc(X.b2b.lead) + '</p></div>\n' +
-      '  <div>' + who(X) + '<a class="btn line" href="business.html">기업 제휴 안내 →</a></div>\n' +
-      '</div></section>\n\n' : '') +
+      }).join('') + '</div></details>\n' +
+      '</div></section>\n\n';
+    return INDEX_TOP +
+      head(X, { P: '', title: site.title, ogTitle: home.ogTitle, desc: home.description, canon: o + '/', ld: ld }) +
+      '</head>\n<body class="home">\n' + top(X, '', '') +
+      '<main id="main">\n\n' +
+      pickSec(X) + partsSec(X) + nearSec(X) + blogSec + bizSec + infoSec +
       consult(X, CONSULT_SHEET) +
       '</main>\n' +
       bottom(X, '', mbarSheet()) +
