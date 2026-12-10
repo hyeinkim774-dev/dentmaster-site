@@ -450,7 +450,7 @@
       '  <p>' + esc(s.address) + '<br>전화 ' + esc(s.tel) + ' · 휴대폰 ' + esc(s.mobile) + '</p>\n' +
       '  <div class="cta"><a class="btn pri" href="tel:' + t + '">' + IC.tel + esc(s.tel) + '</a><a class="btn ghost" href="' + m + '">' + IC.cam + '문자 문의</a>' +
       '<a class="btn ghost" href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">' + IC.pin + '길찾기</a></div>\n' +
-      '</div></div>\n\n' + faqSec +
+      '</div></div>\n\n' + casesSec + '\n' +
       '<section class="tight"><div class="wrap info">\n' +
       '  <div class="box"><h2>매장 정보</h2>\n' +
       '    <dl class="dl">\n' +
@@ -472,12 +472,12 @@
       '    </ul>\n' +
       '  </div>\n' +
       '</div></section>\n\n' +
-      casesSec + '\n' +
       '<section class="blog"><div class="wrap">\n' +
       '  <div class="sec-head"><div><div class="eyebrow">블로그</div><h2 class="h2">' + esc(s.name) + (mine.length ? ' 최근 수리 기록' : ' 최근 수리 사례') + '</h2></div>' + blogBtn + '</div>\n' +
       '  <div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id && !shown[p.id]; }).slice(0, 8), X, '../') + '</div>\n' +
       (blogBtn ? '  <div class="more m-only">' + blogBtn + '</div>\n' : '') +
       '</div></section>\n\n' +
+      faqSec +
       '<section><div class="wrap">\n' +
       '  <div class="eyebrow">매장 안내</div><h2 class="h2">다른 매장</h2>\n' +
       '  <div class="others' + (others.length <= 2 ? ' two' : '') + '">' + others.map(function (x) {
