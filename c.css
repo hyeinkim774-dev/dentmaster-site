@@ -308,3 +308,67 @@ html.b-dent{--bg:#fff;--bg2:#F4F4F5;--tx:#111113;--sub:#55555B;--ln:#E6E6E9;--y:
 /* 사이버트럭 사진 아래에도 위와 같은 검은 여백 */
 .b-dent .promo{padding-bottom:76px}
 @media (max-width:760px){.b-dent .promo{padding-bottom:60px}}
+
+/* 사이버트럭 전 · 후 비교 */
+.b-dent .promo .ba{max-width:none;width:100%;aspect-ratio:4/3;border-radius:0;margin:0}
+.b-dent .swipe-hint{margin:14px 0 0;color:#C9C9CE;font-size:15px;font-weight:700;text-align:center}
+/* 차종으로 수리 사례 찾기 */
+.b-dent .cars em.eyebrow{display:block;width:100%;text-align:left;margin:0 0 14px}
+@media (min-width:761px){.b-dent #blog{padding-top:24px}}
+@media (max-width:760px){
+  /* 첫 화면: 버튼과 큰 사진은 빼고, 전·후 비교를 바로 아래에 */
+  .b-dent main:has(>.chero){display:flex;flex-direction:column}
+  .b-dent main:has(>.chero)>*{order:4;min-width:0}
+  .b-dent main>.chero{order:1}
+  .b-dent main:has(>.chero)>.ba-sec{order:2;padding:0 0 36px}
+  .b-dent main>.promo{order:3}
+  .b-dent .chero .cta,.b-dent .chero .shot,.b-dent .chero .wrap>img{display:none}
+  .b-dent .chero .wrap{padding:44px 0 36px;gap:0}
+  .b-dent .chero .eyebrow{margin-bottom:22px}
+  .b-dent main>.ba-sec .ba-grid{display:flex;flex-direction:column;gap:12px}
+  .b-dent main>.ba-sec .ba-txt{order:2}
+  .b-dent main>.ba-sec .ba-txt .eyebrow,.b-dent main>.ba-sec .ba-txt .h2{display:none}
+  .b-dent #stores{padding-bottom:24px}
+  .b-dent #blog{padding-top:16px}
+}
+/* 블로그 버튼 세 개는 한 줄에 */
+@media (max-width:760px){
+  .b-dent .blinks{display:flex;flex-wrap:nowrap;gap:6px}
+  .b-dent .blinks a{flex:1 1 0;min-width:0;display:flex;justify-content:center;align-items:center;padding:9px 2px;font-size:clamp(12px,3.4vw,14px);white-space:nowrap}
+}
+
+/* 전 · 후 비교 사진 두 장은 같은 크기 */
+.b-dent .ba-sec .ba,.b-dent .promo .ba{aspect-ratio:1/1;width:100%;max-width:520px;border-radius:20px;margin:0 auto}
+.b-dent .promo .shot{max-width:520px}
+.b-dent .promo .swipe-hint{margin:36px 0 0}
+.b-dent .promo .shot{margin-top:16px}
+@media (max-width:760px){
+  .b-dent .promo .shot{margin-left:18px;margin-right:18px}
+  .b-dent main>.ba-sec .ba-txt{order:0}
+  .b-dent main>.ba-sec .ba-hint{margin:0 0 4px;font-size:15px;font-weight:700;text-align:center}
+  .b-dent main>.ba-sec{padding:12px 0 52px}
+  .b-dent .promo{padding-top:56px}
+  /* 문단 사이 간격 */
+  .b-dent .h2{margin-bottom:18px}
+  .b-dent .lead{margin-top:0}
+  .b-dent .chero .eyebrow{margin-bottom:30px}
+  .b-dent .chero .wrap{padding:52px 0 44px}
+  .b-dent .g p,.b-dent .card h3,.b-dent .svc-row p{margin-top:14px}
+}
+.b-dent .promo .ba img{height:100%;width:100%;object-fit:cover;margin:0}
+/* 막대 안내 글씨는 예전 모양 그대로: 보통 굵기 */
+.b-dent .ba-sec .ba-hint,.b-dent main>.ba-sec .ba-hint,.b-dent .promo .swipe-hint{font-size:14px;font-weight:400;letter-spacing:-.01em;line-height:1.6;color:#55555B}
+.b-dent .promo .swipe-hint{color:#C9C9CE}
+
+/* 차명 · 지점명은 사진 밖 아래에 */
+.b-dent .shot .cap,.b-dent .ba-col .cap,.b-dent .chero .shot .cap,.b-dent .promo .shot .cap{position:static;display:flex;justify-content:center;align-items:center;max-width:none;margin:12px 0 0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:2px 10px}
+.b-dent .shot .cap b,.b-dent .shot .cap a,.b-dent .shot .cap .pill{font-size:15px}
+.b-dent .shot .cap .pill{padding-left:10px}
+.b-dent .promo .shot .cap b,.b-dent .promo .shot .cap .pill{color:#fff}
+.b-dent .promo .shot .cap .pill{border-left-color:rgba(255,255,255,.45)}
+/* 사진 밖 아래, 상자 모양은 그대로 (오른쪽 정렬) */
+.b-dent .shot .cap,.b-dent .ba-col .cap,.b-dent .chero .shot .cap,.b-dent .promo .shot .cap{display:flex;width:max-content;max-width:100%;margin:10px 0 0 auto;padding:3px 9px;gap:2px 8px;border-radius:6px;background:#ECECEF}
+.b-dent .shot .cap b,.b-dent .shot .cap a,.b-dent .shot .cap .pill,.b-dent .promo .shot .cap b,.b-dent .promo .shot .cap .pill{font-size:13px;color:#111113}
+.b-dent .shot .cap .pill,.b-dent .promo .shot .cap .pill{padding-left:8px;border-left-color:rgba(17,17,19,.35)}
+/* 가운데 화살표 상자 작게 */
+.b-dent .ba-line:after{width:34px;height:34px;margin:-17px 0 0 -17px;background-size:15px auto;background-position:center;background-repeat:no-repeat}

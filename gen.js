@@ -255,15 +255,15 @@
         '    <h2 class="h2">' + esc(home.heroText) + '</h2>\n' +
         '    <p class="ba-hint">가운데 막대를 좌우로 밀어 보세요</p>\n' +
         '  </div>\n' +
-        '  <div class="shot ba-col"><div class="ba">\n' +
-        '    <img src="' + esc(hc.after) + '" width="720" height="900" alt="' + esc(hc.alt) + ' 수리 후">\n' +
-        '    <div class="ba-b"><img src="' + esc(hc.before) + '" width="720" height="900" alt="' + esc(hc.alt) + ' 수리 전"></div>\n' +
+        '  <div class="shot ba-col"><div class="ba" style="--p:70%">\n' +
+        '    <img src="' + esc(hc.heroAfter || hc.after) + '" width="720" height="720" alt="' + esc(hc.alt) + ' 수리 후">\n' +
+        '    <div class="ba-b"><img src="' + esc(hc.heroBefore || hc.before) + '" width="720" height="720" alt="' + esc(hc.alt) + ' 수리 전"></div>\n' +
         '    <span class="ba-line" aria-hidden="true"></span>\n' +
         '    <span class="t b">수리 전</span><span class="t a">수리 후</span>\n' +
-        '    <input type="range" min="0" max="100" value="50" aria-label="수리 전후 비교 — 좌우로 밀어 보기">\n' +
+        '    <input type="range" min="0" max="100" value="70" aria-label="수리 전후 비교 — 좌우로 밀어 보기">\n' +
         '  </div>\n' +
         '  <p class="cap">' + (hurl ? '<a href="' + esc(hurl) + '" target="_blank" rel="noopener">' : '<span>') +
-        '<b>' + esc(home.heroModel) + '</b>' + (hurl ? '</a>' : '</span>') +
+        '<b>' + esc(hc.alt) + ' 복원</b>' + (hurl ? '</a>' : '</span>') +
         '<a class="pill" href="stores/' + esc(hs.id) + '.html">' + esc(hs.name) + '</a></p></div>\n' +
         '</div></section>\n\n';
     }
@@ -307,21 +307,25 @@
       '    <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="photo">사진으로 상담하기</button><a class="btn ghost" href="#stores">가까운 매장</a></div>\n' +
       '  </div>\n' +
       (hc ? '  <figure class="shot"><img src="' + esc(hc.after) + '" width="720" height="900" fetchpriority="high" alt="' + esc(hc.alt) + ' 수리 후">' +
-        '<figcaption class="cap"><b>' + esc(home.heroModel) + ' 수리 후</b><span class="pill">' + esc(X.store(hc.store).name) + '</span></figcaption></figure>\n'
+        '<figcaption class="cap"><b>' + esc(hc.alt) + ' 복원</b><span class="pill">' + esc(X.store(hc.store).name) + '</span></figcaption></figure>\n'
         : '  <img src="img/hero-m.jpg" alt="">\n') +
       '</div></section>\n\n' +
       /* 검정 배너: 사진과 문구를 바꾸려면 여기를 고쳐요 */
       '<section class="promo"><div class="wrap">\n' +
       '  <h2 class="h2 quote"><i aria-hidden="true">“</i>사이버트럭도 교체 없이<i aria-hidden="true">”</i></h2>\n' +
-      '  </div><figure class="shot"><img src="img/auto/224500065197_a.jpg" width="960" height="720" loading="lazy" alt="뒷범퍼를 복원한 테슬라 사이버트럭">' +
-      '<figcaption class="cap"><b>테슬라 사이버트럭 휠 범퍼 복원</b><span class="pill">강남점</span></figcaption></figure>\n' +
+      '  </div><p class="swipe-hint">가운데 막대를 좌우로 밀어 보세요</p><div class="shot"><div class="ba" style="--p:70%">' +
+      '<img src="img/cases/cybertruck_bumper_a.jpg" width="720" height="720" loading="lazy" alt="뒷범퍼를 복원한 테슬라 사이버트럭">' +
+      '<div class="ba-b"><img src="img/cases/cybertruck_bumper_b.jpg" width="720" height="720" loading="lazy" alt="찍히고 찢긴 테슬라 사이버트럭 뒷범퍼 수리 전"></div>' +
+      '<span class="ba-line" aria-hidden="true"></span><span class="t b">수리 전</span><span class="t a">수리 후</span>' +
+      '<input type="range" min="0" max="100" value="70" aria-label="사이버트럭 수리 전후 비교 — 좌우로 밀어 보기"></div>' +
+      '<p class="cap"><span><b>테슬라 사이버트럭 뒷범퍼 복원</b></span><span class="pill">강남점</span></p></div>\n' +
       '</section>\n\n' +
       casesSec +
       hero +
       servicesSec +
       storesSec +
       '<section id="blog"><div class="wrap">\n' +
-      '  <div class="cars"><em>차종으로 찾기</em>' + X.brands.map(function (b) {
+      '  <div class="cars"><em class="eyebrow">차종으로 수리 사례 찾기</em>' + X.brands.map(function (b) {
         return '<a href="cases.html?brand=' + encodeURIComponent(b) + '">' + esc(b) + '</a>';
       }).join('') + '</div>\n' +
       '  <span class="eyebrow">블로그</span><h2 class="h2">블로그 새 글</h2><p class="lead">' + esc(home.blogLead) + '</p>\n' +

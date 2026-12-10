@@ -20,7 +20,7 @@
   "lead": "",
   "heroCase": "macan",
   "heroModel": "포르쉐 마칸",
-  "heroText": "본넷 깊은 눌림, {m}{pc}교체 없이 펴고 칠하기",
+  "heroText": "바퀴 위 깊은 눌림, {m}{pc}교체 없이 펴고 칠하기",
   "featured": [
    "macan",
    "v90",
@@ -451,12 +451,12 @@
    "store": "gangnam",
    "brand": "포르쉐",
    "date": "2026.09.09",
-   "title": "포르쉐 마칸 본넷 눌림, 교체 없이 폈어요",
-   "work": "알루미늄 본넷 · 판금도색",
-   "alt": "포르쉐 마칸 본넷 눌림",
+   "title": "포르쉐 마칸 앞바퀴 위 눌림, 교체 없이 폈어요",
+   "work": "앞바퀴 위 · 판금도색",
+   "alt": "포르쉐 마칸 앞바퀴 위 눌림",
    "url": "https://blog.naver.com/dentmaster7/224405120422",
    "before": "img/cases/macan_b.jpg",
-   "after": "img/cases/macan_a.jpg"
+   "after": "img/cases/macan_a.jpg", "heroBefore": "img/cases/macan_hood_b.jpg", "heroAfter": "img/cases/macan_hood_a.jpg"
   },
   {
    "id": "mygap",

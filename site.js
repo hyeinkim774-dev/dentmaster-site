@@ -263,3 +263,47 @@
     })
     .catch(function () { /* 못 읽으면 지금 목록 그대로 */ });
 })();
+
+/* 옆으로 넘기는 목록에는 화살표를 붙여요 (넘길 것이 있을 때만) */
+(function () {
+  var d = document;
+  var st = d.createElement('style');
+  st.textContent = '.swipe{position:relative;min-width:0}' +
+    '.swipe>.sw-btn{position:absolute;top:var(--sw-top,50%);z-index:5;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:rgba(17,17,19,.82);color:#fff;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.28);font-size:28px;line-height:1;display:grid;place-items:center;padding:0 0 4px;cursor:pointer}' +
+    '.swipe>.sw-prev{left:-10px}.swipe>.sw-next{right:-10px}.swipe>.sw-btn[hidden]{display:none}' +
+    '.sw-tip{margin:24px 0 10px;text-align:right;font-size:15px;font-weight:700;color:#55555B}.sw-tip+.swipe>.grid,.sw-tip+.swipe>.srows{margin-top:0}';
+  d.head.appendChild(st);
+
+  d.querySelectorAll('#cases .grid,#stores .srows,.filters').forEach(function (list) {
+    var box = d.createElement('div');
+    box.className = 'swipe';
+    list.parentNode.insertBefore(box, list);
+    box.appendChild(list);
+    var isFilter = list.classList.contains('filters');
+    if (list.matches('#cases .grid')) box.style.setProperty('--sw-top', '34%');
+    function btn(cls, mark, label, dir) {
+      var b = d.createElement('button');
+      b.type = 'button'; b.className = 'sw-btn ' + cls; b.textContent = mark; b.setAttribute('aria-label', label);
+      b.addEventListener('click', function () { list.scrollBy({ left: dir * list.clientWidth * 0.84, behavior: 'smooth' }); });
+      box.appendChild(b);
+      return b;
+    }
+    var prev = btn('sw-prev', '‹', '이전 보기', -1), next = btn('sw-next', '›', '다음 보기', 1);
+    var tip = null;
+    if (!isFilter) {
+      tip = d.createElement('p'); tip.className = 'sw-tip'; tip.textContent = '옆으로 밀어서 더 보기 →';
+      box.parentNode.insertBefore(tip, box);
+    }
+    function update() {
+      var max = list.scrollWidth - list.clientWidth;
+      prev.hidden = max < 8 || list.scrollLeft < 8;
+      next.hidden = max < 8 || list.scrollLeft > max - 8;
+      if (tip) tip.hidden = max < 8;
+    }
+    list.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    if (window.MutationObserver) new MutationObserver(update).observe(list, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    update();
+  });
+})();
