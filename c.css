@@ -1,0 +1,302 @@
+/* 시안 C · 밝은 모바일 우선 디자인 — dent.css · brand.css 위에 덮어써요 */
+html.b-dent{--bg:#fff;--bg2:#F4F4F5;--tx:#111113;--sub:#55555B;--ln:#E6E6E9;--y:#111113;--y2:#33333A;--acc-tx:#55555B;--logo:#111113;--k:#fff;--k2:#F4F4F5;--k3:#E6E6E9;--ink:#111113;--mut:#5F5F66;--line:#E6E6E9;--paper:#fff;background:#fff;color-scheme:light}
+.b-dent body{background:#fff;color:#111113;font-size:16px;line-height:1.65;letter-spacing:-.01em}
+.b-dent :focus-visible{outline-color:#2455D6}
+
+/* 글씨: 크고 또렷하게 */
+.b-dent .h2{font-size:40px;font-weight:800;line-height:1.3;letter-spacing:-.035em;margin-top:0}
+.b-dent .lead{font-size:17px;color:var(--sub)}
+.b-dent .eyebrow,.b-dent .sec-y .eyebrow{background:none;color:var(--sub);padding:0;font-size:15px;font-weight:700;letter-spacing:0;margin-bottom:8px}
+.b-dent .eyebrow:before{display:none}
+.b-dent section{padding:88px 0}
+
+/* 버튼: 둥근 알약 모양 */
+.b-dent .btn{border-radius:999px;font-weight:700}
+.b-dent .btn.y,.b-dent .btn.pri,.b-dent .hd .btn.y,.b-dent .consult .btn,.b-dent .mnav .btn.pri{background:#111113;border:2px solid #111113;color:#fff}
+.b-dent .btn.y:hover,.b-dent .btn.pri:hover,.b-dent .consult .btn:hover{background:#33333A;border-color:#33333A;color:#fff}
+.b-dent .btn.line,.b-dent .sec-k .btn.line,.b-dent .btn.ghost{border:1.5px solid #111113;color:#111113;background:transparent}
+.b-dent .btn.line:hover,.b-dent .sec-k .btn.line:hover{background:#111113;color:#fff}
+
+/* 머리글 */
+.b-dent .util{background:#F4F4F5;color:var(--sub);border:0}
+.b-dent .util a b{color:#111113}
+.b-dent .hd{background:rgba(255,255,255,.95);border-bottom:1px solid var(--ln);color:#111113}
+.b-dent .wm .lg{color:#111113}
+.b-dent .wm span{color:var(--sub);border-left-color:var(--ln)}
+.b-dent .nav a{color:#111113}
+.b-dent .nav a:hover{color:#111113;text-decoration:underline;text-underline-offset:6px}
+.b-dent .nav a[aria-current]{background:#111113;color:#fff;border-radius:999px}
+.b-dent .menu{color:#111113;border:0}
+
+/* 첫 화면: 글 먼저, 사진은 옆(휴대폰은 아래) */
+.b-dent .chero{background:#DCDDDF;padding:0}
+.b-dent .chero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding-top:48px;padding-bottom:48px}
+.b-dent .chero h1{font-size:52px;font-weight:800;line-height:1.3;letter-spacing:-.04em}
+.b-dent .chero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.b-dent .chero img{display:block;width:100%;max-height:640px;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+
+/* 검정 배너 */
+.b-dent .promo{background:#0B0B0C;color:#fff;text-align:center;padding:64px 0 0}
+.b-dent .promo p{color:#C9C9CE;margin-top:10px}
+.b-dent .promo img{display:block;width:100%;max-width:960px;margin:32px auto 0;aspect-ratio:4/3;object-fit:cover}
+
+/* 구역 바탕 */
+.b-dent .sec-k,.b-dent .sec-y,.b-dent .sec-w,.b-dent .guides,.b-dent #blog,.b-dent .ba-sec,.b-dent .about-s,.b-dent .faq-s,.b-dent .sub{background:#fff;color:#111113;border-top:0}
+.b-dent .sec-k .lead,.b-dent .about-s .lead,.b-dent .faq dd{color:var(--sub)}
+
+/* 수리 전·후 */
+.b-dent .ba-sec .ba{aspect-ratio:4/5;max-width:520px;border-radius:20px}
+.b-dent .ba-sec .ba-cap,.b-dent .ba-cap b,.b-dent .ba-cap a.st{color:#111113}
+.b-dent .ba-sec .ba-hint{color:var(--sub)}
+.b-dent .ba-line,.b-dent .ba-line:after{background-color:#fff}
+.b-dent .ba-line:after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12'%3E%3Cpath d='M0 6l6-5v10zM20 6l-6-5v10z' fill='%23111113'/%3E%3C/svg%3E")}
+.b-dent .tag{background:#fff;color:#111113;border-radius:999px;margin:8px;font-size:13px}
+.b-dent .tag.a{background:#111113;color:#fff}
+
+/* 카드 */
+.b-dent .grid{gap:16px}
+.b-dent .card{background:#F4F4F5;color:#111113;border-radius:18px;overflow:hidden}
+.b-dent a.card:after{border-color:#111113;border-radius:18px}
+.b-dent .card .ph{background:#fff}
+.b-dent .card p{color:var(--sub)}
+.b-dent .meta .st{border-color:#BDBDC2;color:#111113;border-radius:999px;padding:1px 9px}
+
+/* 서비스: 칸 나눠 보기 */
+.b-dent .svc-list{grid-template-columns:repeat(3,1fr);gap:12px;border:0}
+.b-dent .svc-row{display:block;background:#F4F4F5;border:0;border-radius:18px;padding:24px}
+.b-dent .svc-row i{display:none}
+.b-dent .svc-row p{color:var(--sub)}
+
+/* 매장 */
+.b-dent .srows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border:0}
+.b-dent .srow{display:flex;flex-direction:column;gap:16px;background:#F4F4F5;border:0;border-radius:20px;padding:28px 24px}
+.b-dent .srow h3{margin-top:0;font-weight:800}
+.b-dent .srow .near{background:none;color:var(--sub);padding:0;margin-top:4px}
+.b-dent .srow .si{color:#111113}
+.b-dent .srow .sa{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.b-dent .srow .sa a{border:1.5px solid #111113;border-radius:999px;color:#111113}
+.b-dent .srow .sa a.k,.b-dent .srow .sa a:hover{background:#111113;color:#fff;border-color:#111113}
+
+/* 블로그 · 알아두기 */
+.b-dent .cars{display:flex;flex-wrap:wrap;gap:8px}
+.b-dent .cars em{width:100%}
+.b-dent .cars a{background:#F4F4F5;border:0;border-radius:999px;color:#111113;padding:10px 18px}
+.b-dent .cars a:hover,.b-dent .blinks a:hover{background:#111113;color:#fff}
+.b-dent .posts,.b-dent .g-grid{border-color:var(--ln)}
+.b-dent .post .th{border-radius:12px;background:#F4F4F5}
+.b-dent .blinks a{border:1.5px solid #111113;border-radius:999px}
+.b-dent .g-grid{gap:12px;border:0}
+.b-dent .g,.b-dent .g+.g{background:#F4F4F5;border:0;border-radius:18px;padding:28px 24px}
+.b-dent .g .go{border-bottom:2px solid #111113}
+
+/* 상담 띠 · 바닥글 */
+.b-dent .consult{background:#E9EEFB;color:#111113;border:0;text-align:center}
+.b-dent .consult .wrap{flex-direction:column;gap:24px}
+.b-dent .consult p{color:var(--sub)}
+.b-dent footer{background:#F4F4F5;color:var(--sub);border-top:0}
+.b-dent footer h5{color:#111113}
+.b-dent footer a:hover{color:#111113}
+
+/* 휴대폰 메뉴 · 아래 고정 버튼 */
+.b-dent .mnav{background:#fff;color:#111113}
+.b-dent .mnav .mst a{background:#F4F4F5;border:0;border-radius:14px;color:#111113}
+.b-dent .mnav .mst small{color:var(--sub)}
+.b-dent .mnav .x{border:0}
+.b-dent .mbar{background:#fff;border-top:1px solid var(--ln)}
+.b-dent .mbar button,.b-dent .mbar a{color:#111113}
+.b-dent .mbar .k{background:#111113;color:#fff}
+
+/* 매장 · 사례 · 기업 제휴 페이지 */
+.b-dent .sub{border-bottom:1px solid var(--ln)}
+.b-dent .sub h1{color:#111113}
+.b-dent .sub p,.b-dent .sub p.hs{color:var(--sub)}
+.b-dent .sub p.hl,.b-dent .sub p.hl em{color:#111113}
+.b-dent .box{background:#F4F4F5;border:0;border-radius:18px;color:#111113}
+.b-dent .links a:hover{background:#fff;color:#111113}
+.b-dent .others a{background:#F4F4F5;color:#111113;border-radius:18px}
+.b-dent .others a:hover{outline-color:#111113}
+.b-dent .others small,.b-dent .others span{color:var(--sub)}
+.b-dent .filters button{border:1.5px solid #111113;border-radius:999px}
+.b-dent .filters .on{background:#111113;border-color:#111113;color:#fff}
+.b-dent .who span,.b-dent .asklist,.b-dent .ct a{color:#111113}
+.b-dent .pt h3,.b-dent .steps h4,.b-dent .ct b{color:#111113}
+.b-dent .steps b{background:#111113;border-color:#111113;border-radius:50%}
+.b-dent .ct{border-radius:16px}
+/* 기업 제휴 첫 화면은 사진 위라 흰 글씨 유지 */
+.b-dent .sub.biz h1,.b-dent .sub.biz p,.b-dent .sub.biz .eyebrow{color:#fff}
+.b-dent .sub.biz .btn.ghost,.b-dent .sub.biz .btn.line{border-color:#fff;color:#fff}
+
+@media (max-width:1080px){
+  .b-dent .srows{grid-template-columns:1fr 1fr}
+  .b-dent .srow .sn,.b-dent .srow .sa{grid-column:auto}
+}
+
+@media (max-width:760px){
+  .b-dent section{padding:56px 0}
+  .b-dent .h2{font-size:30px}
+  .b-dent .util{display:none}
+  .b-dent .chero{text-align:center}
+  .b-dent .chero .wrap{grid-template-columns:1fr;gap:28px;padding:36px 0 0}
+  .b-dent .chero .copy{padding:0 18px}
+  .b-dent .chero h1{font-size:clamp(30px,8.6vw,38px)}
+  .b-dent .chero .cta{justify-content:center;margin-top:24px}
+  .b-dent .chero .cta .btn{height:52px;padding:0 22px;font-size:16px}
+  .b-dent .chero img{border-radius:0;max-height:none}
+  .b-dent .promo{padding-top:48px}
+  .b-dent .ba-sec{text-align:center}
+  .b-dent .ba-sec .ba{margin:0 auto;width:100%}
+  .b-dent .ba-sec .ba-cap{justify-content:center}
+  .b-dent .ba-sec .ba-cap,.b-dent .ba-sec .ba-hint{margin-left:auto;margin-right:auto}
+
+  /* 메인의 사례·매장 카드는 옆으로 넘겨 보기 */
+  .b-dent #cases .grid,.b-dent #stores .srows{display:flex;overflow-x:auto;gap:10px;margin-left:-18px;margin-right:-18px;padding:0 18px 6px;scroll-snap-type:x mandatory;scroll-padding:0 18px;scrollbar-width:none}
+  .b-dent #cases .card,.b-dent #stores .srow{flex:0 0 84%;scroll-snap-align:start}
+
+  .b-dent .svc-list{grid-template-columns:1fr 1fr;gap:8px}
+  .b-dent .svc-row{padding:20px 16px}
+  .b-dent .svc-row h3{font-size:18px}
+  .b-dent .svc-row p{font-size:15px}
+  .b-dent .srow .si,.b-dent .card p{font-size:16px}
+  .b-dent .post h3{font-size:17px}
+  .b-dent .cars a{padding:9px 14px;font-size:15px}
+}
+
+/* 새 로고(노랑) — 머리글과 바닥글은 검정 바탕 */
+.b-dent .hd{background:#0B0B0C;border-bottom:0;color:#fff}
+.b-dent .wm .lg,.b-dent .mnav .wm .lg,.b-dent footer .wm .lg{color:#F5C400;height:44px;width:auto;aspect-ratio:4653/1000}
+.b-dent .wm span,.b-dent .mnav .wm span{color:#C9C9CE;border-left-color:#3A3A40}
+.b-dent .nav a,.b-dent .menu{color:#fff}
+.b-dent .nav a:hover{color:#F5C400}
+.b-dent .nav a[aria-current]{background:#F5C400;color:#111113}
+.b-dent .hd .btn.y{background:#F5C400;border-color:#F5C400;color:#111113}
+.b-dent .mnav .mhd{background:#0B0B0C;margin:0 -18px;padding:0 18px;border:0}
+.b-dent .mnav .x{color:#fff}
+.b-dent footer{background:#0B0B0C;color:#A6A6AC}
+.b-dent footer h5,.b-dent footer a:hover{color:#fff}
+@media (max-width:760px){
+  .b-dent .wm .lg,.b-dent .mnav .wm .lg,.b-dent footer .wm .lg{height:38px}
+  .b-dent .wm span{display:none}
+}
+
+/* 화면 점검 후 보정 */
+.b-dent .chero img,.b-dent .promo img{height:auto}
+.b-dent .chero .wrap{grid-template-columns:1.2fr .8fr}
+.b-dent .chero h1{font-size:48px}
+.b-dent .srow .sa{width:100%;align-self:stretch}
+.b-dent .srow .sa a{justify-content:center;padding:0;width:100%}
+@media (max-width:760px){
+  .b-dent .chero .wrap{grid-template-columns:1fr}
+  .b-dent .chero h1{font-size:clamp(30px,8.6vw,38px)}
+}
+.b-dent .ba .t.a,.b-dent .ba .t.b{background:#111113;color:#fff;border-radius:999px;margin:10px;letter-spacing:0}
+.b-dent .btn.k{background:#111113;border-color:#111113;color:#fff}
+.b-dent .skip{color:#fff}
+.b-dent .sub.biz .btn.y,.b-dent .sub.biz .btn.pri{background:#F5C400;border-color:#F5C400;color:#111113}
+
+/* 첫 화면 글씨 균형: 윗줄은 키우고 큰 제목은 조금 줄임 · 버튼 크게 */
+.b-dent .chero .eyebrow{display:block;font-size:26px;font-weight:700;color:#111113;letter-spacing:-.02em;line-height:1.4;margin-bottom:14px}
+.b-dent .chero h1{font-size:42px;margin-top:0}
+.b-dent .chero .cta .btn{height:60px;font-size:19px;padding:0 30px}
+@media (max-width:760px){
+  .b-dent .chero .eyebrow{font-size:clamp(20px,5.6vw,23px);margin-bottom:10px}
+  .b-dent .chero h1{font-size:clamp(28px,7.8vw,32px)}
+  .b-dent .chero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+  .b-dent .chero .cta .btn{width:100%;height:60px;font-size:clamp(16px,4.6vw,18px);padding:0 4px}
+}
+/* 첫 화면 두 버튼: PC · 휴대폰 모두 같은 크기 */
+@media (min-width:761px){
+  .b-dent .chero .cta{display:grid;grid-template-columns:220px 220px}
+  .b-dent .chero .cta .btn{width:220px;padding:0}
+}
+.b-dent .chero .cta .btn{box-sizing:border-box;border-width:2px}
+.b-dent .chero .eyebrow{color:#55555B}
+
+/* 사진 안 설명 + 지점 동그라미 */
+.b-dent .shot{position:relative;margin:0;min-width:0}
+.b-dent .shot .cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0;padding:48px 18px 16px;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font-size:17px;line-height:1.4;text-align:left;pointer-events:none}
+.b-dent .shot .cap b{color:#fff;font-weight:700}
+.b-dent .shot .cap a{color:#fff;pointer-events:auto}
+.b-dent .shot .cap .pill{flex:none;margin-left:auto;background:#fff;color:#111113;border-radius:999px;padding:7px 16px;font-size:16px;font-weight:800}
+.b-dent .chero .shot .cap{border-radius:0 0 20px 20px}
+.b-dent .promo .shot{max-width:960px;margin:32px auto 0}
+.b-dent .promo .shot img{margin:0}
+.b-dent .ba-col{width:100%;max-width:520px}
+.b-dent .ba-col .cap{border-radius:0 0 20px 20px}
+
+/* 작은 제목: 첫 화면 윗줄 크기 + 밑줄 */
+.b-dent .eyebrow,.b-dent .sec-y .eyebrow,.b-dent .sub .eyebrow,.b-dent .chero .eyebrow{display:table;font-size:26px;font-weight:700;color:#55555B;letter-spacing:-.02em;line-height:1.4;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;margin:0 0 20px}
+.b-dent .sub.biz .eyebrow{color:#fff}
+
+/* 첫 화면 두 버튼: 모양까지 똑같이 */
+.b-dent .chero .cta .btn,.b-dent .chero .cta .btn.ghost{background:#111113;border-color:#111113;color:#fff}
+
+@media (max-width:760px){
+  .b-dent .eyebrow,.b-dent .sec-y .eyebrow,.b-dent .sub .eyebrow,.b-dent .chero .eyebrow{font-size:clamp(20px,5.6vw,23px);margin-bottom:16px}
+  .b-dent .chero .eyebrow,.b-dent .ba-txt .eyebrow,.b-dent .consult .eyebrow{margin-left:auto;margin-right:auto}
+  .b-dent .chero .shot .cap,.b-dent .promo .shot .cap{border-radius:0}
+  .b-dent .shot .cap{font-size:16px}
+  .b-dent .ba-col{margin:0 auto}
+}
+
+/* 글자 · 줄 간격 넉넉하게 */
+.b-dent body{letter-spacing:0;line-height:1.8}
+.b-dent h1,.b-dent h2,.b-dent h3,.b-dent h4,.b-dent .h2,.b-dent .chero h1{letter-spacing:-.005em;line-height:1.55}
+.b-dent .eyebrow,.b-dent .chero .eyebrow{letter-spacing:0}
+.b-dent .chero h1{margin-bottom:0}
+.b-dent .chero .eyebrow{margin-bottom:28px}
+.b-dent .chero .cta{margin-top:40px;gap:16px}
+
+/* 사이버트럭 제목: 노란 따옴표 */
+.b-dent .promo .quote{color:#fff;font-size:44px;margin:0;white-space:nowrap}
+.b-dent .promo .quote i{font-style:normal;color:#F5C400;font-size:1.4em;line-height:0;vertical-align:-.08em;margin:0 .15em}
+
+/* 사진 안 설명: 왼쪽 위, 검정 상자 + 흰 상자 */
+.b-dent .shot .cap{top:0;bottom:auto;background:none;justify-content:flex-start;align-items:stretch;gap:8px;padding:16px;border-radius:0}
+.b-dent .shot .cap b,.b-dent .shot .cap>a:not(.pill),.b-dent .shot .cap>span:not(.pill){background:#111113;color:#fff;border-radius:8px;padding:9px 14px;display:flex;align-items:center}
+.b-dent .shot .cap>a:not(.pill) b,.b-dent .shot .cap>span:not(.pill) b{padding:0;background:none}
+.b-dent .shot .cap .pill{margin-left:0;border-radius:8px;display:flex;align-items:center;padding:9px 14px}
+/* 전·후 비교는 위에 '수리 전·후' 표시가 있어 아래에 둠 */
+.b-dent .ba-col .cap{top:auto;bottom:0}
+
+/* 상담 문구: PC 한 줄 · 휴대폰 두 줄 */
+.b-dent .consult .wrap>div{width:100%}
+.b-dent .consult h2{font-size:36px;text-wrap:balance}
+.b-dent .consult p{margin-top:16px}
+
+@media (max-width:760px){
+  .b-dent .chero .wrap{padding-top:52px;gap:44px}
+  .b-dent .chero .copy{padding:0 24px}
+  .b-dent .chero h1{line-height:1.7}
+  .b-dent .chero .cta{grid-template-columns:1fr;gap:14px;margin-top:44px}
+  .b-dent .chero .cta .btn{height:64px;font-size:19px}
+  .b-dent .promo .quote{font-size:clamp(21px,6.4vw,28px)}
+  .b-dent .consult h2{font-size:clamp(20px,6vw,25px);line-height:1.7}
+  .b-dent .shot .cap{padding:12px}
+  .b-dent .shot .cap b,.b-dent .shot .cap .pill{font-size:15px;padding:8px 12px}
+}
+@media (max-width:760px){.b-dent .consult h2{font-size:clamp(18px,5.4vw,23px);text-wrap:wrap}.b-dent .consult .wrap{padding:0 18px}}
+
+/* 사진 안 설명: 아래쪽 연한 회색 반투명 상자 하나에 지점까지 */
+.b-dent .shot .cap,.b-dent .ba-col .cap{top:auto;bottom:14px;left:14px;right:auto;max-width:calc(100% - 28px);display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 16px;margin:0;background:rgba(236,236,239,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:12px;font-size:17px}
+.b-dent .shot .cap b,.b-dent .shot .cap>a:not(.pill),.b-dent .shot .cap>span:not(.pill){background:none;color:#111113;padding:0;border-radius:0}
+.b-dent .shot .cap a b{color:#111113}
+.b-dent .shot .cap .pill{background:none;color:#1D4ED8;padding:0 0 0 12px;margin:0;border-left:1.5px solid rgba(17,17,19,.3);border-radius:0;font-size:1em;font-weight:800}
+@media (max-width:760px){
+  .b-dent .shot .cap,.b-dent .ba-col .cap{left:12px;bottom:12px;max-width:calc(100% - 24px);padding:9px 14px;font-size:16px}
+  .b-dent .shot .cap b,.b-dent .shot .cap .pill{font-size:16px;padding-top:0;padding-bottom:0}
+}
+
+/* 사진 안 상자는 모두 같은 모양: 작게 · 흐린 연회색 · 검정 글씨 · 설명은 오른쪽 아래 */
+.b-dent .shot .cap,.b-dent .ba-col .cap,.b-dent .tag,.b-dent .tag.a,.b-dent .ba .t.a,.b-dent .ba .t.b{background:rgba(236,236,239,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#111113;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:700;line-height:1.6;letter-spacing:0}
+.b-dent .tag,.b-dent .tag.a,.b-dent .ba .t.a,.b-dent .ba .t.b{margin:10px}
+.b-dent .shot .cap,.b-dent .ba-col .cap{left:auto;right:10px;top:auto;bottom:10px;max-width:calc(100% - 20px);gap:2px 8px;flex-wrap:nowrap}
+.b-dent .shot .cap b,.b-dent .shot .cap a,.b-dent .shot .cap>span:not(.pill),.b-dent .shot .cap .pill{font-size:13px;color:#111113}
+.b-dent .shot .cap b{font-weight:700}
+.b-dent .shot .cap .pill{padding:0 0 0 8px;border-left:1px solid rgba(17,17,19,.35);font-weight:800}
+@media (max-width:760px){
+  .b-dent .shot .cap,.b-dent .ba-col .cap{left:auto;right:10px;bottom:10px;max-width:calc(100% - 20px);padding:3px 9px}
+  .b-dent .shot .cap b,.b-dent .shot .cap .pill{font-size:13px}
+}
+.b-dent .chero .shot .cap,.b-dent .promo .shot .cap,.b-dent .ba-col .cap{border-radius:6px}
+.b-dent .chero .shot .cap,.b-dent .ba-col .cap{right:14px;bottom:14px}
+.b-dent .chero{background:#fff}

@@ -134,7 +134,7 @@
     var y = window.scrollY;
     app.className = '';
     app.innerHTML = '<div class="top">' +
-      '<div class="top-in"><a class="brand" href="index.html" title="홈페이지 보기"><img src="img/logo.svg" alt="' + esc(S.data.site.name) + '" width="125" height="26"><span>관리자</span></a>' +
+      '<div class="top-in"><a class="brand" href="index.html" title="홈페이지 보기"><img src="img/logo.svg" alt="' + esc(S.data.site.name) + '" width="121" height="26"><span>관리자</span></a>' +
       '<button class="b ghost" type="button" data-act="preview">' + ICON.eye + '미리보기</button>' +
       '<button class="b pri" type="button" data-act="save" id="saveBtn">저장</button></div>' +
       '<div class="status" id="status" role="status" aria-live="polite"></div>' +
