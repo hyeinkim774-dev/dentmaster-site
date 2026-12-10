@@ -383,3 +383,11 @@ html.b-dent{--bg:#fff;--bg2:#F4F4F5;--tx:#111113;--sub:#55555B;--ln:#E6E6E9;--y:
 .b-dent .chero h1 .w-swap,.b-dent .chero h1 .w-fix{color:#111113;background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 94%,transparent 94%)}
 .b-dent .chero h1 .w-swap{--hl:#DEDEE2}
 .b-dent .chero h1 .w-fix{--hl:#FFD84D}
+
+/* 모바일: 구역 사이 간격 통일 (위 40 + 아래 40) */
+@media (max-width:760px){
+  .b-dent main > section:not(.chero):not(.ba-sec),.b-dent main > .consult{padding-top:40px;padding-bottom:40px}
+  .b-dent main > .ba-sec{padding-bottom:40px}
+  .b-dent main > #blog{padding-top:50px}
+  .b-dent #blog .cars{margin-bottom:80px}
+}

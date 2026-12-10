@@ -325,7 +325,7 @@
       servicesSec +
       storesSec +
       '<section id="blog"><div class="wrap">\n' +
-      '  <div class="cars"><em class="eyebrow">차종으로 수리 사례 찾기</em>' + X.brands.map(function (b) {
+      '  <div class="cars"><em class="eyebrow">차종별 수리 사례 찾기</em>' + X.brands.map(function (b) {
         return '<a href="cases.html?brand=' + encodeURIComponent(b) + '">' + esc(b) + '</a>';
       }).join('') + '</div>\n' +
       '  <span class="eyebrow">블로그</span><h2 class="h2">블로그 새 글</h2><p class="lead">' + esc(home.blogLead) + '</p>\n' +
