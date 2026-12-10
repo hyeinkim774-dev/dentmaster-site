@@ -372,3 +372,14 @@ html.b-dent{--bg:#fff;--bg2:#F4F4F5;--tx:#111113;--sub:#55555B;--ln:#E6E6E9;--y:
 .b-dent .shot .cap .pill,.b-dent .promo .shot .cap .pill{padding-left:8px;border-left-color:rgba(17,17,19,.35)}
 /* 가운데 화살표 상자 작게 */
 .b-dent .ba-line:after{width:34px;height:34px;margin:-17px 0 0 -17px;background-size:15px auto;background-position:center;background-repeat:no-repeat}
+
+/* 모바일 메인: 첫 화면에는 제목만, 사진은 내려야 보이게 */
+@media (max-width:760px){
+  .b-dent .chero{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 116px);min-height:calc(100svh - 116px)}
+  .b-dent .chero .wrap{width:100%;padding-top:24px;padding-bottom:24px}
+}
+
+/* 메인 제목 강조: 형광펜 — 교체(연회색) · 복원(노랑) */
+.b-dent .chero h1 .w-swap,.b-dent .chero h1 .w-fix{color:#111113;background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 94%,transparent 94%)}
+.b-dent .chero h1 .w-swap{--hl:#DEDEE2}
+.b-dent .chero h1 .w-fix{--hl:#FFD84D}

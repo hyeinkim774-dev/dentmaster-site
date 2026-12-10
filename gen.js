@@ -302,7 +302,7 @@
       '<section class="chero"><div class="wrap">\n' +
       '  <div class="copy">\n' +
       '    <span class="eyebrow">' + esc(home.eyebrow) + '</span>\n' +
-      '    <h1>' + lines(home.title) + '</h1>\n' +
+      '    <h1>' + lines(home.title).replace('교체', '<span class="w-swap">교체</span>').replace('복원', '<span class="w-fix">복원</span>') + '</h1>\n' +
       (home.lead ? '    <p class="lead">' + lines(home.lead) + '</p>\n' : '') +
       '    <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="photo">사진으로 상담하기</button><a class="btn ghost" href="#stores">가까운 매장</a></div>\n' +
       '  </div>\n' +
