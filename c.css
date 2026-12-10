@@ -300,3 +300,11 @@ html.b-dent{--bg:#fff;--bg2:#F4F4F5;--tx:#111113;--sub:#55555B;--ln:#E6E6E9;--y:
 .b-dent .chero .shot .cap,.b-dent .promo .shot .cap,.b-dent .ba-col .cap{border-radius:6px}
 .b-dent .chero .shot .cap,.b-dent .ba-col .cap{right:14px;bottom:14px}
 .b-dent .chero{background:#fff}
+
+/* 수리 후 상자는 수리 전과 반대 색 */
+.b-dent .tag.a,.b-dent .ba .t.a{background:rgba(17,17,19,.72);color:#fff}
+/* 사례 카드의 차종 · 날짜는 조금 더 진하게 */
+.b-dent .card .meta{color:#3A3A40;font-weight:600}
+/* 사이버트럭 사진 아래에도 위와 같은 검은 여백 */
+.b-dent .promo{padding-bottom:76px}
+@media (max-width:760px){.b-dent .promo{padding-bottom:60px}}
