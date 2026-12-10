@@ -321,8 +321,6 @@
     var chip = d.querySelector('.pchips [data-part="' + k + '"]');
     if (!chip) return;
     choose('.pchips a', 'data-part', k, 'p-');
-    var label = d.querySelector('.flow-part');
-    if (label) label.textContent = chip.textContent + ' 사진';
   }
   function openInfo() {
     var el = location.hash.length > 1 && d.getElementById(location.hash.slice(1));

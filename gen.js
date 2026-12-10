@@ -60,7 +60,9 @@
     var cnt = {}, brands = [];
     cases.forEach(function (c) { if (!(c.brand in cnt)) { cnt[c.brand] = 0; brands.push(c.brand); } cnt[c.brand]++; });
     var ko = function (b) { return /^[가-힣]/.test(b) ? 1 : 0; };
-    brands.sort(function (a, b) { return cnt[b] - cnt[a] || ko(b) - ko(a) || (a < b ? -1 : a > b ? 1 : 0); });
+    var FIRST = ['테슬라', '벤츠', 'BMW'];  /* 맨 앞에 보일 차종 순서 */
+    var rank = function (b) { var i = FIRST.indexOf(b); return i < 0 ? FIRST.length : i; };
+    brands.sort(function (a, b) { return rank(a) - rank(b) || cnt[b] - cnt[a] || ko(b) - ko(a) || (a < b ? -1 : a > b ? 1 : 0); });
     var pick = function (ids) { return (ids || []).map(function (id) { return cmap[id]; }).filter(Boolean); };
     var hero = cmap[data.home.heroCase] || pick(data.home.featured)[0] || allCases[0] || null;
     var h = site.hours || {};
@@ -154,7 +156,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=3">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=4">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -224,8 +226,7 @@
       }).join('') + '</div>\n' +
       '  <button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '문자 문의</button>\n' +
       '</div>\n' +
-      '<div class="mbar">' + mbar + '</div>\n' +
-      '<script src="' + P + 'site.js?v=3"></script>\n';
+      '<script src="' + P + 'site.js?v=4"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -285,8 +286,8 @@
     return '<section id="parts" class="parts"><div class="wrap">\n' +
       '  <nav class="pchips" aria-label="부위">' + chips + '</nav>\n  ' + panels + '\n' +
       '  <a class="more-line" href="cases.html">수리 사례 전체 보기 →</a>\n' +
-      '  <div class="flow"><h3>맡기는 순서</h3><ol><li><b>1</b>사진 두 장 문자로 보내기</li><li><b>2</b>가견적 · 수리 방법 안내</li><li><b>3</b>입고 · 수리</li></ol>' +
-      '<button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '<span><span class="flow-part">사진</span> 문자 문의</span></button></div>\n' +
+      '  <div class="flow"><h3>맡기는 순서</h3><ol><li><b>1</b>사진 두 장 문자로 보내기</li><li><b>2</b>가견적 · 수리 방법 안내</li><li><b>3</b>매장 입고 · 수리</li></ol>' +
+      '<button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '사진 문자 문의</button></div>\n' +
       '</div></section>\n\n';
   }
 
@@ -427,16 +428,12 @@
     if (spec.length) ld.openingHoursSpecification = spec;
     ld.sameAs = same;
     ld.parentOrganization = { '@type': 'Organization', name: n, url: o };
-    if (s.about) ld.description = flat(s.about);
-    /* 매장 소개 · 자주 묻는 질문 · 주차: site.json 매장 항목에 about · faq · parking 이 있을 때만 보여요 */
-    var aboutSec = s.about ? '<section class="about-s"><div class="wrap">\n' +
-      '  <h2 class="h2">' + esc(full) + ' 소개</h2>\n' +
-      '  <p class="lead">' + lines(s.about) + '</p>\n' +
-      '</div></section>\n\n' : '';
+    /* 자주 묻는 질문: 첫 질문(운영 시간)은 영업시간 설정에서 자동으로 만들어요 */
     var faqs = (s.faq || []).filter(function (f) { return f && f.q && f.a; });
+    if (X.hoursOpen) faqs.unshift({ q: '운영 시간은 어떻게 되나요?', a: [h.week, str(h.sat).replace(/^토 /, '토요일 ')].filter(Boolean).join(', ') + '예요.' + (h.off ? ' ' + h.off + '예요.' : '') });
     var faqSec = faqs.length ? '<section class="faq-s"><div class="wrap">\n' +
       '  <div class="eyebrow">자주 묻는 질문</div><h2 class="h2">' + esc(s.name) + ' 자주 묻는 질문</h2>\n' +
-      '  <dl class="faq">' + faqs.map(function (f) { return '<dt>' + esc(f.q) + '</dt><dd>' + esc(f.a) + '</dd>'; }).join('') + '</dl>\n' +
+      '  <dl class="faq">' + faqs.map(function (f) { return '<dt>' + esc(f.q) + '</dt><dd>' + lines(f.a) + '</dd>'; }).join('') + '</dl>\n' +
       '</div></section>\n\n' : '';
     var mine = X.pick(s.cases).filter(function (c) { return c.store === s.id; });
     /* 위 수리 사례 카드로 이미 보여 준 블로그 글은 아래 블로그 목록에서 빼요(같은 글이 두 번 안 보이게) */
@@ -457,7 +454,7 @@
       '  <p>' + esc(s.address) + '<br>전화 ' + esc(s.tel) + ' · 휴대폰 ' + esc(s.mobile) + '</p>\n' +
       '  <div class="cta"><a class="btn pri" href="tel:' + t + '">' + IC.tel + esc(s.tel) + '</a><a class="btn ghost" href="' + m + '">' + IC.cam + '문자 문의</a>' +
       '<a class="btn ghost" href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">' + IC.pin + '길찾기</a></div>\n' +
-      '</div></div>\n\n' + aboutSec +
+      '</div></div>\n\n' + faqSec +
       '<section class="tight"><div class="wrap info">\n' +
       '  <div class="box"><h2>매장 정보</h2>\n' +
       '    <dl class="dl">\n' +
@@ -490,7 +487,7 @@
       '  <div class="others' + (others.length <= 2 ? ' two' : '') + '">' + others.map(function (x) {
         return '<a href="' + esc(x.id) + '.html"><small>' + esc(n) + '</small><b>' + esc(x.name) + '</b><span>' + esc(x.near) + '</span></a>';
       }).join('') + '</div>\n' +
-      '</div></section>\n\n' + faqSec +
+      '</div></section>\n\n' +
       consult(X, '<a class="btn" href="' + m + '">' + esc(s.name) + ' 문자 문의 →</a>') +
       '</main>\n' +
       bottom(X, '../', '<a href="tel:' + t + '">' + IC.tel + '전화 문의</a><a class="k" href="' + m + '">' + IC.cam + '문자 문의</a>') +
