@@ -341,6 +341,7 @@
       var sec = m.closest('.home-blog'), on = sec.classList.toggle('open');
       m.setAttribute('aria-expanded', on ? 'true' : 'false');
       m.textContent = on ? '접기' : '블로그 글 더 보기';
+      if (!on) sec.scrollIntoView({ block: 'start' });
     }
   });
   part('bumper');

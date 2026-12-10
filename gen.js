@@ -156,7 +156,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=5">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=6">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -226,7 +226,7 @@
       }).join('') + '</div>\n' +
       '  <button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '문자 문의</button>\n' +
       '</div>\n' +
-      '<script src="' + P + 'site.js?v=4"></script>\n';
+      '<script src="' + P + 'site.js?v=5"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -324,11 +324,7 @@
       '  <div class="posts">' + posts(X.posts.slice(0, 8), X, '') + '</div>\n' +
       '  <button class="more-btn" type="button" data-more aria-expanded="false">블로그 글 더 보기</button>\n' +
       '  <div class="more-box">\n' +
-      '    <p>' + esc(home.blogLead) + '</p>\n' +
       '    <div class="blinks">' + blinks(X) + '</div>\n' +
-      '    <div class="cars"><em class="eyebrow">차종별 수리 사례 찾기</em>' + X.brands.map(function (b) {
-        return '<a href="cases.html?brand=' + encodeURIComponent(b) + '">' + esc(b) + '</a>';
-      }).join('') + '</div>\n' +
       '  </div>\n' +
       '</div></section>\n\n';
     var bizSec = X.b2b.title ? '<section class="home-biz"><div class="wrap"><a href="business.html">\n' +

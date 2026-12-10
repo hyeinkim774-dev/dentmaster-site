@@ -520,3 +520,12 @@ html.b-dent.js .home-blog:not(.open) .more-box{display:none}
   .b-dent .biz-page .pt,.b-dent .biz-page .pt+.pt{padding:18px 0}
   .b-dent .biz-page .steps li{padding:16px 0}
 }
+
+/* 처음 화면 글 · 차종 · 제휴 구역 간격 */
+html.b-dent body.home main > section.home-blog{padding:0 0 24px}
+html.b-dent body.home main > section.home-biz{padding:0 0 24px}
+html.b-dent body.home main > section.home-info{padding:8px 0 32px}
+html.b-dent body.home .home-blog{scroll-margin-top:80px}
+.b-dent .more-box{margin-top:16px}
+html.b-dent body.home #blog .more-box .cars{margin:28px 0 0}
+html.b-dent body.home .more-box .cars em.eyebrow{display:block;text-decoration:none;color:#111113;font-size:18px;font-weight:800;margin:0 0 10px}
