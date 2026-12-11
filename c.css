@@ -879,3 +879,6 @@ html.b-dent body .hd .nav>a[aria-current],html.b-dent body .hd .nav>.dd>a[aria-c
 /* 수리 사례 선택: 동그라미 없이, 고른 것만 남색 네모 */
 html.b-dent body .frow .filters button{border:0;border-radius:8px;background:transparent;color:#55555B;padding:10px 14px}
 html.b-dent body .frow .filters button.on{background:#112A44;color:#fff}
+
+/* 수리 사례 선택 줄: 둥근 넘김 화살표 없이 손가락으로 밀어서 봐요 */
+html.b-dent body .swipe>.filters~.sw-btn{display:none}
