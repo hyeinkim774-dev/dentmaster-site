@@ -705,3 +705,11 @@ html.b-dent body .biz-page .pt p,html.b-dent body .biz-page .steps p,html.b-dent
   html.b-dent body .store-page .sub p.hs{font-size:min(15px,3.8vw)}
   html.b-dent body .faq dd{font-size:min(15px,3.8vw)}
 }
+
+/* 서비스 칸 삭제 · 매장 칸과 최근 수리 글 사이 간격을 다른 곳과 같게 */
+html.b-dent body.home .home-info #guides{margin-top:0}
+html.b-dent body.home main > section#blog.home-blog{padding-top:32px}
+html.b-dent body.home main > section#stores.near-s{padding-bottom:32px}
+/* 부위 사진과 부위 버튼(범퍼·문짝…) 사이 넓히기 */
+html.b-dent body.home main > section.pick{padding-bottom:40px}
+html.b-dent body.home main > section.parts{padding-top:56px;scroll-margin-top:60px}
