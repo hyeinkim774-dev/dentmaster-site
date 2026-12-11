@@ -1002,3 +1002,20 @@ html.b-dent body main .dl dd.addr{font-size:min(var(--ts),3.5vw)!important}
   html.b-dent body footer .wrap:not(.f-bt)>div:first-child{grid-column:1/-1}
   html.b-dent body footer .wrap:not(.f-bt)>div:not(:first-child){grid-column:auto}
 }
+/* 여백 규격 통일: 구역 위아래 56/40, 제목-내용 20/16 */
+html.b-dent body main>*:not(.consult):not(.sub):not(.pick){padding-top:56px!important;padding-bottom:56px!important;min-height:0!important}
+html.b-dent body main>.sub:not(.biz):not(.consult){padding-top:56px!important;padding-bottom:56px!important}
+html.b-dent body main>.consult.consult.consult{padding-top:88px!important;padding-bottom:88px!important}
+html.b-dent body main>*:not(.consult):not(.sub):not(.pick) h2{margin-top:0!important;margin-bottom:20px!important}
+html.b-dent body main>*:not(.consult) .sec-head{margin-top:0!important;margin-bottom:20px!important}
+html.b-dent body main>*:not(.consult) .sec-head h2{margin-bottom:0!important}
+html.b-dent body main>*:not(.consult):not(.sub):not(.pick) h2+*,html.b-dent body main>*:not(.consult) .sec-head+*{margin-top:0!important}
+html.b-dent body main>*:not(.consult):not(.sub):not(.pick) .wrap>h2:not(:first-child){margin-top:112px!important}
+@media (max-width:760px){
+  html.b-dent body main>*:not(.consult):not(.sub):not(.pick){padding-top:40px!important;padding-bottom:40px!important}
+  html.b-dent body main>.sub:not(.biz):not(.consult){padding-top:40px!important;padding-bottom:40px!important}
+  html.b-dent body main>.consult.consult.consult{padding-top:48px!important;padding-bottom:48px!important}
+  html.b-dent body main>*:not(.consult):not(.sub):not(.pick) h2,html.b-dent body main>*:not(.consult) .sec-head{margin-bottom:16px!important}
+  html.b-dent body main>*:not(.consult) .sec-head h2{margin-bottom:0!important}
+  html.b-dent body main>*:not(.consult):not(.sub):not(.pick) .wrap>h2:not(:first-child){margin-top:80px!important}
+}
