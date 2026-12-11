@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=38">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=41">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -370,7 +370,7 @@
       '<main id="main">\n\n' +
       '<div class="sub"><div class="wrap">\n' +
       '  <h1>수리 사례</h1>\n' +
-      '  <p>매장 블로그에 올린 수리 전후 사진이에요.<br>사진을 누르면 블로그 글로 이어져요.</p>\n' +
+      '  <p>매장 블로그에 올린 수리 전후 사진이에요.{m}사진을 누르면 블로그 글로 이어져요.</p>\n' +
       '</div></div>\n' +
       '<section class="tight"><div class="wrap">\n' +
       '  <div class="frow"><em>매장</em><div class="filters" role="group" aria-label="매장"><button type="button" data-f="store" data-v="" aria-pressed="true" class="on">전체</button>' +

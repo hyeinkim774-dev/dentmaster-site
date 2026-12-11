@@ -866,3 +866,16 @@ html.b-dent body .biz-page .sub.biz p.lead-m{display:none}
 
 /* 로고 옆 지점 이름: DENT MASTER 글자 가운데에 맞춤 */
 html.b-dent body .wm span{position:relative;top:2.5px}
+
+/* PC 메뉴의 현재 화면 표시: 버튼 모양 대신 노란 글씨 + 밑줄 */
+html.b-dent body .hd .nav>a[aria-current],html.b-dent body .hd .nav>.dd>a[aria-current]{background:transparent;color:#F5C400;border-radius:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+
+/* PC 기업 제휴 첫 화면: 설명 글 줄 사이와 위아래 간격 */
+@media (min-width:761px){
+  html.b-dent body .lead-pc{margin-top:32px;line-height:2}
+  html.b-dent body .lead-pc~.cta{margin-top:48px}
+}
+
+/* 수리 사례 선택: 동그라미 없이, 고른 것만 남색 네모 */
+html.b-dent body .frow .filters button{border:0;border-radius:8px;background:transparent;color:#55555B;padding:10px 14px}
+html.b-dent body .frow .filters button.on{background:#112A44;color:#fff}
