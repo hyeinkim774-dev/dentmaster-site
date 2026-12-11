@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=37">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=38">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 

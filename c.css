@@ -863,3 +863,6 @@ html.b-dent body .biz-page .sub.biz p.lead-m{display:none}
   html.b-dent body .biz-page .ct-nums a{gap:5px;white-space:nowrap;font-size:min(15px,3.8vw)}
   html.b-dent body .biz-page .ct-nums .lb{display:none}
 }
+
+/* 로고 옆 지점 이름: DENT MASTER 글자 가운데에 맞춤 */
+html.b-dent body .wm span{position:relative;top:2.5px}
