@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=75">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=76">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -339,7 +339,7 @@
       '    <div class="g-grid">' + (X.data.guides || []).map(function (g) {
         var u = safeUrl(g.url);
         var inner = '<i>' + esc(g.tag) + '</i><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p>';
-        return u ? '<a class="g" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '<span class="go">블로그에서 읽기 ↗</span></a>'
+        return u ? '<a class="g" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '</a>'
           : '<div class="g">' + inner + '</div>';
       }).join('') + '</div></div>\n' +
       '</div></section>\n\n';
