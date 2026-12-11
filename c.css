@@ -529,3 +529,61 @@ html.b-dent body.home .home-blog{scroll-margin-top:80px}
 .b-dent .more-box{margin-top:16px}
 html.b-dent body.home #blog .more-box .cars{margin:28px 0 0}
 html.b-dent body.home .more-box .cars em.eyebrow{display:block;text-decoration:none;color:#111113;font-size:18px;font-weight:800;margin:0 0 10px}
+
+/* 줄바꿈 정리: 전화번호는 한 덩어리로, 제목·답변은 한 단어만 남지 않게 */
+.b-dent .nw,.b-dent a.sms,.b-dent a[href^="tel:"]{white-space:nowrap}
+.b-dent main h3,.b-dent .guides p,.b-dent #guides p,.b-dent #services p{word-break:keep-all;text-wrap:balance}
+@media (max-width:420px){ html.b-dent .biz-page .sub.biz h1{font-size:34px} }
+.b-dent main dd{word-break:keep-all;text-wrap:pretty}
+.b-dent .card h3 .cl{display:inline-block}
+/* 누를 수 있는 전화번호 */
+.b-dent .nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+html.b-dent body a.num{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;background:#E9EDF4;color:#102A43;text-decoration:none;box-shadow:0 2px 0 #C9D1DF;white-space:nowrap}
+html.b-dent body a.num:active{transform:translateY(2px);box-shadow:none}
+html.b-dent body a.num svg{width:16px;height:16px;flex:none}
+html.b-dent body a.num span{font-size:14px;font-weight:600}
+html.b-dent body a.num b{font-size:16px;font-weight:800}
+html.b-dent body .dl a.num{background:#fff;min-height:36px;padding:4px 12px}
+@media (max-width:760px){ .b-dent .nums{display:grid;justify-content:start} }
+html.b-dent body .dl a.sms{display:block;width:max-content;margin:8px 0 0}
+@media (max-width:420px){ html.b-dent body .sub p.hl{font-size:min(18px,4.7vw)} }
+/* 지점 맨 위: 전화 · 휴대폰을 한 줄에 두 칸으로 */
+html.b-dent body .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:420px}
+html.b-dent body .nums a.num{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;column-gap:5px;row-gap:2px;padding:9px 4px}
+html.b-dent body .nums a.num svg{width:15px;height:15px}
+html.b-dent body .nums a.num span{font-size:13px}
+html.b-dent body .nums a.num b{flex-basis:100%;text-align:center;font-size:16px;letter-spacing:-.01em}
+
+/* 지점 페이지: 휴대폰 화면 간격 넓히기 */
+@media (max-width:760px){
+  html.b-dent body main.store-page > .sub{padding:56px 0 60px}
+  html.b-dent body .store-page .sub h1{margin-top:0}
+  html.b-dent body .store-page .sub p.hl{margin-top:28px;line-height:1.75}
+  html.b-dent body .store-page .sub p.hs{margin-top:16px;line-height:1.85}
+  html.b-dent body .store-page .sub p.hs+p{margin-top:32px}
+  html.b-dent body .store-page .sub .nums{margin-top:16px;gap:10px}
+  html.b-dent body .store-page .sub .nums a.num{padding:15px 4px;row-gap:6px}
+  html.b-dent body .store-page .sub .cta{margin-top:24px;gap:10px}
+  html.b-dent body main.store-page > section{padding:64px 0 !important}
+  html.b-dent body main.store-page > section.tight{padding-top:8px !important}
+  html.b-dent body .store-page .h2{margin-top:14px}
+  html.b-dent body .store-page .grid,html.b-dent body .store-page .posts{margin-top:34px}
+  html.b-dent body .store-page .grid{gap:28px}
+  html.b-dent body .store-page .card .bd{padding:24px 22px 30px}
+  html.b-dent body .store-page .card h3{margin-top:18px;line-height:1.65}
+  html.b-dent body .store-page .card p{margin-top:12px}
+  html.b-dent body .store-page .more{margin-top:36px}
+  html.b-dent body .store-page .info{gap:20px}
+  html.b-dent body .store-page .box{padding:32px 24px}
+  html.b-dent body .store-page .box h2{margin-bottom:22px}
+  html.b-dent body .store-page .dl{row-gap:18px}
+  html.b-dent body .store-page .links a{padding-top:20px;padding-bottom:20px}
+  html.b-dent body .store-page .post{padding:22px 0;gap:16px}
+  html.b-dent body .store-page .post h3{line-height:1.65}
+  html.b-dent body .store-page .faq{margin-top:30px}
+  html.b-dent body .store-page .faq dt{padding-top:32px;line-height:1.6}
+  html.b-dent body .store-page .faq dd{margin-top:14px;padding-bottom:32px;line-height:1.9}
+  html.b-dent body .store-page .others{margin-top:30px;gap:14px}
+  html.b-dent body .store-page .consult{padding:60px 0}
+}
+.b-dent .others a b i{font-style:normal;font-weight:700;margin-left:4px}

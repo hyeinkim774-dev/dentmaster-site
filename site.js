@@ -145,13 +145,15 @@
   st.textContent = '.card .ph.one{grid-template-columns:1fr}.card .ph.one img{object-position:center}';
   d.head.appendChild(st);
 
+  /* 카드 제목은 쉼표에서 먼저 줄이 바뀌게 덩어리로 묶어요 */
+  function clauses(t) { var a = String(t || '').split(/,\s+/); return a.length < 2 ? esc(t) : a.map(function (x, i) { return '<span class="cl">' + esc(x) + (i < a.length - 1 ? ',' : '') + '</span>'; }).join(' '); }
   function caseCard(it) {
     return '<a class="card auto" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-store="' + esc(it.store) + '" data-brand="' + esc(it.brand) + '">\n' +
       (it.before && it.after
         ? '  <div class="ph"><div><img src="' + up + esc(it.before) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 전"><span class="tag">수리 전</span></div>' +
           '<div><img src="' + up + esc(it.after) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 후"><span class="tag a">수리 후</span></div></div>\n'
         : '  <div class="ph one"><div><img src="' + up + esc(it.img) + '" width="720" height="450" loading="lazy" alt="' + esc(it.short) + '"></div></div>\n') +
-      '  <div class="bd"><div class="meta"><span class="st">' + esc(STORE[it.store] || '') + '</span>' + esc(it.brand) + ' · ' + esc(it.date) + '</div><h3>' + esc(it.short) + '</h3>' +
+      '  <div class="bd"><div class="meta"><span class="st">' + esc(STORE[it.store] || '') + '</span>' + esc(it.brand) + ' · ' + esc(it.date) + '</div><h3>' + clauses(it.short) + '</h3>' +
       (it.work ? '<p>' + esc(it.work) + '</p>' : '') + '</div>\n</a>';
   }
   function postCard(it) {
