@@ -716,3 +716,103 @@ html.b-dent body.home main > section.parts{padding-top:56px;scroll-margin-top:60
 
 /* 맡기는 순서 삭제 후: 수리 사례 전체 보기와 매장 칸 사이 간격 */
 html.b-dent body.home main > section.parts{padding-bottom:32px}
+
+/* PC 지점 페이지: 매장 정보 · 바로가기 두 칸을 같은 모양으로 */
+@media (min-width:900px){
+  html.b-dent body .store-page .info{grid-template-columns:1fr 1fr;align-items:stretch}
+  html.b-dent body .store-page .info h2{margin:0 0 12px}
+  html.b-dent body .store-page .info .dl,
+  html.b-dent body .store-page .info .links{margin:0;padding:0}
+  html.b-dent body .store-page .info .dl{display:grid;grid-template-columns:max-content 1fr;grid-auto-rows:72px;gap:0}
+  html.b-dent body .store-page .info .dl dt,
+  html.b-dent body .store-page .info .dl dd{display:flex;align-items:center;height:72px;margin:0;padding:0 2px;border-bottom:1px solid #E3E3E6;font-size:16px;line-height:1.4}
+  html.b-dent body .store-page .info .dl dt{font-weight:800;color:#111113;padding-right:24px}
+  html.b-dent body .store-page .info .dl dd{justify-content:flex-end;font-weight:500;color:#55555B}
+  html.b-dent body .store-page .info .links li{height:72px;margin:0}
+  html.b-dent body .store-page .info .links a{height:72px;padding:0 2px;border-bottom:1px solid #E3E3E6}
+}
+
+/* PC 지점 페이지: 자주 묻는 질문은 위 글 목록과 같은 너비, 한 줄에 두 개 */
+@media (min-width:900px){
+  html.b-dent body .store-page .faq{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:48px;border-top:0}
+  html.b-dent body .store-page .faq .qa{display:flex;flex-direction:column;border-top:2px solid #111113;margin-top:-1px}
+  html.b-dent body .store-page .faq .qa:nth-child(n+3){border-top-width:0;margin-top:0}
+  html.b-dent body .store-page .faq dd{flex:1}
+}
+
+/* 다른 매장: '덴트마스터 ○○점 바로 가기'와 위치를 한 줄에 */
+html.b-dent body .store-page .others a b{font-size:20px;margin:0}
+@media (min-width:900px){
+  html.b-dent body .store-page .others a{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap}
+  html.b-dent body .store-page .others a span{margin:0}
+}
+@media (min-width:900px) and (max-width:1199px){
+  html.b-dent body .store-page .others,html.b-dent body .store-page .others.two{grid-template-columns:1fr}
+}
+
+/* 다른 매장: 이름 옆에 위치, '바로 가기'는 오른쪽 끝 */
+html.b-dent body .store-page .others a{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+html.b-dent body .store-page .others a .area{grid-column:1/-1;grid-row:2}
+html.b-dent body .store-page .others a .go{grid-column:2;grid-row:1;font-style:normal;font-size:16px;font-weight:700;color:#111113;white-space:nowrap}
+@media (min-width:900px){
+  html.b-dent body .store-page .others a{display:flex;justify-content:flex-start}
+  html.b-dent body .store-page .others a .go{margin-left:auto}
+}
+
+/* 기업 제휴 문의 안내: 항목은 한 문장으로, PC에서는 매장 3곳을 한 줄에 */
+html.b-dent body .biz-page .asktext{margin:20px 0 0;font-size:16px;line-height:1.8;color:#111113;word-break:keep-all;text-wrap:pretty}
+html.b-dent body .biz-page .ct-nums{display:grid;gap:6px}
+@media (min-width:900px){
+  html.b-dent body .biz-page .ask{grid-template-columns:1fr;gap:32px}
+  html.b-dent body .biz-page .contact{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  html.b-dent body .biz-page .ct{align-content:start;padding:22px 20px}
+  html.b-dent body .biz-page .ct-nums{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:6px}
+  html.b-dent body .biz-page .ct-nums a{gap:6px;white-space:nowrap;font-size:15px}
+  html.b-dent body .biz-page .ct-nums .lb{display:none}
+}
+
+/* 기업 제휴 매장 칸: 위치는 이름 옆에 */
+html.b-dent body .biz-page .ct-hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px;row-gap:4px}
+
+/* '고치기 전에 알아두기' 제목은 다른 제목과 같은 크기 */
+html.b-dent body.home .home-info h2{font-size:24px;line-height:1.4;margin:0 0 16px}
+@media (max-width:760px){html.b-dent body.home .home-info h2{font-size:22px}}
+/* 맨 아래로 내려간 기업 제휴 칸과 문의 띠 사이도 같은 간격 */
+html.b-dent body.home main > section.home-biz{padding-bottom:64px}
+
+/* 첫 화면 기업 제휴: 제목은 칸 밖에, 문구는 PC에서 한 줄, 오른쪽에 바로가기 버튼 */
+html.b-dent body.home .home-biz a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px}
+html.b-dent body.home .home-biz a b{margin:0;min-width:0;font-size:20px;line-height:1.45;word-break:keep-all}
+html.b-dent body.home .home-biz a .go{flex:none;display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:999px;background:#111113;color:#fff;font-size:15px;font-weight:800;white-space:nowrap}
+html.b-dent body.home .home-biz br.mb{display:none}
+@media (max-width:760px){
+  html.b-dent body.home .home-biz a{padding:18px 16px}
+  html.b-dent body.home .home-biz a b{font-size:min(18px,4.5vw)}
+  html.b-dent body.home .home-biz a .go{padding:0 14px;font-size:14px}
+  html.b-dent body.home .home-biz br.mb{display:inline}
+}
+
+/* 첫 화면 매장 칸: 위치는 주소 옆, 휴무는 영업시간 옆, 오른쪽에 바로가기 */
+html.b-dent body .scard h3 a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+html.b-dent body .scard h3 .go{flex:none;display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:#111113;color:#fff;font-style:normal;font-size:14px;font-weight:800}
+html.b-dent body .scard p .ln{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
+
+/* 모든 바로가기 버튼: 검정 대신 흰색에 옅은 음영 */
+html.b-dent body.home .home-biz a .go,
+html.b-dent body .scard h3 .go,
+html.b-dent body .store-page .others a .go{display:inline-flex;align-items:center;flex:none;height:38px;padding:0 18px;border-radius:999px;background:#FAFAFB;color:#111113;border:1px solid #E6E6EA;box-shadow:0 2px 5px rgba(17,17,19,.10);font-style:normal;font-size:14px;font-weight:800;white-space:nowrap}
+
+/* 점별 블로그 버튼: 바로가기 버튼 모양, PC에서는 세 칸으로 띄우기 */
+html.b-dent body .blinks a{background:#FAFAFB;color:#111113;border:1px solid #E6E6EA;box-shadow:0 2px 5px rgba(17,17,19,.10)}
+html.b-dent body .blinks a:hover{background:#fff;box-shadow:0 3px 9px rgba(17,17,19,.16)}
+@media (max-width:899px){html.b-dent body .blinks .go-t{display:none}}
+@media (min-width:900px){
+  html.b-dent body .blinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  html.b-dent body .blinks a{display:flex;align-items:center;justify-content:center;height:56px;margin:0;border-radius:999px;font-size:15px;font-weight:800;white-space:nowrap}
+}
+
+/* PC 첫 화면 매장 칸: 바로가기 버튼은 전화번호 위 영역의 정중앙 */
+@media (min-width:1180px){
+  html.b-dent body .scard{position:relative}
+  html.b-dent body .scard h3 .go{position:absolute;left:50%;top:57px;transform:translate(-50%,-50%)}
+}
