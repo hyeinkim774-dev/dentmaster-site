@@ -153,7 +153,7 @@
         ? '  <div class="ph"><div><img src="' + up + esc(it.before) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 전"><span class="tag">수리 전</span></div>' +
           '<div><img src="' + up + esc(it.after) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 후"><span class="tag a">수리 후</span></div></div>\n'
         : '  <div class="ph one"><div><img src="' + up + esc(it.img) + '" width="720" height="450" loading="lazy" alt="' + esc(it.short) + '"></div></div>\n') +
-      '  <div class="bd"><div class="meta"><span class="st">' + esc(STORE[it.store] || '') + '</span>' + esc(it.brand) + ' · ' + esc(it.date) + '</div><h3>' + clauses(it.short) + '</h3>' +
+      '  <div class="bd"><div class="meta"><span class="st">' + esc(STORE[it.store] || '') + '</span>' + esc(it.date) + '</div><h3>' + clauses(it.short) + '</h3>' +
       (it.work ? '<p>' + esc(it.work) + '</p>' : '') + '</div>\n</a>';
   }
   function postCard(it) {

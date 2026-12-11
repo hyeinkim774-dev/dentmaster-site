@@ -896,3 +896,59 @@ html.b-dent body .grid .card .meta{display:flex;justify-content:space-between;al
 html.b-dent body .grid .card .ph{aspect-ratio:16/10;grid-template-rows:minmax(0,1fr);flex:none}
 html.b-dent body .grid .card .ph>div{min-height:0;position:relative}
 html.b-dent body .grid .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* 매장 칸 규격 통일: 전화번호 칸과 버튼을 같은 높이·모서리·간격으로 */
+html.b-dent body .scard .nums,html.b-dent body .store-page .sub .nums{gap:8px;margin-top:18px}
+html.b-dent body .scard .acts,html.b-dent body .store-page .sub .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+html.b-dent body .scard .nums a.num,html.b-dent body .store-page .sub .nums a.num,
+html.b-dent body .scard .acts a,html.b-dent body .store-page .sub .cta a.btn{box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 4px;border-radius:10px;box-shadow:none;transform:none;display:flex;align-items:center;justify-content:center}
+html.b-dent body .scard .nums a.num b,html.b-dent body .store-page .sub .nums a.num b{font-size:min(15px,3.8vw);font-weight:800}
+html.b-dent body .scard .acts a,html.b-dent body .store-page .sub .cta a.btn{font-size:min(15px,3.8vw)}
+html.b-dent body .store-page .sub .nums,html.b-dent body .store-page .sub .cta{width:100%;max-width:420px}
+html.b-dent body .scard{padding:26px 18px 22px}
+html.b-dent body .scard p{margin:12px 0 0;line-height:1.7}
+html.b-dent body .scard p .ln{row-gap:2px;margin-top:6px}
+/* 매장 칸: 길찾기 버튼 하나만 한 줄 전체로 */
+html.b-dent body .scard .acts,html.b-dent body .store-page .sub .cta{grid-template-columns:minmax(0,1fr)}
+html.b-dent body .store-page .sub p.addr{display:flex;flex-wrap:wrap;align-items:center;column-gap:2px;row-gap:2px}
+html.b-dent body .store-page .sub p.addr .area{margin-left:10px;white-space:nowrap}
+/* 매장 칸: 주소·영업시간 줄의 오른쪽 끝을 아래 칸 끝에 맞춤 */
+html.b-dent body .store-page .sub p.addr{width:100%;max-width:420px;justify-content:flex-start}
+html.b-dent body .store-page .sub p.addr .area{margin-left:auto}
+@media (max-width:760px){html.b-dent body .scard p .ln{justify-content:space-between}html.b-dent body .scard p .ln>span:nth-child(2){margin-left:auto}}
+/* 수리 기록 목록: 지점은 왼쪽, 날짜는 오른쪽 끝 */
+html.b-dent body .post .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* 수리 기록 목록 제목: 양쪽 끝 정렬 */
+html.b-dent body .post h3{text-align:justify;word-break:break-all;text-wrap:wrap;line-break:strict}
+/* 자주 묻는 질문 답변 앞에 A. */
+html.b-dent body .store-page .faq dd::before{content:"A. ";font-weight:800;color:#111113}
+/* 답변 둘째 줄은 A. 를 빼고 윗줄 글자에 맞춤 */
+html.b-dent body .store-page .faq dd{position:relative;padding-left:22px}
+html.b-dent body .store-page .faq dd::before{position:absolute;left:0;top:0}
+/* 강남점 소개 글: PC에서 한 줄 */
+@media (min-width:1100px){html.b-dent body .store-page .sub .hs{max-width:none;white-space:nowrap}}
+/* 매장 페이지: 소개 글 아래 주소·연락처 간격 넓힘 */
+html.b-dent body .store-page .sub p.addr{margin-top:36px}
+html.b-dent body .store-page .sub .nums{margin-top:26px;gap:12px}
+html.b-dent body .store-page .sub .cta{margin-top:12px;gap:12px}
+/* PC 수리 사례 선택 줄: 왼쪽과 오른쪽 끝을 사진 폭에 맞춰 고르게 */
+@media (min-width:1200px){
+  html.b-dent body .frow+.frow>.swipe{flex:1;min-width:0}
+  html.b-dent body .frow+.frow .filters{flex:1;justify-content:space-between;flex-wrap:nowrap;gap:0}
+  html.b-dent body .frow+.frow .filters button:last-child:not(.on){padding-right:0}
+}
+/* PC 매장 줄: 첫 번째 사진 폭에 맞춤 */
+@media (min-width:1200px){
+  html.b-dent body .frow:not(.frow+.frow){width:calc((100% - 32px) / 3)}
+  html.b-dent body .frow:not(.frow+.frow)>.swipe{flex:1;min-width:0}
+  html.b-dent body .frow:not(.frow+.frow) .filters{flex:1;justify-content:space-between;flex-wrap:nowrap;gap:0}
+  html.b-dent body .frow:not(.frow+.frow) .filters button:last-child:not(.on){padding-right:0}
+}
+/* PC 선택 줄: 앞 네 칸을 위아래 같은 폭으로 세워 첫 번째 사진 폭에 맞춤 */
+@media (min-width:1200px){
+  html.b-dent body .frow .filters,html.b-dent body .frow+.frow .filters{justify-content:flex-start}
+  html.b-dent body .frow:not(.frow+.frow) .filters button{flex:0 0 25%;padding-left:0;padding-right:0}
+  html.b-dent body .frow:not(.frow+.frow) .filters button:last-child:not(.on){padding-right:0}
+  html.b-dent body .frow+.frow .filters button:nth-child(-n+4){flex:0 0 calc(((100% + 54px - 32px) / 3 - 54px) / 4);padding-left:0;padding-right:0}
+  html.b-dent body .frow+.frow .filters button:nth-child(n+5){margin-left:auto}
+}
