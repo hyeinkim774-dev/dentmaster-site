@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=33">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=37">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -505,7 +505,7 @@
       '<main id="main" class="biz-page">\n\n' +
       '<div class="sub biz"><picture class="biz-bg"><source media="(max-width:760px)" srcset="img/b2b-m.jpg"><img src="img/b2b.jpg" alt="여러 대의 수입차가 전시된 매장" width="1269" height="713" fetchpriority="high"></picture><div class="wrap">\n' +
       '  <div class="eyebrow">기업 제휴</div><h1>' + lines(B.title) + '</h1>\n' +
-      '  <p>' + lines(B.pageLead) + '</p>\n' +
+      (B.pageLeadMobile ? '  <p class="lead-pc">' + lines(B.pageLead) + '</p>\n  <p class="lead-m">' + lines(B.pageLeadMobile) + '</p>\n' : '  <p>' + lines(B.pageLead) + '</p>\n') +
       '  <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="call">' + IC.tel + esc(B.callBtn || '매장에 전화로 문의') + '</button><button class="btn ghost" type="button" data-open="sheet" data-mode="photo">' + IC.sms + esc(B.photoBtn || '문자 문의') + '</button></div>\n' +
       '</div></div>\n\n' +
       '<section><div class="wrap">\n' +

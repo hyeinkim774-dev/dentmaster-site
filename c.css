@@ -679,9 +679,10 @@ html.b-dent body .store-page .sub .cta .btn{width:100%;margin:0;padding:0 8px;ju
 @media (max-width:760px){
   html.b-dent body .store-page .sub .nums,html.b-dent body .store-page .sub .cta{gap:12px}
 }
-.b-dent .mnav nav .msub a{display:flex;justify-content:flex-end;align-items:center;height:38px;margin:0 0 7px;padding:0 24px;font-size:16px;font-weight:600;color:#3C3C43;background:#F8F9FC;border:0;border-radius:10px;box-shadow:0 1px 0 #EBEEF3}
-.b-dent .mnav nav .msub a:active{transform:translateY(2px);box-shadow:none}
-.b-dent .mnav nav .msub a:last-child{margin-bottom:14px}
+/* 모바일 하위 메뉴: 왼쪽 정렬 · 들여쓰기 목록 */
+.b-dent .mnav nav .msub a{display:flex;justify-content:flex-start;align-items:center;height:48px;margin:0;padding:0 18px;font-size:17px;font-weight:600;color:#3C3C43;background:transparent;border:0;border-radius:0;box-shadow:none}
+.b-dent .mnav nav .msub a:active{background:#F6F7F9}
+.b-dent .mnav nav .msub a:last-child{border-bottom:0;margin-bottom:12px}
 
 /* 12-11 낮: 주제 간격 일정하게 · 서비스 안 한 줄 · 알아두기 펼침 */
 html.b-dent body.home main > section.parts,html.b-dent body.home main > section.near-s,html.b-dent body.home main > section.home-blog,html.b-dent body.home main > section.home-biz,html.b-dent body.home main > section.home-info{padding-top:32px;padding-bottom:32px}
@@ -844,4 +845,21 @@ html.b-dent body .store-page .sub .nums a.num{min-height:44px;padding-top:8px;pa
 @media (min-width:900px){
   html.b-dent body .biz-page .ct{grid-template-columns:minmax(0,290px);justify-content:center;padding-left:16px;padding-right:16px}
   html.b-dent body .biz-page .ct-nums{column-gap:12px}
+}
+
+/* 기업 제휴 첫 문단: 휴대폰에서는 짧은 두 줄 */
+html.b-dent body .biz-page .sub.biz p.lead-m{display:none}
+@media (max-width:760px){
+  html.b-dent body .biz-page .sub.biz p.lead-pc{display:none}
+  html.b-dent body .biz-page .sub.biz p.lead-m{display:block;font-size:min(16px,4.1vw)}
+}
+
+/* 휴대폰 기업 제휴 매장 칸: PC처럼 번호 두 개를 한 줄에, 위치는 오른쪽 끝 */
+@media (max-width:899px){
+  html.b-dent body .biz-page .ct{padding:18px 12px;grid-template-columns:minmax(0,296px);justify-content:center}
+  html.b-dent body .biz-page .ct-hd{justify-content:space-between;column-gap:8px}
+  html.b-dent body .biz-page .ct-hd .area{font-size:min(13px,3.3vw)}
+  html.b-dent body .biz-page .ct-nums{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px;margin-top:8px}
+  html.b-dent body .biz-page .ct-nums a{gap:5px;white-space:nowrap;font-size:min(15px,3.8vw)}
+  html.b-dent body .biz-page .ct-nums .lb{display:none}
 }
