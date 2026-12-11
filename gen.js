@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=71">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=73">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -364,7 +364,7 @@
       var b = blogLink(s);
       return '  <div data-for="' + esc(s.id) + '" hidden><p class="lead" style="margin-top:30px">' + esc(s.name) + ' 사례는 블로그 새 글로 보여 드려요.</p>' +
         '<div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id; }).slice(0, 8), X, '') + '</div>' +
-        (b ? '<div class="more"><a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">' + esc(s.name) + ' 블로그에서 더 보기 ↗</a></div>' : '') +
+        (b ? '<div class="more"><a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">' + esc(s.name) + ' 블로그에서 더 보기</a></div>' : '') +
         '</div>\n';
     }).join('');
     return DOC_TOP + head(X, { P: '', title: title, desc: desc, canon: o + '/cases', page: 'cases' }) +
@@ -435,12 +435,12 @@
     /* 위 수리 사례 카드로 이미 보여 준 블로그 글은 아래 블로그 목록에서 빼요(같은 글이 두 번 안 보이게) */
     var shown = {}; mine.forEach(function (c) { var m = /\/(\d{9,})/.exec(str(c.url)); if (m) shown[m[1]] = 1; });
     var casesSec = mine.length ? '<section style="padding-top:24px"><div class="wrap">\n' +
-      '  <div class="sec-head"><div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기</a></div>\n' +
+      '  <div class="sec-head"><div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">수리 사례 전체 보기</a></div>\n' +
       '  <div class="grid">' + cards(mine, X, '../') + '</div>\n' +
-      '  <div class="more m-only"><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기</a></div>\n' +
+      '  <div class="more m-only"><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">수리 사례 전체 보기</a></div>\n' +
       '</div></section>\n' : '';
     var others = X.stores.filter(function (x) { return x.id !== s.id; });
-    var blogBtn = b ? '<a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">블로그 전체 보기 ↗</a>' : '';
+    var blogBtn = b ? '<a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">블로그 전체 보기</a>' : '';
     return DOC_TOP + head(X, { P: '../', title: title, desc: desc, canon: o + '/stores/' + s.id, ld: ld, page: 'stores' }) +
       '</head>\n<body>\n' + top(X, '../', 'stores') +
       '<main id="main" class="store-page">\n\n' +

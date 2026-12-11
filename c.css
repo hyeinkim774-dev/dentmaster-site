@@ -1048,3 +1048,7 @@ html.b-dent body main.biz-page .contact .nums a.num b{font-size:min(15px,3.8vw)!
 @media (min-width:761px) and (max-width:1100px){html.b-dent body .biz-page .contact .nums{grid-template-columns:minmax(0,1fr)}}
 html.b-dent body main .home-blog .meta.meta .st{margin:0;padding:1px 9px;border:1px solid #BDBDC2;background:none;color:#111113!important}
 html.b-dent body main.biz-page .contact .ct.ct{padding:22px 16px 18px;grid-template-columns:minmax(0,1fr)}
+/* "보기" 버튼 규격 통일: 높이 48 · 같은 테두리와 글씨, 매장 제목 옆 버튼은 같은 너비 */
+html.b-dent body main .sec-head .btn,html.b-dent body main .more .btn,html.b-dent body main .more-btn,html.b-dent body main a.more-line{box-sizing:border-box;display:flex;align-items:center;justify-content:center;height:48px;min-height:48px;padding:0 16px;border:1.5px solid #111113;border-radius:999px;background:transparent;box-shadow:none;transform:none;color:#111113;font-size:var(--tn)!important;font-weight:700!important;text-decoration:none;white-space:nowrap}
+@media (min-width:761px){html.b-dent body main .sec-head .btn{flex:none;width:200px}}
+@media (max-width:760px){html.b-dent body main .sec-head .btn{display:none}}
