@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=60">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=68">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -210,7 +210,8 @@
         return '<li><a href="' + P + 'stores/' + esc(s.id) + '.html">' + n + ' ' + esc(s.name) + '</a></li>';
       }).join('') + '</ul></div>\n' +
       '  <div><h5>안내</h5><ul><li><a href="' + P + 'cases.html">수리 사례</a></li><li><a href="' + P + 'business.html">기업 제휴</a></li></ul></div>\n' +
-      '  <div><h5>블로그 · 인스타그램</h5><ul>' + blogs + instas + '</ul></div>\n' +
+      '  <div class="f-blog"><h5>블로그</h5><ul>' + blogs + '</ul></div>\n' +
+      '  <div class="f-insta"><h5>인스타그램</h5><ul>' + instas + '</ul></div>\n' +
       '</div><div class="wrap f-bt">© ' + esc(X.site.year) + ' ' + n + '</div></footer>\n' +
       '<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-t" data-mode="photo" data-titles="' + esc(JSON.stringify(titles)) + '">\n' +
       '  <div class="sheet-bg" data-close></div>\n' +
@@ -228,7 +229,7 @@
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
       '  <nav><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
       '</div>\n' +
-      '<script src="' + P + 'site.js?v=8"></script>\n';
+      '<script src="' + P + 'site.js?v=9"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -278,8 +279,8 @@
         var url = safeUrl(c.url), s = X.store(c.store), name = esc(q[1]);
         var cap = url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + name + ' ↗</a>' : '<b>' + name + '</b>';
         return '<figure class="pair"><div class="two">' +
-          '<div><img src="img/cases/' + q[0] + '_b.jpg" width="720" height="900" loading="lazy" alt="' + name + ' 수리 전"><span>전</span></div>' +
-          '<div><img src="img/cases/' + q[0] + '_a.jpg" width="720" height="900" loading="lazy" alt="' + name + ' 수리 후"><span class="a">후</span></div></div>' +
+          '<div><img src="img/cases/' + q[0] + '_b.jpg" width="720" height="900" loading="lazy" alt="' + name + ' 수리 전"><span>수리 전</span></div>' +
+          '<div><img src="img/cases/' + q[0] + '_a.jpg" width="720" height="900" loading="lazy" alt="' + name + ' 수리 후"><span class="a">수리 후</span></div></div>' +
           '<figcaption>' + cap + '<small>' + esc(s.name) + '</small></figcaption></figure>';
       }).join('');
       return '<div class="panel' + (i ? '' : ' on') + '" id="p-' + p[0] + '">\n' +

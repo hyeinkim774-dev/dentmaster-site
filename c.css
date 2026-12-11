@@ -952,3 +952,53 @@ html.b-dent body .store-page .sub .cta{margin-top:12px;gap:12px}
   html.b-dent body .frow+.frow .filters button:nth-child(-n+4){flex:0 0 calc(((100% + 54px - 32px) / 3 - 54px) / 4);padding-left:0;padding-right:0}
   html.b-dent body .frow+.frow .filters button:nth-child(n+5){margin-left:auto}
 }
+/* 매장 페이지: 구역 사이 간격 줄임 */
+html.b-dent body main.store-page>*:not(.consult){padding-top:56px!important;padding-bottom:56px!important}
+html.b-dent body main.store-page>.tight{padding-top:8px!important}
+@media (max-width:760px){html.b-dent body main.store-page>*:not(.consult){padding-top:36px!important;padding-bottom:36px!important}html.b-dent body main.store-page>.tight{padding-top:8px!important}}
+html.b-dent body main.store-page>.sub{min-height:0!important}
+/* 홈 화면의 수리 전·후 표시를 사례 카드와 같은 모양으로 */
+html.b-dent body .pair .two span{left:0;top:0;margin:10px;background:rgba(236,236,239,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);color:#111113;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:700;line-height:1.6;letter-spacing:0}
+html.b-dent body .pair .two span.a{background:rgba(17,17,19,.72);color:#fff}
+/* 푸터: 블로그는 매장 아래, 인스타그램은 안내 아래 */
+html.b-dent body footer .wrap:not(.f-bt){grid-template-columns:1.4fr 1fr 1fr;row-gap:34px}
+html.b-dent body footer .f-blog{grid-column:2}
+html.b-dent body footer .f-insta{grid-column:3}
+@media (max-width:760px){
+  html.b-dent body footer .wrap:not(.f-bt){grid-template-columns:1fr 1fr;column-gap:20px;row-gap:28px}
+  html.b-dent body footer .wrap:not(.f-bt)>div:first-child{grid-column:1/-1}
+  html.b-dent body footer .f-blog{grid-column:1}
+  html.b-dent body footer .f-insta{grid-column:2}
+}
+
+/* ===== 글자 규격 통일 (PC·휴대폰 공통 단계) =====
+   화면 제목 / 구역 제목 / 칸 제목 / 본문 / 버튼 / 작은 정보 */
+html.b-dent body{--t1:44px;--t2:28px;--t3:18px;--tb:16px;--tn:15px;--ts:14px}
+@media (max-width:760px){html.b-dent body{--t1:34px;--t2:22px;--t3:17px;--tb:15px;--tn:15px;--ts:13px}}
+
+/* 1 화면 제목 */
+html.b-dent body main h1,html.b-dent body main h1 em{font-size:var(--t1)!important;font-weight:800!important}
+/* 2 구역 제목 */
+html.b-dent body main h2,html.b-dent body .consult h2{font-size:var(--t2)!important;font-weight:800!important}
+/* 3 칸 제목 */
+html.b-dent body main h3,html.b-dent body main h3 span,html.b-dent body main h4,html.b-dent body main .box>h2,html.b-dent body main .sub p.hl,html.b-dent body main .sub p.hl em,
+html.b-dent body main .faq dt,html.b-dent body main .ct-hd>b,html.b-dent body main .others a b,html.b-dent body main .home-biz a b,html.b-dent body main .ptile b{font-size:var(--t3)!important;font-weight:800!important}
+/* 4 본문 */
+html.b-dent body main p:not(.hl):not(.addr),html.b-dent body main dd,html.b-dent body main dd span,html.b-dent body .consult p,html.b-dent body main .card p,html.b-dent body main .g p{font-size:var(--tb)!important;font-weight:400!important}
+html.b-dent body main p.addr,html.b-dent body main .scard .addr{font-size:var(--ts)!important;font-weight:400!important}
+html.b-dent body main .card .bd p{font-size:var(--ts)!important}
+/* 5 버튼·선택 칸·전화번호 */
+html.b-dent body main .btn,html.b-dent body .consult .btn,html.b-dent body .hd .wrap>.btn,html.b-dent body main .more-btn,html.b-dent body main .more-line,html.b-dent body main .acts a,
+html.b-dent body main .stabs a,html.b-dent body main .pchips a,html.b-dent body main .filters button,html.b-dent body main .blinks a,html.b-dent body main .blinks a span,html.b-dent body main .go,
+html.b-dent body main .nums a.num b,html.b-dent body main .ct-nums a,html.b-dent body main .frow>em,html.b-dent body main .dl dt,html.b-dent body main .dl dt+dd a{font-size:var(--tn)!important;font-weight:700!important}
+/* 6 작은 정보: 날짜·지점·지역·푸터 */
+html.b-dent body main .meta,html.b-dent body main .meta span,html.b-dent body main .area,html.b-dent body main small,html.b-dent body main figcaption a,html.b-dent body main .g>i,html.b-dent body footer a,html.b-dent body footer p{font-size:var(--ts)!important}
+html.b-dent body main .meta,html.b-dent body main .area{font-weight:600!important}
+html.b-dent body footer h5{font-size:var(--tn)!important;font-weight:700!important}
+html.b-dent body main .dl dd.addr{font-size:min(var(--ts),3.5vw)!important}
+/* PC 푸터: 로고 아래에 네 칸 한 줄 */
+@media (min-width:761px){
+  html.b-dent body footer .wrap:not(.f-bt){grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px;row-gap:32px}
+  html.b-dent body footer .wrap:not(.f-bt)>div:first-child{grid-column:1/-1}
+  html.b-dent body footer .wrap:not(.f-bt)>div:not(:first-child){grid-column:auto}
+}
