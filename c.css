@@ -587,3 +587,98 @@ html.b-dent body .nums a.num b{flex-basis:100%;text-align:center;font-size:16px;
   html.b-dent body .store-page .consult{padding:60px 0}
 }
 .b-dent .others a b i{font-style:normal;font-weight:700;margin-left:4px}
+
+/* 지점 페이지: PC 화면 간격 넓히기 */
+@media (min-width:761px){
+  html.b-dent body main.store-page > .sub{padding:100px 0}
+  html.b-dent body .store-page .sub p.hl{margin-top:32px;line-height:1.75}
+  html.b-dent body .store-page .sub p.hs{margin-top:18px;line-height:1.85}
+  html.b-dent body .store-page .sub p.hs+p{margin-top:36px}
+  html.b-dent body .store-page .sub .nums{margin-top:18px;gap:12px}
+  html.b-dent body .store-page .sub .nums a.num{padding:16px 4px;row-gap:6px}
+  html.b-dent body .store-page .sub .cta{margin-top:28px;gap:12px}
+  html.b-dent body main.store-page > section{padding:104px 0 !important}
+  html.b-dent body main.store-page > section.tight{padding-top:8px !important}
+  html.b-dent body .store-page .h2{margin-top:16px}
+  html.b-dent body .store-page .grid{margin-top:44px;gap:36px 28px}
+  html.b-dent body .store-page .posts{margin-top:44px}
+  html.b-dent body .store-page .card .bd{padding:26px 24px 32px}
+  html.b-dent body .store-page .card h3{margin-top:18px;line-height:1.65}
+  html.b-dent body .store-page .card p{margin-top:12px}
+  html.b-dent body .store-page .info{gap:32px}
+  html.b-dent body .store-page .box{padding:44px 40px}
+  html.b-dent body .store-page .box h2{margin-bottom:26px}
+  html.b-dent body .store-page .dl{row-gap:20px}
+  html.b-dent body .store-page .links a{padding-top:22px;padding-bottom:22px}
+  html.b-dent body .store-page .post{padding:26px 0}
+  html.b-dent body .store-page .post h3{line-height:1.65}
+  html.b-dent body .store-page .faq{margin-top:40px}
+  html.b-dent body .store-page .faq dt{padding-top:36px;line-height:1.6}
+  html.b-dent body .store-page .faq dd{margin-top:16px;padding-bottom:36px;line-height:1.9}
+  html.b-dent body .store-page .others{margin-top:40px;gap:24px}
+  html.b-dent body .store-page .consult{padding:88px 0}
+}
+
+/* 지점 맨 위 매장 사진: PC는 글 오른쪽, 휴대폰은 소개 글 아래 */
+.b-dent .store-ph{margin:24px 0 0}
+.b-dent .store-ph img{display:block;width:100%;height:auto;border-radius:16px}
+@media (min-width:900px){
+  .b-dent .sub .wrap.has-ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:repeat(6,max-content) 1fr;column-gap:48px;justify-items:start}
+  .b-dent .sub .wrap.has-ph>.store-ph{grid-column:2;grid-row:1/8;align-self:center;justify-self:stretch;margin:0}
+  .b-dent .sub .wrap.has-ph>.nums{width:100%}
+}
+
+/* 12-11 수정: 상담 구역 색 통일 · 첫 화면 간격 · 매장 카드 · 메뉴 */
+html.b-dent body main > .consult,html.b-dent body.home main > .consult{background:#E9EEFB}
+html.b-dent body .consult .btn{gap:8px}
+html.b-dent body .consult .btn .ic{width:18px;height:18px}
+.b-dent #sheet-d:empty{display:none}
+html.b-dent body.home .more-line{margin:18px 2px 0}
+html.b-dent body.home .flow{margin-top:44px}
+html.b-dent body.home .home-info h2{line-height:1.6;word-break:keep-all}
+html.b-dent body .scard h3 i{font-style:normal;margin-left:4px}
+html.b-dent body .scard .nums{margin-top:14px;max-width:none}
+html.b-dent body .scard .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+html.b-dent body .scard .acts a{display:flex;align-items:center;justify-content:center;gap:6px}
+html.b-dent body .scard .acts .ic{width:16px;height:16px;flex:none}
+.b-dent .biz-page .pt p,.b-dent .biz-page .steps p,.b-dent .biz-page .lead{text-wrap:pretty;word-break:keep-all}
+.b-dent .mnav .msub{border-bottom:1px solid rgba(0,0,0,.12)}
+.b-dent .mnav .msub summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;letter-spacing:-.04em;padding:14px 2px}
+.b-dent .mnav .msub summary::-webkit-details-marker{display:none}
+.b-dent .mnav .msub summary::after{content:"";width:9px;height:9px;margin-right:6px;border-right:2.5px solid #111113;border-bottom:2.5px solid #111113;transform:rotate(45deg) translate(-3px,-3px)}
+.b-dent .mnav .msub[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.b-dent .nav .dd{position:relative;display:flex}
+.b-dent .nav .dd-m{display:none;position:absolute;top:100%;left:0;min-width:140px;padding:8px;background:#fff;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.18);z-index:30}
+.b-dent .nav .dd:hover .dd-m,.b-dent .nav .dd:focus-within .dd-m{display:grid}
+.b-dent .nav .dd-m a{color:#111113;white-space:nowrap}
+.b-dent .nav .dd-m a:hover{color:#111113;background:#F4F4F5;border-radius:8px;text-decoration:none}
+/* 지점 첫 구역: 매장마다 글 길이가 달라도 사진 위치와 구역 높이를 똑같이 */
+@media (min-width:900px){
+  html.b-dent body .store-page .sub{box-sizing:border-box;min-height:760px}
+  html.b-dent body .store-page .sub .wrap.has-ph>.store-ph{align-self:start;margin-top:8px}
+}
+@media (min-width:900px) and (max-width:1023px){html.b-dent body .store-page .sub{min-height:830px}}
+
+/* 위치 설명은 파란색 · 주소는 한 줄 · 메뉴의 지점 목록은 작게 */
+html.b-dent body .area{color:#2563B0;font-weight:600}
+html.b-dent body .addr{white-space:nowrap}
+html.b-dent body .sub p.addr{font-size:min(16px,3.7vw)}
+html.b-dent body .scard .addr{font-size:min(14px,3.4vw)}
+@media (max-width:760px){
+  html.b-dent body .store-page .dl dt.ad,html.b-dent body .store-page .dl dd.addr{grid-column:1/-1}
+  html.b-dent body .store-page .dl dd.addr{margin-top:-12px;font-size:min(15px,3.45vw)}
+}
+html.b-dent body.home .more-line{display:flex;align-items:center;justify-content:center;height:48px;margin:18px 0 0;border:1.5px solid #111113;border-radius:999px;font-size:15px;text-decoration:none}
+
+/* 주소 앞 위치 아이콘 · 지점 페이지 버튼 두 개를 위 번호 칸과 같은 폭으로 */
+html.b-dent body .addr .ic{width:1.15em;height:1.15em;margin-right:.3em;vertical-align:-.2em}
+html.b-dent body .sub p.addr{font-size:min(16px,3.5vw)}
+html.b-dent body .scard .addr{font-size:min(14px,3.2vw)}
+html.b-dent body .store-page .sub .cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:420px}
+html.b-dent body .store-page .sub .cta .btn{width:100%;margin:0;padding:0 8px;justify-content:center;gap:6px}
+@media (max-width:760px){
+  html.b-dent body .store-page .sub .nums,html.b-dent body .store-page .sub .cta{gap:12px}
+}
+.b-dent .mnav nav .msub a{display:flex;justify-content:flex-end;align-items:center;height:38px;margin:0 0 7px;padding:0 24px;font-size:16px;font-weight:600;color:#3C3C43;background:#F8F9FC;border:0;border-radius:10px;box-shadow:0 1px 0 #EBEEF3}
+.b-dent .mnav nav .msub a:active{transform:translateY(2px);box-shadow:none}
+.b-dent .mnav nav .msub a:last-child{margin-bottom:14px}

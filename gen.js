@@ -13,9 +13,9 @@
      지금은 다른 페이지처럼 <head> 안에 두고, 그 틀의 기본 모양(style)만 그대로 남겨요. */
   var INDEX_TOP = '<!doctype html>\n<html lang="ko" class="b-dent">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     '<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>\n';
-  var IC = { cam: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", menu: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18M3 12h18M3 18h18\"/></svg>", x: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>", tel: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.2z\"/></svg>", pin: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>" };
+  var IC = { cam: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg>", menu: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18M3 12h18M3 18h18\"/></svg>", x: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>", tel: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.2z\"/></svg>", sms: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>", pin: "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>" };
   var SMS_BODY = '안녕하세요, 홈페이지 보고 연락드려요.\n차종: \n다친 곳: \n(사진: 가까이 한 장, 전체 한 장)';
-  var PHOTO_T = ['어느 매장으로 사진을 보낼까요?', '다친 곳 가까이 한 장, 차 전체 한 장이면 돼요.'];
+  var PHOTO_T = ['어느 매장으로 사진을 보낼까요?', ''];
   var REGION = { '서울': '서울특별시', '경기': '경기도', '인천': '인천광역시', '부산': '부산광역시', '대구': '대구광역시',
     '광주': '광주광역시', '대전': '대전광역시', '울산': '울산광역시', '세종': '세종특별자치시', '강원': '강원특별자치도',
     '충북': '충청북도', '충남': '충청남도', '전북': '전북특별자치도', '전남': '전라남도', '경북': '경상북도',
@@ -158,8 +158,12 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=7">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=9">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
+  }
+
+  function storeLinks(X, P, withArea) {
+    return X.stores.map(function (s) { return '<a href="' + P + 'stores/' + esc(s.id) + '.html">' + esc(s.name) + (withArea ? '<span class="area">' + esc(s.near) + '</span>' : '') + '</a>'; }).join('');
   }
 
   function top(X, P, cur) {
@@ -172,9 +176,9 @@
       '<header class="hd"><div class="wrap">\n' +
       '  <a class="wm" href="' + P + 'index.html" aria-label="' + n + ' 처음 화면">' + wm(X) + '</a>\n' +
       '  <nav class="nav" aria-label="주 메뉴"><a href="' + P + 'cases.html"' + (cur === 'cases' ? ' aria-current="page"' : '') + '>수리 사례</a>' +
-      '<a href="' + P + 'index.html#services">서비스</a><a href="' + P + 'index.html#stores"' + (cur === 'stores' ? ' aria-current="page"' : '') + '>매장 안내</a>' +
-      '<a href="' + P + 'index.html#guides">알아두기</a><a href="' + P + 'business.html"' + (cur === 'business' ? ' aria-current="page"' : '') + '>기업 제휴</a></nav>\n' +
-      '  <button class="btn y" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '문자 문의</button>\n' +
+      '<a href="' + P + 'index.html#services">서비스</a><div class="dd"><a href="' + P + 'index.html#stores"' + (cur === 'stores' ? ' aria-current="page"' : '') + '>매장 안내</a><div class="dd-m">' + storeLinks(X, P) + '</div></div>' +
+      '<a href="' + P + 'business.html"' + (cur === 'business' ? ' aria-current="page"' : '') + '>기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
+      '  <button class="btn y" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자 문의</button>\n' +
       '  <button class="menu" type="button" data-open="mnav" aria-label="메뉴 열기">' + IC.menu + '</button>\n' +
       '</div></header>\n';
   }
@@ -214,26 +218,21 @@
       '<button class="x" type="button" data-close aria-label="닫기">' + IC.x + '</button></div>\n' +
       '    <ul>' + X.stores.map(function (s) {
         return '<li><div class="nm"><b>' + n + ' ' + esc(s.name) + '</b><span>전화 ' + esc(s.tel) + ' · 휴대폰 ' + esc(s.mobile) + '</span></div>' +
-          '<div class="sa"><a class="c" href="tel:' + digits(s.tel) + '">' + IC.tel + '전화</a>' +
-          '<a class="p" href="' + sms(s.mobile) + '">' + IC.cam + '문자 문의</a></div></li>';
+          '<div class="sa"><a class="c" href="tel:' + digits(s.tel) + '">' + IC.tel + '전화 문의</a>' +
+          '<a class="p" href="' + sms(s.mobile) + '">' + IC.sms + '문자 문의</a></div></li>';
       }).join('') + '</ul>\n' +
       '  </div>\n' +
       '</div>\n' +
       '<div class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="메뉴">\n' +
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
-      '  <nav><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'index.html#services">서비스</a><a href="' + P + 'index.html#stores">매장 안내</a><a href="' + P + 'index.html#guides">알아두기</a><a href="' + P + 'business.html">기업 제휴</a></nav>\n' +
-      '  <h6>매장</h6>\n' +
-      '  <div class="mst">' + X.stores.map(function (s) {
-        return '<a href="' + P + 'stores/' + esc(s.id) + '.html">' + esc(s.name) + '<small>' + esc(s.near) + '</small></a>';
-      }).join('') + '</div>\n' +
-      '  <button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '문자 문의</button>\n' +
+      '  <nav><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'index.html#services">서비스</a><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
       '</div>\n' +
       '<script src="' + P + 'site.js?v=6"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
-  function mbarSheet() { return MBAR_SHEET.replace('__TEL__', IC.tel).replace('__CAM__', IC.cam); }
-  var CONSULT_SHEET = '<button class="btn" type="button" data-open="sheet" data-mode="photo">가까운 매장 고르고 보내기 →</button>';
+  function mbarSheet() { return MBAR_SHEET.replace('__TEL__', IC.tel).replace('__CAM__', IC.sms); }
+  var CONSULT_SHEET = '<button class="btn" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자 문의</button>';
   var DOC_TOP = '<!doctype html>\n<html lang="ko" class="b-dent">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n';
 
   function blinks(X) {
@@ -287,10 +286,14 @@
     }).join('\n  ');
     return '<section id="parts" class="parts"><div class="wrap">\n' +
       '  <nav class="pchips" aria-label="부위">' + chips + '</nav>\n  ' + panels + '\n' +
-      '  <a class="more-line" href="cases.html">수리 사례 전체 보기 →</a>\n' +
+      '  <a class="more-line" href="cases.html">수리 사례 전체 보기</a>\n' +
       '  <div class="flow"><h3>맡기는 순서</h3><ol><li><b>1</b>사진 두 장 문자로 보내기</li><li><b>2</b>가견적 · 수리 방법 안내</li><li><b>3</b>매장 입고 · 수리</li></ol>' +
-      '<button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.cam + '사진 문자 문의</button></div>\n' +
+      '<button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자 문의</button></div>\n' +
       '</div></section>\n\n';
+  }
+
+  function nums(s) {
+    return '<div class="nums"><a class="num" href="tel:' + digits(s.tel) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><span>매장</span><b>' + esc(s.tel) + '</b></a><a class="num" href="tel:' + digits(s.mobile) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>휴대폰</span><b>' + esc(s.mobile) + '</b></a></div>';
   }
 
   function nearSec(X) {
@@ -301,15 +304,12 @@
         return '<a href="#st-' + esc(s.id) + '" data-st="' + esc(s.id) + '"' + (i ? '' : ' class="on"') + '>' + esc(s.name.replace(/점$/, '')) + '</a>';
       }).join('') + '</div>\n' +
       '  <div class="scards">' + X.stores.map(function (s, i) {
-        var t = digits(s.tel);
         return '<div class="scard' + (i ? '' : ' on') + '" id="st-' + esc(s.id) + '">\n' +
-          '    <h3><a href="stores/' + esc(s.id) + '.html">' + n + ' ' + esc(s.name) + '</a></h3>\n' +
-          '    <p>' + lines(s.address) + '<br>' + esc(s.near) + '<br>' + [h.week, h.sat].filter(Boolean).map(esc).join(' · ') + (h.off ? '<br>' + esc(h.off) : '') + '</p>\n' +
-          '    <a class="num" href="tel:' + t + '">' + esc(s.tel) + '</a>\n' +
-          '    <div class="acts"><a class="k" href="tel:' + t + '">전화 문의</a><a href="' + sms(s.mobile) + '">문자 문의</a>' +
-          '<a href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">길찾기</a></div>\n' +
-          '    <div class="subl"><a href="stores/' + esc(s.id) + '.html">매장 소개</a><a href="https://m.place.naver.com/place/' + esc(s.place) + '/review/visitor" target="_blank" rel="noopener">리뷰</a>' +
-          '<a href="tel:' + digits(s.mobile) + '">' + esc(s.mobile) + '</a></div>\n' +
+          '    <h3><a href="stores/' + esc(s.id) + '.html">' + n + ' ' + esc(s.name) + ' <i aria-hidden="true">↗</i></a></h3>\n' +
+          '    <p><span class="addr">' + IC.pin + esc(flat(s.address)) + '</span><br><span class="area">' + esc(s.near) + '</span><br>' + [h.week, h.sat].filter(Boolean).map(esc).join(' · ') + (h.off ? '<br>' + esc(h.off) : '') + '</p>\n' +
+          '    ' + nums(s) + '\n' +
+          '    <div class="acts"><a class="k" href="' + sms(s.mobile) + '">' + IC.sms + '문자 문의</a>' +
+          '<a href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">' + IC.pin + '길찾기</a></div>\n' +
           '  </div>';
       }).join('\n  ') + '</div>\n' +
       '</div></section>\n\n';
@@ -437,27 +437,28 @@
     /* 위 수리 사례 카드로 이미 보여 준 블로그 글은 아래 블로그 목록에서 빼요(같은 글이 두 번 안 보이게) */
     var shown = {}; mine.forEach(function (c) { var m = /\/(\d{9,})/.exec(str(c.url)); if (m) shown[m[1]] = 1; });
     var casesSec = mine.length ? '<section style="padding-top:24px"><div class="wrap">\n' +
-      '  <div class="sec-head"><div><div class="eyebrow">수리 사례</div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기 →</a></div>\n' +
+      '  <div class="sec-head"><div><div class="eyebrow">수리 사례</div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기</a></div>\n' +
       '  <div class="grid">' + cards(mine, X, '../') + '</div>\n' +
-      '  <div class="more m-only"><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기 →</a></div>\n' +
+      '  <div class="more m-only"><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기</a></div>\n' +
       '</div></section>\n' : '';
     var others = X.stores.filter(function (x) { return x.id !== s.id; });
     var blogBtn = b ? '<a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">블로그 전체 보기 ↗</a>' : '';
     return DOC_TOP + head(X, { P: '../', title: title, desc: desc, canon: o + '/stores/' + s.id, ld: ld, page: 'stores' }) +
       '</head>\n<body>\n' + top(X, '../', 'stores') +
       '<main id="main" class="store-page">\n\n' +
-      '<div class="sub"><div class="wrap">\n' +
+      '<div class="sub"><div class="wrap' + (s.photo ? ' has-ph' : '') + '">\n' +
       '  <h1>' + esc(full) + '</h1>\n' +
       '  <p class="hl">' + em(s.headline).replace(/,\s+/g, ',<br>') + '</p><p class="hs">' + esc(s.intro) + '</p>\n' +
-      '  <p>' + esc(s.address) + '</p>\n' +
-      '  <div class="nums"><a class="num" href="tel:' + t + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><span>매장</span><b>' + esc(s.tel) + '</b></a><a class="num" href="tel:' + digits(s.mobile) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>휴대폰</span><b>' + esc(s.mobile) + '</b></a></div>\n' +
-      '  <div class="cta"><a class="btn pri" href="' + m + '">' + IC.cam + '문자 문의</a>' +
+      (s.photo ? '  <figure class="store-ph"><img src="../' + esc(s.photo) + '"' + (s.photoSize ? ' width="' + s.photoSize[0] + '" height="' + s.photoSize[1] + '"' : '') + ' alt="' + esc(full) + ' 매장 앞모습"></figure>\n' : '') +
+      '  <p class="addr">' + IC.pin + esc(flat(s.address)) + '</p>\n' +
+      '  ' + nums(s) + '\n' +
+      '  <div class="cta"><a class="btn pri" href="' + m + '">' + IC.sms + '문자 문의</a>' +
       '<a class="btn ghost" href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">' + IC.pin + '길찾기</a></div>\n' +
       '</div></div>\n\n' + casesSec + '\n' +
       '<section class="tight"><div class="wrap info">\n' +
       '  <div class="box"><h2>매장 정보</h2>\n' +
       '    <dl class="dl">\n' +
-      '      <dt>주소</dt><dd>' + esc(s.address).replace(/\d+-\d+ \d+층$/, '<span class="nw">$&</span>') + '</dd>\n' +
+      '      <dt class="ad">주소</dt><dd class="addr">' + esc(flat(s.address)) + '</dd>\n' +
       '      <dt>영업시간</dt><dd>' + esc(X.hoursOpen) + '</dd>\n' +
       '      <dt>휴무</dt><dd>' + esc(h.off) + '</dd>\n' +
       (s.parking ? '      <dt>주차</dt><dd>' + esc(s.parking) + '</dd>\n' : '      \n') +
@@ -482,12 +483,12 @@
       '<section><div class="wrap">\n' +
       '  <div class="eyebrow">매장 안내</div><h2 class="h2">다른 매장</h2>\n' +
       '  <div class="others' + (others.length <= 2 ? ' two' : '') + '">' + others.map(function (x) {
-        return '<a href="' + esc(x.id) + '.html"><small>' + esc(n) + '</small><b>' + esc(x.name) + ' <i aria-hidden="true">↗</i></b><span>' + esc(x.near) + '</span></a>';
+        return '<a href="' + esc(x.id) + '.html"><small>' + esc(n) + '</small><b>' + esc(x.name) + ' <i aria-hidden="true">↗</i></b><span class="area">' + esc(x.near) + '</span></a>';
       }).join('') + '</div>\n' +
       '</div></section>\n\n' +
-      consult(X, '<a class="btn" href="' + m + '">' + esc(s.name) + ' 문자 문의 →</a>') +
+      consult(X, '<a class="btn" href="' + m + '">' + IC.sms + esc(s.name) + ' 문자 문의</a>') +
       '</main>\n' +
-      bottom(X, '../', '<a href="tel:' + t + '">' + IC.tel + '전화 문의</a><a class="k" href="' + m + '">' + IC.cam + '문자 문의</a>') +
+      bottom(X, '../', '<a href="tel:' + t + '">' + IC.tel + '전화 문의</a><a class="k" href="' + m + '">' + IC.sms + '문자 문의</a>') +
       '</body>\n</html>\n';
   }
 
@@ -501,27 +502,27 @@
       '<div class="sub biz"><picture class="biz-bg"><source media="(max-width:760px)" srcset="img/b2b-m.jpg"><img src="img/b2b.jpg" alt="여러 대의 수입차가 전시된 매장" width="1269" height="713" fetchpriority="high"></picture><div class="wrap">\n' +
       '  <div class="eyebrow">기업 제휴</div><h1>' + lines(B.title) + '</h1>\n' +
       '  <p>' + lines(B.pageLead) + '</p>\n' +
-      '  <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="call">' + IC.tel + esc(B.callBtn || '매장에 전화로 문의') + '</button><button class="btn ghost" type="button" data-open="sheet" data-mode="photo">' + IC.cam + esc(B.photoBtn || '문자 문의') + '</button></div>\n' +
+      '  <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="call">' + IC.tel + esc(B.callBtn || '매장에 전화로 문의') + '</button><button class="btn ghost" type="button" data-open="sheet" data-mode="photo">' + IC.sms + esc(B.photoBtn || '문자 문의') + '</button></div>\n' +
       '</div></div>\n\n' +
       '<section><div class="wrap">\n' +
-      '  <h2 class="h2">업체별로 이렇게 해 드려요</h2>\n' +
+      '  <h2 class="h2">업체별 맞춤 관리</h2>\n' +
       '  <div class="pts">' + (B.points || []).map(function (v, i) {
-        return '<div class="pt"><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>';
+        return '<div class="pt"><h3>' + esc(v.title) + '</h3><p>' + lines(v.text) + '</p></div>';
       }).join('') + '</div>\n' +
       '</div></section>\n\n' +
       '<section><div class="wrap">\n' +
-      '  <h2 class="h2">이렇게 진행해요</h2><p class="lead">' + esc(B.processLead) + '</p>\n' +
+      '  <h2 class="h2">이렇게 진행해요</h2><p class="lead">' + lines(B.processLead) + '</p>\n' +
       '  <ol class="steps">' + (B.steps || []).map(function (v, i) {
-        return '<li><b>' + (i + 1) + '</b><div><h4>' + esc(v.title) + '</h4><p>' + esc(v.text) + '</p></div></li>';
+        return '<li><b>' + (i + 1) + '</b><div><h4>' + esc(v.title) + '</h4><p>' + lines(v.text) + '</p></div></li>';
       }).join('') + '</ol>\n' +
       '</div></section>\n\n' +
       '<section><div class="wrap ask">\n' +
       '  <div><h2 class="h2">문의할 때 알려 주세요</h2>\n' +
       '    <ol class="asklist">' + (B.ask || []).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ol></div>\n' +
       '  <div class="contact">' + X.stores.map(function (s) {
-        return '<div class="ct"><b>' + esc(n) + ' ' + esc(s.name) + '</b><small>' + esc(s.near) + '</small>' +
-          '<a href="tel:' + digits(s.tel) + '">' + IC.tel + esc(s.tel) + '</a>' +
-          '<a href="' + sms(s.mobile) + '">' + IC.cam + esc(s.mobile) + ' · 문자 문의</a></div>';
+        return '<div class="ct"><b>' + esc(n) + ' ' + esc(s.name) + '</b><small class="area">' + esc(s.near) + '</small>' +
+          '<a href="tel:' + digits(s.tel) + '">' + IC.tel + esc(s.tel) + ' · 전화 문의</a>' +
+          '<a href="' + sms(s.mobile) + '">' + IC.sms + esc(s.mobile) + ' · 문자 문의</a></div>';
       }).join('') + '</div>\n' +
       '</div></section>\n' +
       '</main>\n' +
