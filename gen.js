@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=26">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=33">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -291,7 +291,7 @@
   }
 
   function nums(s) {
-    return '<div class="nums"><a class="num" href="tel:' + digits(s.tel) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><span>매장</span><b>' + esc(s.tel) + '</b></a><a class="num" href="tel:' + digits(s.mobile) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>휴대폰</span><b>' + esc(s.mobile) + '</b></a></div>';
+    return '<div class="nums"><a class="num" href="tel:' + digits(s.tel) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><span class="sr">매장</span><b>' + esc(s.tel) + '</b></a><a class="num" href="tel:' + digits(s.mobile) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span class="sr">휴대폰</span><b>' + esc(s.mobile) + '</b></a></div>';
   }
 
   function nearSec(X) {
@@ -303,7 +303,7 @@
       }).join('') + '</div>\n' +
       '  <div class="scards">' + X.stores.map(function (s, i) {
         return '<div class="scard' + (i ? '' : ' on') + '" id="st-' + esc(s.id) + '">\n' +
-          '    <h3><a href="stores/' + esc(s.id) + '.html"><span>' + n + ' ' + esc(s.name) + '</span><em class="go">바로가기</em></a></h3>\n' +
+          '    <h3><a href="stores/' + esc(s.id) + '.html"><span>' + n + ' ' + esc(s.name) + '</span></a></h3>\n' +
           '    <p><span class="ln"><span class="addr">' + IC.pin + esc(flat(s.address)) + '</span><span class="area">' + esc(s.near) + '</span></span>' +
           '<span class="ln"><span>' + [h.week, h.sat].filter(Boolean).map(esc).join(' · ') + '</span>' + (h.off ? '<span>' + esc(h.off) + '</span>' : '') + '</span></p>\n' +
           '    ' + nums(s) + '\n' +

@@ -816,3 +816,32 @@ html.b-dent body .blinks a:hover{background:#fff;box-shadow:0 3px 9px rgba(17,17
   html.b-dent body .scard{position:relative}
   html.b-dent body .scard h3 .go{position:absolute;left:50%;top:57px;transform:translate(-50%,-50%)}
 }
+
+/* 매장 · 휴대폰 번호: 글자 없이 아이콘 + 번호를 한 줄로 */
+html.b-dent body .nums a.num{position:relative;flex-wrap:nowrap;column-gap:6px;white-space:nowrap}
+html.b-dent body .nums a.num b{flex-basis:auto;font-size:min(16px,4.1vw)}
+html.b-dent body .nums a.num span.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.b-dent body .scard .nums a.num,
+html.b-dent body .store-page .sub .nums a.num{padding:14px 2px}
+
+/* 기업 제휴 첫 문단: PC에서는 두 줄 */
+@media (min-width:900px){html.b-dent body .biz-page .sub.biz p{max-width:none}}
+
+/* 번호 칸 세로 줄이기 */
+html.b-dent body .scard .nums a.num,
+html.b-dent body .store-page .sub .nums a.num{min-height:44px;padding-top:8px;padding-bottom:8px}
+
+/* 이렇게 진행해요 설명: PC에서는 한 줄 */
+@media (min-width:900px){html.b-dent body .biz-page .lead{max-width:none}}
+
+/* 기업 제휴 매장 칸: 윗줄과 번호 줄의 시작·끝 맞추기 */
+@media (min-width:900px){
+  html.b-dent body .biz-page .ct-hd{justify-content:space-between}
+  html.b-dent body .biz-page .ct-nums{justify-content:space-between;margin-top:6px}
+}
+
+/* 기업 제휴 매장 칸: 번호 사이를 좁히고 두 줄을 같은 폭으로 가운데에 */
+@media (min-width:900px){
+  html.b-dent body .biz-page .ct{grid-template-columns:minmax(0,290px);justify-content:center;padding-left:16px;padding-right:16px}
+  html.b-dent body .biz-page .ct-nums{column-gap:12px}
+}
