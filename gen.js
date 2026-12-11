@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=70">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=71">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -170,9 +170,7 @@
     var n = esc(X.site.name);
     return LOGO + '\n' +
       '<a class="skip" href="#main">본문으로 건너뛰기</a>\n' +
-      '<div class="util"><div class="wrap">' + (cur === 'cases' ? X.stores : []).map(function (s) {
-        return '<a href="tel:' + digits(s.tel) + '"><b>' + esc(s.name) + '</b>' + esc(s.tel) + '</a>';
-      }).join('') + '<span>' + esc(X.hoursLine) + '</span></div></div>\n' +
+      '<div class="util"><div class="wrap">' + '<span>' + esc(X.hoursLine) + '</span></div></div>\n' +
       '<header class="hd"><div class="wrap">\n' +
       '  <a class="wm" href="' + P + 'index.html" aria-label="' + n + ' 처음 화면">' + wm(X) + '</a>\n' +
       '  <nav class="nav" aria-label="주 메뉴">' +
@@ -390,7 +388,7 @@
       '</div></section>\n' +
       consult(X, CONSULT_SHEET) +
       '</main>\n' +
-      bottom(X, '', mbarSheet(), true) +
+      bottom(X, '', mbarSheet()) +
       '</body>\n</html>\n';
   }
 
@@ -530,8 +528,7 @@
       '    <p class="asktext">' + esc(askText(B.ask)) + '</p></div>\n' +
       '  <div class="contact">' + X.stores.map(function (s) {
         return '<div class="ct"><div class="ct-hd"><b>' + esc(n) + ' ' + esc(s.name) + '</b><small class="area">' + esc(s.near) + '</small></div>' +
-          '<div class="ct-nums"><a href="tel:' + digits(s.tel) + '">' + IC.tel + esc(s.tel) + '<span class="lb">&nbsp;· 전화 문의</span></a>' +
-          '<a href="' + sms(s.mobile) + '">' + IC.sms + esc(s.mobile) + '<span class="lb">&nbsp;· 문자 문의</span></a></div></div>';
+          nums(s) + '</div>';
       }).join('') + '</div>\n' +
       '</div></section>\n' +
       '</main>\n' +

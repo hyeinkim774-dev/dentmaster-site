@@ -1036,3 +1036,15 @@ html.b-dent body main.store-page .info.info{--irow:72px}
   html.b-dent body main.store-page .info.info{--irow:58px;gap:16px}
   html.b-dent body main.store-page .info.info .box{padding:28px 24px 12px}
 }
+/* 같은 정보는 모든 페이지에서 같은 모양: 지점 표시 · 날짜 · 주소 · 전화번호 */
+html.b-dent body main .meta,html.b-dent body main .card .meta,html.b-dent body main .post .meta{color:#6B6B70!important;font-weight:600!important}
+html.b-dent body main .meta .st,html.b-dent body main .pair figcaption small{display:inline-block;margin:0;padding:1px 9px;border:1px solid #BDBDC2;border-radius:999px;background:none;color:#111113!important;font-size:var(--ts)!important;font-weight:700!important;line-height:1.6;white-space:nowrap}
+html.b-dent body main p.addr,html.b-dent body main .scard .addr,html.b-dent body main.store-page .info.info .dl dd.addr{color:#55555B!important;font-weight:400!important}
+html.b-dent body main .nums a.num,html.b-dent body main .nums a.num b,html.b-dent body main .nums a.num svg{color:#111113!important}
+/* 기업 제휴의 매장 칸 번호도 홈·매장 페이지와 같은 버튼 */
+html.b-dent body .biz-page .contact .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none;margin-top:18px}
+html.b-dent body .biz-page .contact .nums a.num{box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 2px;border-radius:10px;box-shadow:none;transform:none;display:flex;align-items:center;justify-content:center}
+html.b-dent body main.biz-page .contact .nums a.num b{font-size:min(15px,3.8vw)!important;font-weight:800}
+@media (min-width:761px) and (max-width:1100px){html.b-dent body .biz-page .contact .nums{grid-template-columns:minmax(0,1fr)}}
+html.b-dent body main .home-blog .meta.meta .st{margin:0;padding:1px 9px;border:1px solid #BDBDC2;background:none;color:#111113!important}
+html.b-dent body main.biz-page .contact .ct.ct{padding:22px 16px 18px;grid-template-columns:minmax(0,1fr)}
