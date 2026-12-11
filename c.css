@@ -713,3 +713,6 @@ html.b-dent body.home main > section#stores.near-s{padding-bottom:32px}
 /* 부위 사진과 부위 버튼(범퍼·문짝…) 사이 넓히기 */
 html.b-dent body.home main > section.pick{padding-bottom:40px}
 html.b-dent body.home main > section.parts{padding-top:56px;scroll-margin-top:60px}
+
+/* 맡기는 순서 삭제 후: 수리 사례 전체 보기와 매장 칸 사이 간격 */
+html.b-dent body.home main > section.parts{padding-bottom:32px}

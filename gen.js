@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=11">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=12">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -287,8 +287,6 @@
     return '<section id="parts" class="parts"><div class="wrap">\n' +
       '  <nav class="pchips" aria-label="부위">' + chips + '</nav>\n  ' + panels + '\n' +
       '  <a class="more-line" href="cases.html">수리 사례 전체 보기</a>\n' +
-      '  <div class="flow"><h3>맡기는 순서</h3><ol><li><b>1</b>사진 두 장 문자로 보내기</li><li><b>2</b>가견적 · 수리 방법 안내</li><li><b>3</b>매장 입고 · 수리</li></ol>' +
-      '<button class="btn pri" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자 문의</button></div>\n' +
       '</div></section>\n\n';
   }
 
