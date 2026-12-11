@@ -882,3 +882,17 @@ html.b-dent body .frow .filters button.on{background:#112A44;color:#fff}
 
 /* 수리 사례 선택 줄: 둥근 넘김 화살표 없이 손가락으로 밀어서 봐요 */
 html.b-dent body .swipe>.filters~.sw-btn{display:none}
+
+/* 사례 카드: 제목 자리 높이를 같게, 분류 글씨는 칸 맨 아래 한 줄에 맞춤 */
+html.b-dent body .grid .card{display:flex;flex-direction:column}
+html.b-dent body .grid .card .bd{flex:1;display:flex;flex-direction:column}
+html.b-dent body .grid .card h3 .cl{display:inline}
+html.b-dent body .grid .card h3{line-height:1.6;min-height:3.2em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;text-wrap:wrap}
+html.b-dent body .grid .card p{margin-top:auto;padding-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.b-dent body .grid{grid-auto-rows:1fr}
+/* 카드 윗줄: 지점은 왼쪽, 차종·날짜는 오른쪽 끝 */
+html.b-dent body .grid .card .meta{display:flex;justify-content:space-between;align-items:center;gap:10px}
+/* 카드 사진 칸 크기 통일 (사진 한 장짜리도 전후 두 장과 같은 높이) */
+html.b-dent body .grid .card .ph{aspect-ratio:16/10;grid-template-rows:minmax(0,1fr);flex:none}
+html.b-dent body .grid .card .ph>div{min-height:0;position:relative}
+html.b-dent body .grid .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

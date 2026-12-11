@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=42">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=44">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -175,8 +175,9 @@
       }).join('') + '<span>' + esc(X.hoursLine) + '</span></div></div>\n' +
       '<header class="hd"><div class="wrap">\n' +
       '  <a class="wm" href="' + P + 'index.html" aria-label="' + n + ' 처음 화면">' + wm(X) + '</a>\n' +
-      '  <nav class="nav" aria-label="주 메뉴"><a href="' + P + 'cases.html"' + (cur === 'cases' ? ' aria-current="page"' : '') + '>수리 사례</a>' +
+      '  <nav class="nav" aria-label="주 메뉴">' +
       '<div class="dd"><a href="' + P + 'index.html#stores"' + (cur === 'stores' ? ' aria-current="page"' : '') + '>매장 안내</a><div class="dd-m">' + storeLinks(X, P) + '</div></div>' +
+      '<a href="' + P + 'cases.html"' + (cur === 'cases' ? ' aria-current="page"' : '') + '>수리 사례</a>' +
       '<a href="' + P + 'business.html"' + (cur === 'business' ? ' aria-current="page"' : '') + '>기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
       '  <button class="btn y" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자 문의</button>\n' +
       '  <button class="menu" type="button" data-open="mnav" aria-label="메뉴 열기">' + IC.menu + '</button>\n' +
@@ -225,7 +226,7 @@
       '</div>\n' +
       '<div class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="메뉴">\n' +
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
-      '  <nav><a href="' + P + 'cases.html">수리 사례</a><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
+      '  <nav><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
       '</div>\n' +
       '<script src="' + P + 'site.js?v=7"></script>\n';
   }
