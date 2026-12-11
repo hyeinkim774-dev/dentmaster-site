@@ -682,3 +682,26 @@ html.b-dent body .store-page .sub .cta .btn{width:100%;margin:0;padding:0 8px;ju
 .b-dent .mnav nav .msub a{display:flex;justify-content:flex-end;align-items:center;height:38px;margin:0 0 7px;padding:0 24px;font-size:16px;font-weight:600;color:#3C3C43;background:#F8F9FC;border:0;border-radius:10px;box-shadow:0 1px 0 #EBEEF3}
 .b-dent .mnav nav .msub a:active{transform:translateY(2px);box-shadow:none}
 .b-dent .mnav nav .msub a:last-child{margin-bottom:14px}
+
+/* 12-11 낮: 주제 간격 일정하게 · 서비스 안 한 줄 · 알아두기 펼침 */
+html.b-dent body.home main > section.parts,html.b-dent body.home main > section.near-s,html.b-dent body.home main > section.home-blog,html.b-dent body.home main > section.home-biz,html.b-dent body.home main > section.home-info{padding-top:32px;padding-bottom:32px}
+html.b-dent body.home .flow{margin-top:64px}
+html.b-dent body.home .home-info details{margin:0}
+html.b-dent body.home .home-info #guides{margin-top:64px;scroll-margin-top:90px}
+html.b-dent body.home .home-info h2{font-size:19px;margin:0 0 16px}
+html.b-dent body.home .home-info .g-grid{padding:0;gap:16px;margin:0}
+html.b-dent body.home .home-info .g{background:#fff}
+html.b-dent body .home-info .svc-lead{margin:0;padding:4px 18px 14px;font-size:min(15px,3.8vw);font-weight:700;white-space:nowrap}
+html.b-dent body.home .home-info .svc-list{display:grid;grid-template-columns:1fr;gap:10px;padding:0 10px 12px}
+html.b-dent body.home .home-info .svc-row{display:block;padding:16px}
+html.b-dent body.home .home-info .svc-row h3{font-size:17px;margin:0}
+html.b-dent body.home .home-info .svc-row p{margin:6px 0 0;font-size:min(14px,3.6vw);line-height:1.6}
+@media (min-width:761px){html.b-dent body.home .home-info .svc-list{grid-template-columns:repeat(3,1fr)}}
+html.b-dent body .biz-page .pt{padding-top:28px;padding-bottom:28px}
+html.b-dent body .biz-page .pt p,html.b-dent body .biz-page .steps p,html.b-dent body .biz-page .lead{line-height:1.9;text-wrap:pretty}
+@media (max-width:760px){
+  html.b-dent body main p,html.b-dent body main h2,html.b-dent body main h3,html.b-dent body main dd{word-break:keep-all}
+  html.b-dent body .biz-page .steps li{padding:24px 0}
+  html.b-dent body .store-page .sub p.hs{font-size:min(15px,3.8vw)}
+  html.b-dent body .faq dd{font-size:min(15px,3.8vw)}
+}

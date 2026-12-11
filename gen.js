@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=9">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=10">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -227,7 +227,7 @@
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
       '  <nav><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'index.html#services">서비스</a><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
       '</div>\n' +
-      '<script src="' + P + 'site.js?v=6"></script>\n';
+      '<script src="' + P + 'site.js?v=7"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -333,18 +333,18 @@
       '  <small>기업 제휴</small><b>' + lines(X.b2b.title) + '</b><span>안내 보기 →</span>\n' +
       '</a></div></section>\n\n' : '';
     var infoSec = '<section class="home-info"><div class="wrap">\n' +
-      '  <h2>' + lines(home.title) + '</h2>\n' +
       '  <details id="services"><summary>서비스 · 무엇을 하나요</summary>\n' +
+      '    <p class="svc-lead">' + esc(flat(home.title)) + '</p>\n' +
       '    <div class="svc-list">' + (X.data.services || []).map(function (v) {
         return '<div class="svc-row"><h3>' + esc(v.title) + '</h3><p>' + esc(v.text) + '</p></div>';
       }).join('') + '</div></details>\n' +
-      '  <details id="guides"><summary>고치기 전에 알아두기</summary>\n' +
+      '  <div id="guides"><h2>고치기 전에 알아두기</h2>\n' +
       '    <div class="g-grid">' + (X.data.guides || []).map(function (g) {
         var u = safeUrl(g.url);
         var inner = '<i>' + esc(g.tag) + '</i><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p>';
         return u ? '<a class="g" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '<span class="go">블로그에서 읽기 ↗</span></a>'
           : '<div class="g">' + inner + '</div>';
-      }).join('') + '</div></details>\n' +
+      }).join('') + '</div></div>\n' +
       '</div></section>\n\n';
     return INDEX_TOP +
       head(X, { P: '', title: site.title, ogTitle: home.ogTitle, desc: home.description, canon: o + '/', ld: ld }) +
@@ -374,7 +374,7 @@
       '</head>\n<body>\n' + top(X, '', 'cases') +
       '<main id="main">\n\n' +
       '<div class="sub"><div class="wrap">\n' +
-      '  <div class="eyebrow">수리 사례</div><h1>수리 사례</h1>\n' +
+      '  <h1>수리 사례</h1>\n' +
       '  <p>매장 블로그에 올린 수리 전후 사진이에요.<br>사진을 누르면 블로그 글로 이어져요.</p>\n' +
       '</div></div>\n' +
       '<section class="tight"><div class="wrap">\n' +
@@ -430,14 +430,14 @@
     var faqs = (s.faq || []).filter(function (f) { return f && f.q && f.a; });
     if (X.hoursOpen) faqs.unshift({ q: '운영 시간은 어떻게 되나요?', a: [h.week, str(h.sat).replace(/^토 /, '토요일 ')].filter(Boolean).join(', ') + '예요.' + (h.off ? '\n' + h.off + '예요.' : '') });
     var faqSec = faqs.length ? '<section class="faq-s"><div class="wrap">\n' +
-      '  <div class="eyebrow">자주 묻는 질문</div><h2 class="h2">' + esc(s.name) + ' 자주 묻는 질문</h2>\n' +
+      '  <h2 class="h2">' + esc(s.name) + ' 자주 묻는 질문</h2>\n' +
       '  <dl class="faq">' + faqs.map(function (f) { return '<dt>' + esc(f.q) + '</dt><dd>' + lines(f.a).replace(/ (?=[^ <>]{1,6}[.?](?: |<|$))/g, '&nbsp;').replace(/ · /g, '&nbsp;· ').replace(/\d{2,4}-\d{3,4}-\d{4}|\d{1,2}–\d{1,2}시[가-힣]*\.?/g, '<span class="nw">$&</span>') + '</dd>'; }).join('') + '</dl>\n' +
       '</div></section>\n\n' : '';
     var mine = X.pick(s.cases).filter(function (c) { return c.store === s.id; });
     /* 위 수리 사례 카드로 이미 보여 준 블로그 글은 아래 블로그 목록에서 빼요(같은 글이 두 번 안 보이게) */
     var shown = {}; mine.forEach(function (c) { var m = /\/(\d{9,})/.exec(str(c.url)); if (m) shown[m[1]] = 1; });
     var casesSec = mine.length ? '<section style="padding-top:24px"><div class="wrap">\n' +
-      '  <div class="sec-head"><div><div class="eyebrow">수리 사례</div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기</a></div>\n' +
+      '  <div class="sec-head"><div><h2 class="h2">' + esc(s.name) + ' 수리 사례</h2></div><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기</a></div>\n' +
       '  <div class="grid">' + cards(mine, X, '../') + '</div>\n' +
       '  <div class="more m-only"><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">사례 더 보기</a></div>\n' +
       '</div></section>\n' : '';
@@ -448,7 +448,7 @@
       '<main id="main" class="store-page">\n\n' +
       '<div class="sub"><div class="wrap' + (s.photo ? ' has-ph' : '') + '">\n' +
       '  <h1>' + esc(full) + '</h1>\n' +
-      '  <p class="hl">' + em(s.headline).replace(/,\s+/g, ',<br>') + '</p><p class="hs">' + esc(s.intro) + '</p>\n' +
+      '  <p class="hl">' + em(s.headline).replace(/,\s+/g, ',<br>') + '</p><p class="hs">' + lines(s.intro) + '</p>\n' +
       (s.photo ? '  <figure class="store-ph"><img src="../' + esc(s.photo) + '"' + (s.photoSize ? ' width="' + s.photoSize[0] + '" height="' + s.photoSize[1] + '"' : '') + ' alt="' + esc(full) + ' 매장 앞모습"></figure>\n' : '') +
       '  <p class="addr">' + IC.pin + esc(flat(s.address)) + '</p>\n' +
       '  ' + nums(s) + '\n' +
@@ -475,13 +475,13 @@
       '  </div>\n' +
       '</div></section>\n\n' +
       '<section class="blog"><div class="wrap">\n' +
-      '  <div class="sec-head"><div><div class="eyebrow">블로그</div><h2 class="h2">' + esc(s.name) + (mine.length ? ' 최근 수리 기록' : ' 최근 수리 사례') + '</h2></div>' + blogBtn + '</div>\n' +
+      '  <div class="sec-head"><div><h2 class="h2">' + esc(s.name) + (mine.length ? ' 최근 수리 기록' : ' 최근 수리 사례') + '</h2></div>' + blogBtn + '</div>\n' +
       '  <div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id && !shown[p.id]; }).slice(0, 8), X, '../') + '</div>\n' +
       (blogBtn ? '  <div class="more m-only">' + blogBtn + '</div>\n' : '') +
       '</div></section>\n\n' +
       faqSec +
       '<section><div class="wrap">\n' +
-      '  <div class="eyebrow">매장 안내</div><h2 class="h2">다른 매장</h2>\n' +
+      '  <h2 class="h2">다른 매장</h2>\n' +
       '  <div class="others' + (others.length <= 2 ? ' two' : '') + '">' + others.map(function (x) {
         return '<a href="' + esc(x.id) + '.html"><small>' + esc(n) + '</small><b>' + esc(x.name) + ' <i aria-hidden="true">↗</i></b><span class="area">' + esc(x.near) + '</span></a>';
       }).join('') + '</div>\n' +

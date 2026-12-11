@@ -347,6 +347,10 @@
     }
   });
   part('bumper');
+  /* 같은 '서비스' 메뉴를 다시 눌러도 칸이 열리게 */
+  d.addEventListener('click', function (e) {
+    if (e.target.closest('a[href$="#services"]')) { var el = d.getElementById('services'); if (el) el.open = true; }
+  });
   window.addEventListener('hashchange', openInfo);
   openInfo();
 })();
