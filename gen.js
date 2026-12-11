@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=59">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=60">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -266,9 +266,11 @@
   }
 
   function partsSec(X) {
-    var chips = PARTS.map(function (p, i) {
-      return '<a href="#p-' + p[0] + '" data-part="' + p[0] + '"' + (i ? '' : ' class="on"') + '>' + esc(p[2]) + '</a>';
-    }).join('');
+    function chips(cur) { /* 부위 버튼은 칸마다 제목 바로 아래에 */
+      return PARTS.map(function (p, i) {
+        return '<a href="#p-' + p[0] + '" data-part="' + p[0] + '"' + (i === cur ? ' class="on"' : '') + '>' + esc(p[2]) + '</a>';
+      }).join('');
+    }
     var panels = PARTS.map(function (p, i) {
       var pairs = p[5].map(function (q) {
         var c = X.cmap[q[2] || q[0]];
@@ -282,11 +284,12 @@
       }).join('');
       return '<div class="panel' + (i ? '' : ' on') + '" id="p-' + p[0] + '">\n' +
         '    <h2>' + esc(p[1]) + ', 이렇게 고쳤어요</h2>\n' +
+        '    <nav class="pchips" aria-label="부위">' + chips(i) + '</nav>\n' +
         '    <div class="pairs">' + pairs + '</div>\n' +
         '  </div>';
     }).join('\n  ');
     return '<section id="parts" class="parts"><div class="wrap">\n' +
-      '  <nav class="pchips" aria-label="부위">' + chips + '</nav>\n  ' + panels + '\n' +
+      '  ' + panels + '\n' +
       '  <a class="more-line" href="cases.html">수리 사례 전체 보기</a>\n' +
       '</div></section>\n\n';
   }
