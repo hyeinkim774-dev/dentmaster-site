@@ -158,7 +158,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=73">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=75">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -204,10 +204,10 @@
       (footNums ? '    <p>' + X.stores.map(function (s) {
         return n + ' ' + esc(s.name) + ' <a href="tel:' + digits(s.tel) + '">' + esc(s.tel) + '</a>';
       }).join('<br>') + '</p>' : '') + '</div>\n' +
+      '  <div><h5>안내</h5><ul><li><a href="' + P + 'cases.html">수리 사례</a></li><li><a href="' + P + 'business.html">기업 제휴</a></li></ul></div>\n' +
       '  <div><h5>매장</h5><ul>' + X.stores.map(function (s) {
         return '<li><a href="' + P + 'stores/' + esc(s.id) + '.html">' + n + ' ' + esc(s.name) + '</a></li>';
       }).join('') + '</ul></div>\n' +
-      '  <div><h5>안내</h5><ul><li><a href="' + P + 'cases.html">수리 사례</a></li><li><a href="' + P + 'business.html">기업 제휴</a></li></ul></div>\n' +
       '  <div class="f-blog"><h5>블로그</h5><ul>' + blogs + '</ul></div>\n' +
       '  <div class="f-insta"><h5>인스타그램</h5><ul>' + instas + '</ul></div>\n' +
       '</div><div class="wrap f-bt">© ' + esc(X.site.year) + ' ' + n + '</div></footer>\n' +
@@ -372,7 +372,7 @@
       '<main id="main">\n\n' +
       '<div class="sub"><div class="wrap">\n' +
       '  <h1>수리 사례</h1>\n' +
-      '  <p>매장 블로그에 올린 수리 전후 사진이에요.{m}사진을 누르면 블로그 글로 이어져요.</p>\n' +
+      '  <p>매장 블로그의 차종별 대표 사례와 최근 수리 사례를 올려요.{m}사진을 누르면 블로그 글로 이어져요.</p>\n' +
       '</div></div>\n' +
       '<section class="tight"><div class="wrap">\n' +
       '  <div class="frow"><em>매장</em><div class="filters" role="group" aria-label="매장"><button type="button" data-f="store" data-v="" aria-pressed="true" class="on">전체</button>' +
