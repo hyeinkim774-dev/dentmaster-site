@@ -149,7 +149,7 @@
       '<meta property="og:title" content="' + esc(o.ogTitle || o.title) + '">\n' +
       '<meta property="og:description" content="' + esc(o.desc) + '">\n' +
       '<meta property="og:url" content="' + esc(o.canon) + '">\n' +
-      '<meta property="og:image" content="' + esc(origin) + '/img/og.jpg">\n' +
+      '<meta property="og:image" content="' + esc(origin) + '/img/og2.jpg">\n' +
       '<meta property="og:image:width" content="1200">\n' +
       '<meta property="og:image:height" content="630">\n' +
       '<meta name="twitter:card" content="summary_large_image">\n' +
@@ -416,7 +416,7 @@
     if (b) same.push(b);
     if (ig) same.push(ig);
     var ld = { '@context': 'https://schema.org', '@type': 'AutoRepair', name: full, url: o + '/stores/' + s.id, telephone: s.tel,
-      image: o + '/img/og.jpg', address: postal(s.address) };
+      image: o + '/img/og2.jpg', address: postal(s.address) };
     var spec = hoursSpec(h);
     if (spec.length) ld.openingHoursSpecification = spec;
     ld.sameAs = same;
