@@ -201,12 +201,13 @@
     };
   }
 
-  /* 관리자 화면은 홈페이지 내용(data/site.json)을 GitHub 저장소에서 바로 읽어요.
+  /* 관리자 화면은 홈페이지 내용(data/site.json)과 블로그 자동 사례(data/auto.json)를 GitHub 저장소에서 바로 읽어요.
      GitHub Pages 는 파일을 최대 10분 캐시해서, 방금 저장한 내용이 늦게 보일 수 있기 때문이에요. */
   var origFetch = window.fetch.bind(window);
   window.fetch = function (u, o) {
-    if (typeof u === 'string' && u.split('?')[0] === 'data/site.json' && getToken()) {
-      return origFetch(API + R + '/contents/data/site.json?ref=' + BRANCH + '&t=' + Date.now(), {
+    var p = typeof u === 'string' ? u.split('?')[0] : '';
+    if ((p === 'data/site.json' || p === 'data/auto.json') && getToken()) {
+      return origFetch(API + R + '/contents/' + p + '?ref=' + BRANCH + '&t=' + Date.now(), {
         cache: 'no-store',
         headers: { Authorization: 'Bearer ' + getToken(), Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' }
       }).then(function (r) { return r.ok ? r : origFetch(u, o); }, function () { return origFetch(u, o); });

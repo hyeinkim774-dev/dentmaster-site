@@ -1,6 +1,7 @@
 /* 덴트마스터 홈페이지 페이지 틀.
    data/site.json(내용)으로 index.html · cases.html · stores/*.html 을 만든다.
-   관리자 페이지(admin.html)가 저장할 때 이 틀로 페이지를 다시 만들어 올린다. */
+   data/auto.json(네이버 블로그 새 수리 글)도 함께 받으면 사례 · 블로그 목록에 페이지 글자로 넣는다.
+   관리자 페이지(admin.html)가 저장할 때, 그리고 매일 저녁 6시 블로그 반영 때(scripts/build.js) 이 틀로 페이지를 다시 만든다. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.DMGen = factory();
@@ -42,10 +43,36 @@
     return /^https?:\/\//i.test(u) ? u : '';
   }
   function ldJson(o) { return JSON.stringify(o).replace(/</g, '\\u003c'); }
+  function postNo(u) { var m = /\/(\d{9,})/.exec(str(u)); return m ? m[1] : ''; }  /* 블로그 글 번호 (site.js idOf 와 같은 규칙) */
+
+  /* ---------- 블로그 자동 사례(data/auto.json) ----------
+     GitHub 가 매일 저녁 6시에 네이버 블로그 새 수리 글을 data/auto.json 에 넣어요(scripts/naver_sync.py).
+     예전엔 방문자 화면에서만(site.js) 끼워 넣어서, 구글이 먼저 읽는 페이지 글자에는 없었어요.
+     이제 페이지를 만들 때 같이 넣어요. 자리 · 순서 · 개수는 site.js 가 화면에서 하던 것과 똑같이 맞춰요.
+     (site.js 는 페이지에 이미 있는 글 번호는 다시 넣지 않아서, 두 번 보이지 않아요) */
+  function autoList(auto, sidx) {
+    var items = auto && Array.isArray(auto.items) ? auto.items : [], seen = {};
+    return items.filter(function (it) {
+      if (!it || typeof it !== 'object') return false;
+      var id = str(it.id);
+      if (seen[id] || sidx[it.store] === undefined || !/^\d{9,}$/.test(id) || postNo(safeUrl(it.url)) !== id) return false;
+      if (!/^\d{4}\.\d{2}\.\d{2}$/.test(str(it.date)) || !it.img) return false;
+      seen[id] = 1;
+      return true;
+    });
+  }
+  /* site.js later() 와 같은 순서: 최신 날짜 먼저, 같은 날이면 자동 글 먼저, 나머지는 원래 순서 */
+  function mergeLater(cur, add) {
+    if (!add.length) return cur;
+    var all = cur.map(function (x, i) { return { x: x, i: i }; }).concat(add.map(function (x) { return { x: x, i: -1 }; }));
+    all.forEach(function (o, k) { o.k = k; });
+    all.sort(function (a, b) { return a.x.date !== b.x.date ? (a.x.date > b.x.date ? -1 : 1) : (a.i - b.i) || (a.k - b.k); });
+    return all.map(function (o) { return o.x; });
+  }
 
   /* ---------- 내용 정리 ---------- */
   function byDate(a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; }
-  function prepare(data) {
+  function prepare(data, auto) {
     var site = data.site, stores = data.stores || [];
     var sidx = {}; stores.forEach(function (s, i) { sidx[s.id] = i; });
     var store = function (id) { return stores[sidx[id]] || { id: id, name: id }; };
@@ -67,7 +94,7 @@
     var hero = cmap[data.home.heroCase] || pick(data.home.featured)[0] || allCases[0] || null;
     var h = site.hours || {};
     return { data: data, site: site, home: data.home, consult: data.consult || {}, b2b: data.b2b || {}, stores: stores, store: store,
-      cases: allCases, cmap: cmap, posts: posts, brands: brands, pick: pick, hero: hero,
+      cases: allCases, cmap: cmap, posts: posts, brands: brands, pick: pick, hero: hero, auto: autoList(auto, sidx),
       hoursLine: [h.week, h.sat, h.off].filter(Boolean).join(' · '),
       hoursOpen: [h.week, h.sat].filter(Boolean).join(' · ') };
   }
@@ -92,9 +119,41 @@
     return url ? '<a class="post" href="' + esc(url) + '" target="_blank" rel="noopener">' + inner + '</a>' : '<div class="post">' + inner + '</div>';
   }
   function posts(list, X, pre) { return list.map(function (p) { return post(p, X, pre); }).join(''); }
+  /* 블로그 자동 글 카드 — site.js caseCard · postCard 와 같은 모양 */
+  function autoCard(it, X, pre) {
+    return '<a class="card auto" href="' + esc(it.url) + '" target="_blank" rel="noopener" data-store="' + esc(it.store) + '" data-brand="' + esc(it.brand) + '">\n' +
+      (it.before && it.after
+        ? '  <div class="ph"><div><img src="' + esc(pre + it.before) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 전"><span class="tag">수리 전</span></div>' +
+          '<div><img src="' + esc(pre + it.after) + '" width="720" height="900" loading="lazy" alt="' + esc(it.short) + ' 수리 후"><span class="tag a">수리 후</span></div></div>\n'
+        : '  <div class="ph one"><div><img src="' + esc(pre + it.img) + '" width="720" height="450" loading="lazy" alt="' + esc(it.short) + '"></div></div>\n') +
+      '  <div class="bd"><div class="meta"><span class="st">' + esc(X.store(it.store).name) + '</span>' + esc(it.date) + '</div><h3>' + clauses(it.short) + '</h3>' +
+      (it.work ? '<p>' + esc(it.work) + '</p>' : '') + '</div>\n</a>';
+  }
+  function autoPost(it, X, pre) {
+    return '<a class="post auto" href="' + esc(it.url) + '" target="_blank" rel="noopener"><div class="th"><img src="' + esc(pre + it.img) + '" width="640" height="480" loading="lazy" alt=""></div>' +
+      '<div class="bd"><div class="meta"><span class="st">' + esc(X.store(it.store).name) + '</span>' + esc(it.date) + '</div><h3>' + esc(it.title) + '</h3></div></a>';
+  }
+  /* 블로그 새 글 목록: 자동 글을 날짜순으로 끼워 넣고 원래 개수만큼만 남겨요(site.js doPosts 와 같은 규칙).
+     store: 그 매장 글만('' 이면 전체) · skip: 같은 페이지에 사례 카드로 이미 보여 준 글 번호 */
+  function postList(list, X, pre, store, skip) {
+    var have = {}; list.forEach(function (p) { var k = postNo(safeUrl(p.url)); if (k) have[k] = 1; });
+    var add = X.auto.filter(function (it) { return (!store || it.store === store) && !have[it.id] && !(skip && skip[it.id]); });
+    if (!add.length) return posts(list, X, pre);
+    var cur = list.map(function (p) { return { date: p.date, html: post(p, X, pre) }; });
+    return mergeLater(cur, add.map(function (it) { return { date: it.date, html: autoPost(it, X, pre) }; }))
+      .slice(0, cur.length || 8).map(function (x) { return x.html; }).join('');
+  }
   function wm(X) { return '<svg class="lg" viewBox="0 0 4653 1000" role="img" aria-label="' + esc(X.site.name) + '"><use href="#logo"/></svg><span>' + esc(X.site.areas) + '</span>'; }
   function blogLink(s) { return safeUrl(s.blog); }
   function insta(s) { var h = str(s.insta).replace(/^@/, '').trim(); return h ? 'https://www.instagram.com/' + h + '/' : ''; }
+  /* 매장의 다른 공식 주소(네이버 플레이스 · 블로그 · 인스타그램). 구조화 데이터에 넣어 구글이 '이 매장 = 이 사이트'로 묶어 보게 해요 */
+  function sameAs(s) {
+    var a = [];
+    if (digits(s.place)) a.push('https://m.place.naver.com/place/' + digits(s.place) + '/home');
+    if (blogLink(s)) a.push(blogLink(s));
+    if (insta(s)) a.push(insta(s));
+    return a;
+  }
 
 
   /* ---------- 글씨 설정 (관리자 「글씨」 탭) ---------- */
@@ -158,7 +217,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=76">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=77">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -318,13 +377,14 @@
 
   function pageIndex(X) {
     var site = X.site, home = X.home, o = site.origin;
-    var ld = { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: o,
+    /* 매장마다 매장 페이지와 같은 @id 를 달고 플레이스 · 블로그 · 인스타 주소를 이어 둬요 */
+    var ld = { '@context': 'https://schema.org', '@type': 'Organization', '@id': o + '/#org', name: site.name, url: o,
       subOrganization: X.stores.map(function (s) {
-        return { '@type': 'AutoRepair', name: site.name + ' ' + s.name, url: o + '/stores/' + s.id, telephone: s.tel };
+        return { '@type': 'AutoRepair', '@id': o + '/stores/' + s.id + '#store', name: site.name + ' ' + s.name, url: o + '/stores/' + s.id, telephone: s.tel, sameAs: sameAs(s) };
       }) };
     var blogSec = '<section id="blog" class="home-blog"><div class="wrap">\n' +
       '  <h2>최근 수리 글</h2>\n' +
-      '  <div class="posts">' + posts(X.posts.slice(0, 8), X, '') + '</div>\n' +
+      '  <div class="posts">' + postList(X.posts.slice(0, 8), X, '', '', null) + '</div>\n' +
       '  <button class="more-btn" type="button" data-more aria-expanded="false">블로그 글 더 보기</button>\n' +
       '  <div class="more-box">\n' +
       '    <div class="blinks">' + blinks(X) + '</div>\n' +
@@ -363,10 +423,18 @@
     var fallback = X.stores.filter(function (s) { return !has[s.id]; }).map(function (s) {
       var b = blogLink(s);
       return '  <div data-for="' + esc(s.id) + '" hidden><p class="lead" style="margin-top:30px">' + esc(s.name) + ' 사례는 블로그 새 글로 보여 드려요.</p>' +
-        '<div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id; }).slice(0, 8), X, '') + '</div>' +
+        '<div class="posts">' + postList(X.posts.filter(function (p) { return p.store === s.id; }).slice(0, 8), X, '', s.id, null) + '</div>' +
         (b ? '<div class="more"><a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">' + esc(s.name) + ' 블로그에서 더 보기</a></div>' : '') +
         '</div>\n';
     }).join('');
+    /* 블로그 자동 사례: 목록에 없는 글 번호만 날짜순으로 끼우고, 처음 보는 차종은 차종 버튼 끝에 붙여요(site.js doCases 와 같은 규칙) */
+    var have = {}; X.cases.forEach(function (c) { var k = postNo(safeUrl(c.url)); if (k) have[k] = 1; });
+    var add = X.auto.filter(function (it) { return !have[it.id]; });
+    var list = mergeLater(X.cases.map(function (c) { return { date: c.date, html: card(c, null, X, '') }; }),
+      add.map(function (it) { return { date: it.date, html: autoCard(it, X, '') }; }));
+    var known = {}; X.brands.forEach(function (b) { known[b] = 1; });
+    var newBrands = [];
+    add.forEach(function (it) { if (it.brand && !known[it.brand]) { known[it.brand] = 1; newBrands.push(it.brand); } });
     return DOC_TOP + head(X, { P: '', title: title, desc: desc, canon: o + '/cases', page: 'cases' }) +
       '</head>\n<body>\n' + top(X, '', 'cases') +
       '<main id="main">\n\n' +
@@ -379,8 +447,8 @@
       X.stores.map(function (s) { return '<button type="button" data-f="store" data-v="' + esc(s.id) + '" aria-pressed="false">' + esc(s.name) + '</button>'; }).join('') + '</div></div>\n' +
       '  <div class="frow"><em>차종</em><div class="filters" role="group" aria-label="차종"><button type="button" data-f="brand" data-v="" aria-pressed="true" class="on">전체</button>' +
       /* 앞의 세 칸은 글자 수가 매장 이름과 같은 차종이라 위 줄과 세로로 맞아요 */
-      ['테슬라', '포르쉐', '아우디'].filter(function (b) { return X.brands.indexOf(b) >= 0; }).concat(X.brands.filter(function (b) { return ['테슬라', '포르쉐', '아우디'].indexOf(b) < 0; })).map(function (b) { return '<button type="button" data-f="brand" data-v="' + esc(b) + '" aria-pressed="false">' + esc(b) + '</button>'; }).join('') + '</div></div>\n' +
-      '  <div class="grid" id="case-list">' + cards(X.cases, X, '') + '</div>\n' +
+      ['테슬라', '포르쉐', '아우디'].filter(function (b) { return X.brands.indexOf(b) >= 0; }).concat(X.brands.filter(function (b) { return ['테슬라', '포르쉐', '아우디'].indexOf(b) < 0; })).concat(newBrands).map(function (b) { return '<button type="button" data-f="brand" data-v="' + esc(b) + '" aria-pressed="false">' + esc(b) + '</button>'; }).join('') + '</div></div>\n' +
+      '  <div class="grid" id="case-list">' + list.map(function (x) { return x.html; }).join('') + '</div>\n' +
       '  <div class="empty" id="case-empty" hidden><b>이 조건의 사례는 아직 정리 중이에요</b><p>매장 블로그에서 더 많은 수리 기록을 볼 수 있어요.</p></div>\n' +
       fallback +
       '  <h2 class="h2" style="font-size:22px;margin-top:64px">네이버 블로그에서 더 보기</h2>\n' +
@@ -415,15 +483,12 @@
     var full = n + ' ' + s.name, t = digits(s.tel), m = sms(s.mobile), b = blogLink(s), ig = insta(s);
     var title = s.pageTitle || full + ' — ' + (s.seo ? s.seo + ' ' : '') + '덴트 · 판금도색';
     var desc = full + '. ' + plain(s.headline) + '. ' + flat(s.address) + ' · ' + s.tel + ' · ' + s.mobile + (X.hoursOpen ? ' · ' + X.hoursOpen : '') + '. 사진으로 먼저 상담하세요.';
-    var same = ['https://m.place.naver.com/place/' + s.place + '/home'];
-    if (b) same.push(b);
-    if (ig) same.push(ig);
-    var ld = { '@context': 'https://schema.org', '@type': 'AutoRepair', name: full, url: o + '/stores/' + s.id, telephone: s.tel,
+    var ld = { '@context': 'https://schema.org', '@type': 'AutoRepair', '@id': o + '/stores/' + s.id + '#store', name: full, url: o + '/stores/' + s.id, telephone: s.tel,
       image: o + '/img/og2.jpg', address: postal(s.address) };
     var spec = hoursSpec(h);
     if (spec.length) ld.openingHoursSpecification = spec;
-    ld.sameAs = same;
-    ld.parentOrganization = { '@type': 'Organization', name: n, url: o };
+    ld.sameAs = sameAs(s);
+    ld.parentOrganization = { '@type': 'Organization', '@id': o + '/#org', name: n, url: o };
     /* 자주 묻는 질문: 첫 질문(운영 시간)은 영업시간 설정에서 자동으로 만들어요 */
     var faqs = (s.faq || []).filter(function (f) { return f && f.q && f.a; });
     if (X.hoursOpen) faqs.unshift({ q: '운영 시간은 어떻게 되나요?', a: [h.week, str(h.sat).replace(/^토 /, '토요일 ')].filter(Boolean).join(', ') + '예요.' + (h.off ? '{m}' + h.off + '예요.' : '') });
@@ -474,7 +539,7 @@
       '</div></section>\n\n' +
       '<section class="blog"><div class="wrap">\n' +
       '  <div class="sec-head"><div><h2 class="h2">' + esc(s.name) + (mine.length ? ' 최근 수리 기록' : ' 최근 수리 사례') + '</h2></div>' + blogBtn + '</div>\n' +
-      '  <div class="posts">' + posts(X.posts.filter(function (p) { return p.store === s.id && !shown[p.id]; }).slice(0, 8), X, '../') + '</div>\n' +
+      '  <div class="posts">' + postList(X.posts.filter(function (p) { return p.store === s.id && !shown[p.id]; }).slice(0, 8), X, '../', s.id, shown) + '</div>\n' +
       (blogBtn ? '  <div class="more m-only">' + blogBtn + '</div>\n' : '') +
       '</div></section>\n\n' +
       faqSec +
@@ -537,8 +602,8 @@
   }
 
   /* ---------- 전체 ---------- */
-  function build(data) {
-    var X = prepare(data), out = {};
+  function build(data, auto) {  /* auto: data/auto.json 내용(없어도 돼요 — 그땐 예전처럼 site.json 만으로 만들어요) */
+    var X = prepare(data, auto), out = {};
     out['index.html'] = pageIndex(X);
     out['cases.html'] = pageCases(X);
     if (X.b2b.title) out['business.html'] = pageBusiness(X);

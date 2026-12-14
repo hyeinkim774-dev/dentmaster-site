@@ -92,7 +92,20 @@
 
   /* ---------- 처음 불러오기 ---------- */
   boot();
+  /* 네이버 블로그 자동 사례(data/auto.json). 페이지를 만들 때 같이 넣어야, 저장한 페이지에서 블로그 사례가 빠지지 않아요.
+     못 읽으면 null — 그땐 예전처럼 site.json 만으로 만들고, 방문자 화면에서는 site.js 가 채워요 */
+  async function loadAuto() {
+    try {
+      var res = await Promise.race([fetch('data/auto.json', { cache: 'no-store' }),
+        new Promise(function (ok, no) { setTimeout(function () { no(new Error('timeout')); }, 8000); })]);
+      if (!res.ok) return null;
+      var j = JSON.parse(await res.text());
+      return j && Array.isArray(j.items) ? j : null;
+    } catch (e) { return null; }
+  }
+
   async function boot() {
+    var autoP = loadAuto();  /* 내용과 같이 읽기 시작해서 기다리는 시간이 늘지 않게 */
     try {
       var res = await fetch('data/site.json', { cache: 'no-store' });
       if (!res.ok) throw new Error(res.status);
@@ -105,7 +118,8 @@
     S.data.stores.forEach(function (s) { if (!Array.isArray(s.cases)) s.cases = []; });
     S.savedJson = JSON.stringify(S.data);
     S.saved = JSON.parse(S.savedJson);
-    S.baseline = G.build(S.data);
+    S.auto = await autoP;
+    S.baseline = G.build(S.data, S.auto);
     render();
     S.capReady = initCaps();
     checkDraft();
@@ -642,7 +656,8 @@
     if (S.cap === 'wait' && S.capReady) await S.capReady;
     if (!S.art) { toast('저장 기능을 불러오지 못했어요. claude.ai에서 홈페이지를 열고 #admin 으로 들어와 주세요.'); return; }
 
-    var pages = G.build(d), files = {}, json = JSON.stringify(d);
+    S.auto = (await loadAuto()) || S.auto;  /* 저장 직전에 블로그 자동 사례를 새로 읽어요(그사이 저녁 6시 반영이 있었을 수 있어요) */
+    var pages = G.build(d, S.auto), files = {}, json = JSON.stringify(d);
     Object.keys(pages).forEach(function (p) { if (S.baseline[p] !== pages[p]) files[p] = pages[p]; });
     Object.keys(S.baseline).forEach(function (p) { if (!(p in pages)) files[p] = null; });
     files['data/site.json'] = JSON.stringify(d, null, 1) + '\n';
@@ -730,7 +745,7 @@
   }
   function openPreview(start) {
     hideToast();
-    var pages = G.build(S.data), root = new URL('.', location.href).href, cur = start || 'index.html', hashTo = '';
+    var pages = G.build(S.data, S.auto), root = new URL('.', location.href).href, cur = start || 'index.html', hashTo = '';
     var w = document.createElement('div'); w.className = 'pv'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '미리보기');
     w.innerHTML = '<div class="pv-hd"><select aria-label="볼 페이지">' + Object.keys(pages).map(function (p) {
       return '<option value="' + esc(p) + '">' + esc(pageLabel(p)) + '</option>';

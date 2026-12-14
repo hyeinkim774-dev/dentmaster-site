@@ -1056,3 +1056,5 @@ html.b-dent body main .sec-head .btn,html.b-dent body main .more .btn,html.b-den
 html.b-dent body.home .home-info a.g,html.b-dent body.home .home-info a.g+a.g{display:block;border:2px solid transparent;text-decoration:none;transition:border-color .15s}
 html.b-dent body.home .home-info a.g:active,html.b-dent body.home .home-info a.g:focus-visible{border-color:#111113!important}
 @media (hover:hover){html.b-dent body.home .home-info a.g:hover{border-color:#111113!important}}
+/* 블로그 자동 사례 중 전·후 사진 짝이 없는 카드(대표 사진 1장). 예전엔 site.js 가 화면에서만 넣던 모양이라, 페이지 글자로 들어간 카드도 바로 같은 모양이 되게 여기에도 둬요 */
+.card .ph.one{grid-template-columns:1fr}.card .ph.one img{object-position:center}
