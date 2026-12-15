@@ -482,7 +482,7 @@
     var site = X.site, o = site.origin, n = site.name, h = site.hours || {};
     var full = n + ' ' + s.name, t = digits(s.tel), m = sms(s.mobile), b = blogLink(s), ig = insta(s);
     var title = s.pageTitle || full + ' — ' + (s.seo ? s.seo + ' ' : '') + '덴트 · 판금도색';
-    var desc = full + '. ' + plain(s.headline) + '. ' + flat(s.address) + ' · ' + s.tel + ' · ' + s.mobile + (X.hoursOpen ? ' · ' + X.hoursOpen : '') + '. 사진으로 먼저 상담하세요.';
+    var desc = full + ' — ' + (s.seo ? s.seo + ' ' : '') + '덴트 · 판금도색 · 외형복원. ' + plain(s.headline) + '. ' + flat(s.address) + ' · ' + s.tel + ' · ' + s.mobile + (X.hoursOpen ? ' · ' + X.hoursOpen : '') + '. 사진으로 먼저 상담하세요.';
     var ld = { '@context': 'https://schema.org', '@type': 'AutoRepair', '@id': o + '/stores/' + s.id + '#store', name: full, url: o + '/stores/' + s.id, telephone: s.tel,
       image: o + '/img/og2.jpg', address: postal(s.address) };
     var spec = hoursSpec(h);
