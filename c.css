@@ -1081,3 +1081,13 @@ html.b-dent body.home .home-info a.g:active,html.b-dent body.home .home-info a.g
   .b-dent .art table{font-size:14px}
   .b-dent .art th,.b-dent .art td{padding:10px 8px}
 }
+
+/* 알아두기 글 줄바꿈: 단어 중간에서 끊지 않고, 짧은 줄이 남지 않게 */
+.b-dent .guide-page{word-break:keep-all;overflow-wrap:break-word}
+.b-dent .guide-page h1,.b-dent .guide-page h2,.b-dent .guide-page .eyebrow{text-wrap:balance}
+.b-dent .guide-page p,.b-dent .guide-page li{text-wrap:pretty}
+.b-dent .art ol{list-style:none;padding-left:0;counter-reset:st}
+.b-dent .art ol li{counter-increment:st;position:relative;padding-left:34px}
+.b-dent .art ol li::before{content:counter(st);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:#111113;color:#fff;font-size:13px;font-weight:700;line-height:24px;text-align:center}
+.b-dent .art ol li b{display:block}
+.b-dent .art td,.b-dent .art th{white-space:normal}
