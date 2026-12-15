@@ -1072,7 +1072,7 @@ html.b-dent body.home .home-info a.g:active,html.b-dent body.home .home-info a.g
 .b-dent .art table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
 .b-dent .art th,.b-dent .art td{border-bottom:1px solid var(--ln);padding:14px 12px;text-align:left;vertical-align:top;color:#2b2b30}
 .b-dent .art thead th{background:#F4F4F5;color:#111113;font-weight:800}
-.b-dent .art tbody th{color:#111113;font-weight:700;width:22%}
+.b-dent .art tbody th{color:#111113;font-weight:700;white-space:nowrap}
 .b-dent .art-more{list-style:none;padding-left:0!important}
 .b-dent .art-more a{color:#111113;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){
@@ -1091,3 +1091,5 @@ html.b-dent body.home .home-info a.g:active,html.b-dent body.home .home-info a.g
 .b-dent .art ol li::before{content:counter(st);position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:#111113;color:#fff;font-size:13px;font-weight:700;line-height:24px;text-align:center}
 .b-dent .art ol li b{display:block}
 .b-dent .art td,.b-dent .art th{white-space:normal}
+
+.b-dent .art tbody th{white-space:nowrap}

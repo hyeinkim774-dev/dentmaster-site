@@ -217,7 +217,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=80">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=81">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -627,7 +627,7 @@
       datePublished: a.date, dateModified: a.date, mainEntityOfPage: canon, image: o + '/img/og2.jpg',
       author: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o },
       publisher: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o } };
-    var more = (X.data.articles || []).filter(function (x) { return x.id !== a.id; });
+    var more = (X.data.articles || []).filter(function (x) { return x.id !== a.id; }).slice(0, 4);
     return DOC_TOP + head(X, { P: '../', title: title, ogTitle: a.title, desc: a.desc, canon: canon, ld: ld, page: 'guides' }) +
       '</head>\n<body>\n' + top(X, '../', 'guides') +
       '<main id="main" class="guide-page">\n\n' +
