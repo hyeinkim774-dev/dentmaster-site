@@ -1103,3 +1103,5 @@ html.b-dent body.home .home-info a.g:active,html.b-dent body.home .home-info a.g
 .b-dent .art td,.b-dent .art th{white-space:normal}
 
 .b-dent .art tbody th{white-space:nowrap}
+
+.store-about{padding:28px 0 4px}.store-about p{margin:10px 0 0;line-height:1.75;word-break:keep-all;text-wrap:balance;color:#333}

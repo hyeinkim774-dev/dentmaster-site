@@ -217,7 +217,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=82">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -488,6 +488,7 @@
       image: o + '/img/og2.jpg', address: postal(s.address) };
     var spec = hoursSpec(h);
     if (spec.length) ld.openingHoursSpecification = spec;
+    if (str(s.about).trim()) ld.description = flat(s.about);
     ld.sameAs = sameAs(s);
     ld.parentOrganization = { '@type': 'Organization', '@id': o + '/#org', name: n, url: o };
     /* 자주 묻는 질문: 첫 질문(운영 시간)은 영업시간 설정에서 자동으로 만들어요 */
@@ -505,6 +506,7 @@
       '  <div class="grid">' + cards(mine, X, '../') + '</div>\n' +
       '  <div class="more m-only"><a class="btn line" href="../cases.html?store=' + esc(s.id) + '">수리 사례 전체 보기</a></div>\n' +
       '</div></section>\n' : '';
+    var aboutSec = str(s.about).trim() ? '<section class="store-about"><div class="wrap">\n  <h2 class="h2">' + esc(s.name) + ' 소개</h2>\n  <p>' + esc(flat(s.about)) + '</p>\n</div></section>\n\n' : '';
     var others = X.stores.filter(function (x) { return x.id !== s.id; });
     var blogBtn = b ? '<a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">블로그 전체 보기</a>' : '';
     return DOC_TOP + head(X, { P: '../', title: title, desc: desc, canon: o + '/stores/' + s.id, ld: ld, page: 'stores' }) +
@@ -518,7 +520,7 @@
       '  ' + nums(s) + '\n' +
       '  <div class="cta">' +
       '<a class="btn ghost" href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">' + IC.pin + '길찾기</a></div>\n' +
-      '</div></div>\n\n' + casesSec + '\n' +
+      '</div></div>\n\n' + aboutSec + casesSec + '\n' +
       '<section class="tight"><div class="wrap info">\n' +
       '  <div class="box"><h2>매장 정보</h2>\n' +
       '    <dl class="dl">\n' +
