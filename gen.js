@@ -217,7 +217,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=77">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=78">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -399,7 +399,8 @@
       '    <div class="g-grid">' + (X.data.guides || []).map(function (g) {
         var u = safeUrl(g.url);
         var inner = '<i>' + esc(g.tag) + '</i><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p>';
-        return u ? '<a class="g" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '</a>'
+        var own = u && u.indexOf(X.site.origin + '/') === 0;
+        return u ? '<a class="g" href="' + esc(u) + '"' + (own ? '' : ' target="_blank" rel="noopener"') + '>' + inner + '</a>'
           : '<div class="g">' + inner + '</div>';
       }).join('') + '</div></div>\n' +
       '</div></section>\n\n';
@@ -601,6 +602,48 @@
       '</body>\n</html>\n';
   }
 
+  /* ---------- 알아두기 글 (guides/<id>.html) ---------- */
+  function artItem(it) {
+    if (it && typeof it === 'object') return '<li><b>' + esc(it.t) + '</b> ' + esc(it.x) + '</li>';
+    return '<li>' + esc(it) + '</li>';
+  }
+  function artSection(sec) {
+    var h = '<h2>' + esc(sec.h) + '</h2>\n';
+    (sec.p || []).forEach(function (t) { h += '<p>' + esc(t) + '</p>\n'; });
+    if (sec.table) {
+      h += '<div class="tbl"><table><thead><tr>' + (sec.table.head || []).map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        (sec.table.rows || []).map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row">' + esc(c) + '</th>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>\n';
+    }
+    if (sec.ul && sec.ul.length) h += '<ul>' + sec.ul.map(artItem).join('') + '</ul>\n';
+    if (sec.ol && sec.ol.length) h += '<ol>' + sec.ol.map(artItem).join('') + '</ol>\n';
+    if (sec.note) h += '<p class="note">' + esc(sec.note) + '</p>\n';
+    return h;
+  }
+
+  function pageArticle(X, a) {
+    var site = X.site, o = site.origin, n = site.name, canon = o + '/guides/' + a.id;
+    var title = a.title + ' | ' + n;
+    var ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, inLanguage: 'ko',
+      datePublished: a.date, dateModified: a.date, mainEntityOfPage: canon, image: o + '/img/og2.jpg',
+      author: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o },
+      publisher: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o } };
+    var more = (X.data.articles || []).filter(function (x) { return x.id !== a.id; });
+    return DOC_TOP + head(X, { P: '../', title: title, ogTitle: a.title, desc: a.desc, canon: canon, ld: ld, page: 'guides' }) +
+      '</head>\n<body>\n' + top(X, '../', 'guides') +
+      '<main id="main" class="guide-page">\n\n' +
+      '<div class="sub"><div class="wrap">\n' +
+      '  <div class="eyebrow">' + esc(a.tag) + '</div><h1>' + esc(a.title) + '</h1>\n' +
+      '  <p>' + lines(a.lead) + '</p>\n' +
+      '</div></div>\n\n' +
+      '<section><div class="wrap"><article class="art">\n' + (a.sections || []).map(artSection).join('') +
+      (more.length ? '<h2>함께 보면 좋은 글</h2>\n<ul class="art-more">' + more.map(function (x) { return '<li><a href="' + esc(x.id) + '.html">' + esc(x.title) + '</a></li>'; }).join('') + '</ul>\n' : '') +
+      '</article></div></section>\n' +
+      consult(X, CONSULT_SHEET) +
+      '</main>\n' +
+      bottom(X, '../', mbarSheet()) +
+      '</body>\n</html>\n';
+  }
+
   /* ---------- 전체 ---------- */
   function build(data, auto) {  /* auto: data/auto.json 내용(없어도 돼요 — 그땐 예전처럼 site.json 만으로 만들어요) */
     var X = prepare(data, auto), out = {};
@@ -608,6 +651,7 @@
     out['cases.html'] = pageCases(X);
     if (X.b2b.title) out['business.html'] = pageBusiness(X);
     X.stores.forEach(function (s) { out['stores/' + s.id + '.html'] = pageStore(X, s); });
+    (data.articles || []).forEach(function (a) { out['guides/' + a.id + '.html'] = pageArticle(X, a); });
     Object.keys(out).forEach(function (k) { out[k] = brMarks(out[k]); });
     return out;
   }
@@ -652,6 +696,12 @@
       if (!safeUrl(p.url)) errs.push('글 주소는 https:// 로 시작해야 해요: ' + label);
     });
     (data.guides || []).forEach(function (g) { if (g.url && !safeUrl(g.url)) errs.push('알아두기 링크는 https:// 로 시작해야 해요: ' + (g.title || '')); });
+    var aids = {};
+    (data.articles || []).forEach(function (a) {
+      if (!/^[a-z0-9-]+$/.test(a.id || '')) errs.push('알아두기 글 주소 이름(' + a.id + ')은 영문 소문자·숫자만 돼요');
+      if (aids[a.id]) errs.push('알아두기 글 주소가 겹쳐요: ' + a.id); aids[a.id] = 1;
+      if (!a.title || !a.desc) errs.push('제목이나 설명이 빠진 알아두기 글: ' + a.id);
+    });
     var f = (data.home.featured || []).filter(function (id) { return cids[id]; }).length;
     if (f === 0) warn.push('메인 화면 대표 사례가 하나도 없어요');
     if (!cids[data.home.heroCase]) warn.push('메인 첫 화면 사진으로 고른 사례가 없어서, 대표 사례 첫 번째를 보여 줘요');

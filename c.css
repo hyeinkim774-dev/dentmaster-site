@@ -1058,3 +1058,26 @@ html.b-dent body.home .home-info a.g:active,html.b-dent body.home .home-info a.g
 @media (hover:hover){html.b-dent body.home .home-info a.g:hover{border-color:#111113!important}}
 /* 블로그 자동 사례 중 전·후 사진 짝이 없는 카드(대표 사진 1장). 예전엔 site.js 가 화면에서만 넣던 모양이라, 페이지 글자로 들어간 카드도 바로 같은 모양이 되게 여기에도 둬요 */
 .card .ph.one{grid-template-columns:1fr}.card .ph.one img{object-position:center}
+
+/* 알아두기 글 */
+.b-dent .art{max-width:780px;margin:0 auto;padding:8px 0 24px}
+.b-dent .art h2{font-size:26px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin:52px 0 16px;color:#111113}
+.b-dent .art>h2:first-child{margin-top:12px}
+.b-dent .art p{font-size:17px;line-height:1.85;color:#2b2b30;margin:0 0 14px}
+.b-dent .art ul,.b-dent .art ol{margin:6px 0 18px;padding-left:1.3em}
+.b-dent .art li{font-size:17px;line-height:1.8;color:#2b2b30;margin:0 0 10px}
+.b-dent .art li b{color:#111113}
+.b-dent .art p.note{background:#F4F4F5;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.75;color:#55555B;margin:18px 0}
+.b-dent .art .tbl{margin:10px 0 18px}
+.b-dent .art table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
+.b-dent .art th,.b-dent .art td{border-bottom:1px solid var(--ln);padding:14px 12px;text-align:left;vertical-align:top;color:#2b2b30}
+.b-dent .art thead th{background:#F4F4F5;color:#111113;font-weight:800}
+.b-dent .art tbody th{color:#111113;font-weight:700;width:22%}
+.b-dent .art-more{list-style:none;padding-left:0!important}
+.b-dent .art-more a{color:#111113;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){
+  .b-dent .art h2{font-size:22px;margin-top:40px}
+  .b-dent .art p,.b-dent .art li{font-size:16px}
+  .b-dent .art table{font-size:14px}
+  .b-dent .art th,.b-dent .art td{padding:10px 8px}
+}
