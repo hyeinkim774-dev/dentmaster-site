@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 구글 · 네이버에 홈페이지 페이지 목록과 마지막으로 고친 날짜를 알려 주는 파일이에요. scripts/build.js 가 페이지를 만들 때 자동으로 채워요(손으로 안 고쳐도 돼요). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dentmaster.site/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://dentmaster.site/stores/gangnam</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://dentmaster.site/stores/seocho</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://dentmaster.site/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://dentmaster.site/stores/gangnam</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://dentmaster.site/stores/seocho</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://dentmaster.site/stores/dongtan</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://dentmaster.site/cases</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://dentmaster.site/cases</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://dentmaster.site/business</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>
