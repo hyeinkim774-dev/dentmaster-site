@@ -1075,6 +1075,16 @@ html.b-dent body.home .home-info a.g:active,html.b-dent body.home .home-info a.g
 .b-dent .art tbody th{color:#111113;font-weight:700;white-space:nowrap}
 .b-dent .art-more{list-style:none;padding-left:0!important}
 .b-dent .art-more a{color:#111113;text-decoration:underline;text-underline-offset:4px}
+/* 알아두기 목록 · 자주 묻는 질문 · 홈 전체 보기 */
+.b-dent .art h3{font-size:18px;font-weight:800;line-height:1.5;letter-spacing:-.01em;margin:26px 0 8px;color:#111113}
+.b-dent .art-list{list-style:none;padding:0!important;margin:6px 0 0;display:grid;gap:12px}
+.b-dent .art-list li{margin:0}
+.b-dent .art-list a{display:block;padding:18px 20px;border:1px solid var(--ln);border-radius:14px;color:#111113;text-decoration:none}
+.b-dent .art-list i{display:block;font-style:normal;font-size:13px;font-weight:700;color:#6b6b72;margin-bottom:6px}
+.b-dent .art-list b{display:block;font-size:18px;font-weight:800;line-height:1.5;margin-bottom:4px}
+.b-dent .art-list span{display:block;font-size:15px;line-height:1.7;color:#55555B}
+.b-dent .g-more{margin:18px 0 0;text-align:center;font-size:15px}
+.b-dent .g-more a{color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:700}
 @media(max-width:760px){
   .b-dent .art h2{font-size:22px;margin-top:40px}
   .b-dent .art p,.b-dent .art li{font-size:16px}

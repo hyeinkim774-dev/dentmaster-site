@@ -37,7 +37,7 @@ Object.keys(pages).forEach((p) => {
 const kstDate = (d) => new Date(d.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
 const today = kstDate(new Date());
 const origin = String(data.site.origin).replace(/\/+$/, '');
-const urlOf = (p) => (p === 'index.html' ? origin + '/' : origin + '/' + p.replace(/\.html$/, ''));
+const urlOf = (p) => (p === 'index.html' ? origin + '/' : p === 'guides/index.html' ? origin + '/guides' : origin + '/' + p.replace(/\.html$/, ''));
 const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
 let history = false;  /* 얕게 받은 저장소(커밋 1개)면 날짜가 다 같게 나와서 커밋 날짜를 안 써요 */
 try { history = git(['rev-parse', '--is-shallow-repository']) === 'false'; } catch (e) { history = false; }

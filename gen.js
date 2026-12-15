@@ -217,7 +217,7 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=81">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=82">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -396,13 +396,13 @@
       '</div></section>\n\n' : '';
     var infoSec = '<section class="home-info"><div class="wrap">\n' +
       '  <div id="guides"><h2>고치기 전에 알아두기</h2>\n' +
-      '    <div class="g-grid">' + (X.data.guides || []).map(function (g) {
+      '    <div class="g-grid">' + homeGuides(X).map(function (g) {
         var u = safeUrl(g.url);
         var inner = '<i>' + esc(g.tag) + '</i><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p>';
         var own = u && u.indexOf(X.site.origin + '/') === 0;
         return u ? '<a class="g" href="' + esc(u) + '"' + (own ? '' : ' target="_blank" rel="noopener"') + '>' + inner + '</a>'
           : '<div class="g">' + inner + '</div>';
-      }).join('') + '</div></div>\n' +
+      }).join('') + '</div>' + ((X.data.articles || []).length ? '<p class="g-more"><a href="guides/index.html">알아두기 글 전체 보기</a></p>' : '') + '</div>\n' +
       '</div></section>\n\n';
     return INDEX_TOP +
       head(X, { P: '', title: site.title, ogTitle: home.ogTitle, desc: home.description, canon: o + '/', ld: ld }) +
@@ -567,6 +567,13 @@
     return t + p + ' 알려 주세요.';
   }
 
+  function homeGuides(X) {
+    var all = X.data.guides || [], pre = X.site.origin + '/';
+    var own = all.filter(function (g) { return String(g.url || '').indexOf(pre) === 0; });
+    var ext = all.filter(function (g) { return String(g.url || '').indexOf(pre) !== 0; });
+    return own.slice(0, 6).concat(ext);
+  }
+
   function pageBusiness(X) {
     var site = X.site, o = site.origin, n = site.name, B = X.b2b;
     return DOC_TOP + head(X, { P: '', title: '법인·렌터카 차량 덴트·판금도색 제휴 | ' + n, desc: plain(B.pageDescription), canon: o + '/business', page: 'business' }) +
@@ -602,6 +609,31 @@
       '</body>\n</html>\n';
   }
 
+  /* ---------- 예약 공개: publishAt(한국 날짜)이 오늘이거나 지난 글만 보여요 ---------- */
+  function todayKST() {
+    var t = (typeof process !== 'undefined' && process.env && process.env.BUILD_TODAY) || '';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+    return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  }
+  function gate(data) {
+    var today = todayKST(), hidden = {}, d = {};
+    Object.keys(data).forEach(function (k) { d[k] = data[k]; });
+    var arts = (data.articles || []).map(function (a, i) { return { a: a, i: i }; }).filter(function (x) {
+      if (!x.a.publishAt || x.a.publishAt <= today) return true;
+      hidden[x.a.id] = 1; return false;
+    });
+    arts.sort(function (p, q) {
+      var dp = p.a.publishAt || p.a.date || '', dq = q.a.publishAt || q.a.date || '';
+      return dp === dq ? p.i - q.i : (dp < dq ? 1 : -1);
+    });
+    d.articles = arts.map(function (x) { return x.a; });
+    d.guides = (data.guides || []).filter(function (g) {
+      var m = /\/guides\/([a-z0-9-]+)\/?$/.exec(String(g.url || ''));
+      return !(m && hidden[m[1]]);
+    });
+    return d;
+  }
+
   /* ---------- 알아두기 글 (guides/<id>.html) ---------- */
   function artItem(it) {
     if (it && typeof it === 'object') return '<li><b>' + esc(it.t) + '</b> ' + esc(it.x) + '</li>';
@@ -624,10 +656,13 @@
     var site = X.site, o = site.origin, n = site.name, canon = o + '/guides/' + a.id;
     var title = a.title + ' | ' + n;
     var ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: a.desc, inLanguage: 'ko',
-      datePublished: a.date, dateModified: a.date, mainEntityOfPage: canon, image: o + '/img/og2.jpg',
+      datePublished: a.publishAt || a.date, dateModified: a.publishAt || a.date, mainEntityOfPage: canon, image: o + '/img/og2.jpg',
       author: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o },
       publisher: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o } };
-    var more = (X.data.articles || []).filter(function (x) { return x.id !== a.id; }).slice(0, 4);
+    var live = (X.data.articles || []).filter(function (x) { return x.id !== a.id; }), more = [];
+    (a.related || []).forEach(function (id) { live.forEach(function (x) { if (x.id === id && more.length < 4) more.push(x); }); });
+    live.forEach(function (x) { if (more.length < 4 && more.indexOf(x) < 0) more.push(x); });
+    more.push({ id: 'index', title: '알아두기 글 전체 보기' });
     return DOC_TOP + head(X, { P: '../', title: title, ogTitle: a.title, desc: a.desc, canon: canon, ld: ld, page: 'guides' }) +
       '</head>\n<body>\n' + top(X, '../', 'guides') +
       '<main id="main" class="guide-page">\n\n' +
@@ -644,14 +679,40 @@
       '</body>\n</html>\n';
   }
 
+  function pageGuidesIndex(X) {
+    var site = X.site, o = site.origin, n = site.name, arts = X.data.articles || [], faq = X.data.faq || [];
+    var ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '수리 전에 알아두기', url: o + '/guides', inLanguage: 'ko',
+      isPartOf: { '@id': o + '/#org' },
+      hasPart: arts.map(function (a) { return { '@type': 'Article', headline: a.title, url: o + '/guides/' + a.id }; }) }];
+    if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(function (f) {
+      return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) });
+    return DOC_TOP + head(X, { P: '../', title: '수리 전에 알아두기 | ' + n, ogTitle: '수리 전에 알아두기', canon: o + '/guides', page: 'guides', ld: ld,
+      desc: '덴트 · 판금도색 · 외형복원을 맡기기 전에 알아두면 좋은 내용을 모았어요. 보험, 감가, 문콕, 범퍼, 휠, 우박까지 쉽게 정리했어요.' }) +
+      '</head>\n<body>\n' + top(X, '../', 'guides') +
+      '<main id="main" class="guide-page">\n\n' +
+      '<div class="sub"><div class="wrap">\n  <div class="eyebrow">수리 가이드</div><h1>수리 전에 알아두기</h1>\n  <p>맡기기 전에 궁금한 내용을 쉽게 정리했어요.</p>\n</div></div>\n\n' +
+      '<section><div class="wrap"><div class="art">\n' +
+      '<ul class="art-list">' + arts.map(function (a) {
+        return '<li><a href="' + esc(a.id) + '.html"><i>' + esc(a.tag) + '</i><b>' + esc(a.title) + '</b><span>' + esc(a.lead) + '</span></a></li>';
+      }).join('') + '</ul>\n' +
+      (faq.length ? '<h2>자주 묻는 질문</h2>\n' + faq.map(function (f) { return '<h3>' + esc(f.q) + '</h3>\n<p>' + esc(f.a) + '</p>\n'; }).join('') : '') +
+      '</div></div></section>\n' +
+      consult(X, CONSULT_SHEET) +
+      '</main>\n' +
+      bottom(X, '../', mbarSheet()) +
+      '</body>\n</html>\n';
+  }
+
   /* ---------- 전체 ---------- */
   function build(data, auto) {  /* auto: data/auto.json 내용(없어도 돼요 — 그땐 예전처럼 site.json 만으로 만들어요) */
+    data = gate(data);
     var X = prepare(data, auto), out = {};
     out['index.html'] = pageIndex(X);
     out['cases.html'] = pageCases(X);
     if (X.b2b.title) out['business.html'] = pageBusiness(X);
     X.stores.forEach(function (s) { out['stores/' + s.id + '.html'] = pageStore(X, s); });
     (data.articles || []).forEach(function (a) { out['guides/' + a.id + '.html'] = pageArticle(X, a); });
+    if ((data.articles || []).length) out['guides/index.html'] = pageGuidesIndex(X);
     Object.keys(out).forEach(function (k) { out[k] = brMarks(out[k]); });
     return out;
   }
@@ -701,6 +762,7 @@
       if (!/^[a-z0-9-]+$/.test(a.id || '')) errs.push('알아두기 글 주소 이름(' + a.id + ')은 영문 소문자·숫자만 돼요');
       if (aids[a.id]) errs.push('알아두기 글 주소가 겹쳐요: ' + a.id); aids[a.id] = 1;
       if (!a.title || !a.desc) errs.push('제목이나 설명이 빠진 알아두기 글: ' + a.id);
+      if (a.publishAt && !/^\d{4}-\d{2}-\d{2}$/.test(a.publishAt)) errs.push('공개 예정일 형식(2026-12-20)을 확인해 주세요: ' + a.id);
     });
     var f = (data.home.featured || []).filter(function (id) { return cids[id]; }).length;
     if (f === 0) warn.push('메인 화면 대표 사례가 하나도 없어요');
