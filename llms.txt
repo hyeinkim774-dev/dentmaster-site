@@ -1,0 +1,21 @@
+# 덴트마스터
+
+> 자동차 덴트 · 판금도색 · 외형복원 전문점. 동탄 · 서초 · 강남 3개 매장을 운영해요. 칠이 멀쩡한 찍힘은 펴서 고치고, 칠이 갈라진 곳만 판금도색을 해요. 수리 금액은 홈페이지에 적지 않고, 사진 두 장(가까이 한 장, 차 전체 한 장)을 받아 수리 방법부터 안내해요.
+
+## 매장
+- [덴트마스터 강남점](https://dentmaster.site/stores/gangnam): 서울 강남구 선릉로69길 5-8 · 강남 · 역삼 · 선릉 인근 · 전화 0507-1365-9119
+- [덴트마스터 서초점](https://dentmaster.site/stores/seocho): 서울 서초구 동광로 56-1 방배오피스텔 · 방배역 · 반포 인근 · 전화 0507-1443-5280
+- [덴트마스터 동탄점](https://dentmaster.site/stores/dongtan): 경기 화성시 동탄구 동탄기흥로257번가길 36-3 1층 · 동탄구청 · 동탄여울공원 인근 · 전화 0507-1330-9842
+
+## 수리 가이드
+- [수리 전에 알아두기 (전체 목록과 자주 묻는 질문)](https://dentmaster.site/guides)
+- [보험 판금도색 수리 방법](https://dentmaster.site/guides/insurance-repair): 자차 보험과 상대방 보험으로 판금도색을 맡길 때 접수부터 출고까지의 순서와 미리 알아둘 점을 정리했어요.
+- [덴트와 판금도색 차이](https://dentmaster.site/guides/dent-vs-paint): 덴트 복원과 판금도색의 차이, 어떤 상태에서 어느 쪽이 맞는지 쉽게 정리했어요.
+- [수리 감가, 생길까요?](https://dentmaster.site/guides/depreciation): 수리 이력과 중고차 시세(감가), 상대방 과실 사고의 시세 하락 보상을 쉽게 정리했어요.
+- [문콕 덴트 복원](https://dentmaster.site/guides/door-ding): 문콕 자국을 칠 없이 펴는 덴트 복원이 가능한 경우와 어려운 경우, 맡기기 전에 알아둘 점을 정리했어요.
+- [테슬라 범퍼 수리](https://dentmaster.site/guides/tesla-bumper): 테슬라 범퍼 긁힘, 눌림, 찢김 수리 방법과 센서 주변 주의점, 맡기기 전에 알아둘 점을 정리했어요.
+- [휠 복원 방법](https://dentmaster.site/guides/wheel-repair): 긁힌 휠을 깎고 칠해 되살리는 휠 복원이 가능한 경우와 어려운 경우, 진행 순서를 정리했어요.
+
+## 기타
+- [수리 사례](https://dentmaster.site/cases): 수리 전 · 후 사진으로 보는 실제 사례
+- [기업 제휴](https://dentmaster.site/business): 법인 · 렌터카 차량 관리 제휴

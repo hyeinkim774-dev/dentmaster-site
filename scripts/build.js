@@ -61,5 +61,10 @@ const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
 const sitemapChanged = readText('sitemap.xml') !== sitemap;
 if (sitemapChanged) fs.writeFileSync(file('sitemap.xml'), sitemap);
 
+/* 3) AI 검색용 요약(llms.txt) */
+const llmsText = G.llms(data);
+const llmsChanged = readText('llms.txt') !== llmsText;
+if (llmsChanged) fs.writeFileSync(file('llms.txt'), llmsText);
+
 const autoCount = auto && Array.isArray(auto.items) ? auto.items.length : 0;
-console.log('블로그 자동 글 ' + autoCount + '개 반영 · 바뀐 페이지: ' + (changed.length ? changed.join(', ') : '없음') + ' · 사이트맵: ' + (sitemapChanged ? '고침' : '그대로'));
+console.log('블로그 자동 글 ' + autoCount + '개 반영 · 바뀐 페이지: ' + (changed.length ? changed.join(', ') : '없음') + ' · 사이트맵: ' + (sitemapChanged ? '고침' : '그대로') + ' · llms.txt: ' + (llmsChanged ? '고침' : '그대로'));

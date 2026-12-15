@@ -770,5 +770,24 @@
     return { errors: errs, warnings: warn };
   }
 
-  return { build: build, check: check, FONTS: FONTS, esc: esc, flat: flat, digits: digits, safeUrl: safeUrl, ro: ro };
+  /* AI 검색(ChatGPT 등)이 사이트를 한 번에 파악하게 돕는 요약 파일(llms.txt) */
+  function llms(data) {
+    data = gate(data);
+    var site = data.site, o = site.origin, L = [];
+    L.push('# ' + site.name, '');
+    L.push('> 자동차 덴트 · 판금도색 · 외형복원 전문점. 동탄 · 서초 · 강남 3개 매장을 운영해요. 칠이 멀쩡한 찍힘은 펴서 고치고, 칠이 갈라진 곳만 판금도색을 해요. 수리 금액은 홈페이지에 적지 않고, 사진 두 장(가까이 한 장, 차 전체 한 장)을 받아 수리 방법부터 안내해요.', '');
+    L.push('## 매장');
+    (data.stores || []).forEach(function (s) {
+      L.push('- [' + site.name + ' ' + s.name + '](' + o + '/stores/' + s.id + '): ' + flat(s.address) + ' · ' + flat(s.near) + (s.tel ? ' · 전화 ' + s.tel : ''));
+    });
+    L.push('', '## 수리 가이드');
+    L.push('- [수리 전에 알아두기 (전체 목록과 자주 묻는 질문)](' + o + '/guides)');
+    (data.articles || []).forEach(function (a) { L.push('- [' + a.title + '](' + o + '/guides/' + a.id + '): ' + a.desc); });
+    L.push('', '## 기타');
+    L.push('- [수리 사례](' + o + '/cases): 수리 전 · 후 사진으로 보는 실제 사례');
+    if (data.b2b && data.b2b.title) L.push('- [기업 제휴](' + o + '/business): 법인 · 렌터카 차량 관리 제휴');
+    return L.join('\n') + '\n';
+  }
+
+  return { build: build, llms: llms, check: check, FONTS: FONTS, esc: esc, flat: flat, digits: digits, safeUrl: safeUrl, ro: ro };
 });

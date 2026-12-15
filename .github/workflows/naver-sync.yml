@@ -35,7 +35,7 @@ jobs:
           git config user.name "dentmaster-bot"
           git config user.email "dentmaster-bot@users.noreply.github.com"
           save() {
-            git add -A -- data/auto.json img/auto sitemap.xml '*.html'
+            git add -A -- data/auto.json img/auto sitemap.xml llms.txt '*.html'
             if git diff --cached --quiet; then return 1; fi
             git commit -q -m "블로그 새 수리 글 자동 반영"
           }
