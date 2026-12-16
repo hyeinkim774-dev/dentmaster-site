@@ -225,3 +225,4 @@ html.b-dent body .art h2{font-size:34px!important;margin:64px 0 18px!important}
 html.b-dent body .bhero .ptile img{aspect-ratio:auto!important;height:112px!important}
 html.b-dent body main .near-s .area{display:block;text-align:left!important;margin-left:0!important}
 @media (max-width:760px){html.b-dent body .bhero .ptile img{height:64px!important}}
+html.b-dent body .bhero .ba{max-width:none!important;width:100%!important}
