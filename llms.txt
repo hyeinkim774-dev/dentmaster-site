@@ -9,6 +9,7 @@
 
 ## 수리 가이드
 - [수리 전에 알아두기 (전체 목록과 자주 묻는 질문)](https://dentmaster.site/guides)
+- [견적용 사진, 이렇게 찍어요](https://dentmaster.site/guides/photo-guide): 수리 방법을 안내받기 위한 사진을 어떻게 찍으면 좋은지 정리했어요.
 - [긁힘, 어디까지 고칠까요?](https://dentmaster.site/guides/parking-scratch): 차 표면이 긁혔을 때 깊이에 따라 광택, 부분 도색, 판금도색 중 어떤 방법이 맞는지 정리했어요.
 - [테슬라 수리 사례, 부위별로](https://dentmaster.site/guides/tesla-cases): 사이버트럭 · 모델Y · 모델3 수리 사례를 손상 부위와 작업 방법별로 정리했어요.
 - [보험 판금도색 수리 방법](https://dentmaster.site/guides/insurance-repair): 자차 보험과 상대방 보험으로 판금도색을 맡길 때 접수부터 출고까지의 순서와 미리 알아둘 점을 정리했어요.

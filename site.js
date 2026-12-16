@@ -354,3 +354,20 @@
   window.addEventListener('hashchange', openInfo);
   openInfo();
 })();
+
+/* 수리 전후 비교: 가운데 막대를 손가락 · 마우스로 밀거나, 좌우 화살표로 움직여요 */
+(function () {
+  document.querySelectorAll('[data-ba]').forEach(function (el) {
+    var v = 50, on = false;
+    function set(p) { v = Math.max(0, Math.min(100, p)); el.style.setProperty('--p', v + '%'); el.setAttribute('aria-valuenow', Math.round(v)); }
+    function at(x) { var r = el.getBoundingClientRect(); set((x - r.left) / r.width * 100); }
+    el.addEventListener('pointerdown', function (e) { on = true; try { el.setPointerCapture(e.pointerId); } catch (_) {} at(e.clientX); });
+    el.addEventListener('pointermove', function (e) { if (on) at(e.clientX); });
+    el.addEventListener('pointerup', function () { on = false; });
+    el.addEventListener('pointercancel', function () { on = false; });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); set(v - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); set(v + 5); }
+    });
+  });
+})();

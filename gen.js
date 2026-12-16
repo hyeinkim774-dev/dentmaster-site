@@ -217,7 +217,8 @@
       '<link rel="icon" href="' + P + 'favicon.svg" type="image/svg+xml">\n' +
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
-      '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=1">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -311,16 +312,30 @@
     ['etc', '석회수 · 보험', '석회수', '얼룩 · 사고 접수', 'lime', [['lime', '제네시스 GV80 지붕']]]
   ];
 
+  function baSlider(c, cls) { /* 수리 전후 비교: 가운데 막대를 밀어서 봐요 (site.js 가 움직여요) */
+    if (!c) return '';
+    return '<div class="ba' + (cls ? ' ' + cls : '') + '" data-ba tabindex="0" role="slider" aria-label="수리 전후 비교 — 좌우 화살표로 움직여요" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
+      '<img src="' + esc(c.before) + '" width="720" height="900" alt="' + esc(c.alt || c.title) + ' 수리 전">' +
+      '<div class="af"><img src="' + esc(c.after) + '" width="720" height="900" alt="' + esc(c.alt || c.title) + ' 수리 후"></div>' +
+      '<span class="hd" aria-hidden="true"></span><span class="lb b">수리 전</span><span class="lb a">수리 후</span></div>';
+  }
+
   function pickSec(X) {
-    var home = X.home;
+    var home = X.home, c = X.hero;
+    var title = str(home.title || '교체하기 전에, 복원할 수 있는지\n먼저 봅니다.').trim().split(/\s*\n\s*/).map(em).join('<br>');
     var tiles = PARTS.map(function (p) {
       return '<a class="ptile" href="#p-' + p[0] + '" data-part="' + p[0] + '"><img src="img/cases/' + p[4] + '_b.jpg" width="720" height="900" alt="' + esc(p[1] + ' ' + p[3]) + ' 수리 전"><span><b>' + esc(p[1]) + '</b><small>' + esc(p[3]) + '</small></span></a>';
     }).join('');
-    return '<section class="pick"><div class="wrap">\n' +
-      '  <h1>내 차,<br><em>어디가</em> 다쳤나요?</h1>\n' +
-      '  <p class="pick-sub">부위를 누르면 고친 사진부터 보여 드려요</p>\n' +
-      '  <div class="ptiles">' + tiles + '</div>\n' +
-      '</div></section>\n\n';
+    var cap = c ? '<p class="bcap"><span>' + esc(home.heroModel || c.title) + ' · ' + esc(X.store(c.store).name) + '</span><span>가운데 막대를 밀어 보세요</span></p>' : '';
+    return '<section class="pick bhero"><div class="wrap">\n' +
+      '  <div class="bh-l"><h1>' + title + '</h1>\n' +
+      '  <p class="lede">' + esc(X.site.areas) + ' 세 매장<br>' + esc(home.eyebrow || '덴트 · 판금도색 · 휠 복원') + '</p>\n' +
+      '  <div class="bh-act">' + CONSULT_SHEET.replace('class="btn"', 'class="btn solid"') + '<a class="ln" href="#stores">가까운 매장 찾기</a></div></div>\n' +
+      '  <div class="bh-r">' + baSlider(c) + cap + '</div>\n' +
+      '</div>\n' +
+      '<div class="wrap bpick"><h2>어디가 다쳤나요?<small>부위를 누르면 고친 사진부터 보여 드려요</small></h2>\n' +
+      '  <div class="ptiles">' + tiles + '</div></div>\n' +
+      '</section>\n\n';
   }
 
   function partsSec(X) {
@@ -375,6 +390,14 @@
       '</div></section>\n\n';
   }
 
+  function giantSec(X) { /* 맨 아래 큰 글씨 줄: 기업 제휴 · 수리 가이드 · 문자 문의 */
+    var rows = [];
+    if (X.b2b.title) rows.push('<a class="grow" href="business.html"><b>기업 제휴</b><span>' + esc(flat(X.b2b.title)) + '</span><i aria-hidden="true">→</i></a>');
+    rows.push('<a class="grow" href="' + ((X.data.articles || []).length ? 'guides/index.html' : '#guides') + '"><b>수리 가이드</b><span>덴트와 판금도색 차이, 감가, 보험 수리 순서</span><i aria-hidden="true">→</i></a>');
+    rows.push('<button class="grow" type="button" data-open="sheet" data-mode="photo"><b>문자 문의</b><span>' + esc(X.consult.text || '다친 곳 가까이 한 장 · 차 전체 한 장') + '</span><i aria-hidden="true">→</i></button>');
+    return '<section class="giant" aria-label="더 알아보기"><div class="wrap">' + rows.join('') + '</div></section>\n\n';
+  }
+
   function pageIndex(X) {
     var site = X.site, home = X.home, o = site.origin;
     /* 매장마다 매장 페이지와 같은 @id 를 달고 플레이스 · 블로그 · 인스타 주소를 이어 둬요 */
@@ -408,8 +431,7 @@
       head(X, { P: '', title: site.title, ogTitle: home.ogTitle, desc: home.description, canon: o + '/', ld: ld }) +
       '</head>\n<body class="home">\n' + top(X, '', '') +
       '<main id="main">\n\n' +
-      pickSec(X) + partsSec(X) + nearSec(X) + blogSec + infoSec + bizSec +
-      consult(X, CONSULT_SHEET) +
+      pickSec(X) + partsSec(X) + nearSec(X) + blogSec + infoSec + giantSec(X) +
       '</main>\n' +
       bottom(X, '', mbarSheet()) +
       '\n</body></html>';
