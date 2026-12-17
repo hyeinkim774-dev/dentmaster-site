@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=4">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=5">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -236,12 +236,13 @@
       '  <nav class="nav" aria-label="주 메뉴">' +
       '<div class="dd"><a href="' + P + 'index.html#stores"' + (cur === 'stores' ? ' aria-current="page"' : '') + '>매장 안내</a><div class="dd-m">' + storeLinks(X, P) + '</div></div>' +
       '<a href="' + P + 'cases.html"' + (cur === 'cases' ? ' aria-current="page"' : '') + '>수리 사례</a>' +
-      '<a href="' + P + 'business.html"' + (cur === 'business' ? ' aria-current="page"' : '') + '>기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
+      '<a href="' + P + 'business.html"' + (cur === 'business' ? ' aria-current="page"' : '') + '>기업 제휴</a><a href="' + P + guideHref(X) + '">수리 가이드</a></nav>\n' +
       '  <button class="btn y" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자 문의</button>\n' +
       '  <button class="menu" type="button" data-open="mnav" aria-label="메뉴 열기">' + IC.menu + '</button>\n' +
       '</div></header>\n';
   }
 
+  function guideHref(X) { return (X.data.articles || []).length ? 'guides/index.html' : 'index.html#guides'; }
   function consult(X, button) {
     return '<div class="consult"><div class="wrap">\n' +
       '  <div><h2>' + lines(X.consult.title) + '</h2><p>' + esc(X.consult.text) + '</p></div>\n' +
@@ -285,9 +286,9 @@
       '</div>\n' +
       '<div class="mnav" id="mnav" hidden role="dialog" aria-modal="true" aria-label="메뉴">\n' +
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
-      '  <nav><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
+      '  <nav><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + guideHref(X) + '">수리 가이드</a></nav>\n' +
       '</div>\n' +
-      '<script src="' + P + 'site.js?v=10"></script>\n';
+      '<script src="' + P + 'site.js?v=11"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -312,11 +313,12 @@
     ['etc', '석회수 · 보험', '석회수', '얼룩 · 사고 접수', 'lime', [['lime', '제네시스 GV80 지붕']]]
   ];
 
-  function baSlider(c, cls) { /* 수리 전후 비교: 가운데 막대를 밀어서 봐요 (site.js 가 움직여요) */
+  function baSlider(c, cls, lazy) { /* 수리 전후 비교: 가운데 막대를 밀어서 봐요 (site.js 가 움직여요) */
     if (!c) return '';
+    var lz = lazy ? ' loading="lazy"' : '';
     return '<div class="ba' + (cls ? ' ' + cls : '') + '" data-ba tabindex="0" role="slider" aria-label="수리 전후 비교 — 좌우 화살표로 움직여요" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">' +
-      '<img src="' + esc(c.before) + '" width="720" height="900" alt="' + esc(c.alt || c.title) + ' 수리 전">' +
-      '<div class="af"><img src="' + esc(c.after) + '" width="720" height="900" alt="' + esc(c.alt || c.title) + ' 수리 후"></div>' +
+      '<img src="' + esc(c.before) + '" width="720" height="900"' + lz + ' alt="' + esc(c.alt || c.title) + ' 수리 전">' +
+      '<div class="af"><img src="' + esc(c.after) + '" width="720" height="900"' + lz + ' alt="' + esc(c.alt || c.title) + ' 수리 후"></div>' +
       '<span class="hd" aria-hidden="true"></span><span class="lb b">수리 전</span><span class="lb a">수리 후</span></div>';
   }
 
@@ -361,7 +363,7 @@
         '    <div class="pairs">' + pairs + '</div>\n' +
         '  </div>';
     }).join('\n  ');
-    return '<section id="parts" class="parts"><div class="wrap">\n' +
+    return '<section id="parts" class="parts" hidden><div class="wrap">\n' +
       '  ' + panels + '\n' +
       '  <a class="more-line" href="cases.html">수리 사례 전체 보기</a>\n' +
       '</div></section>\n\n';
@@ -387,6 +389,97 @@
           '<a href="https://map.naver.com/p/entry/place/' + esc(s.place) + '" target="_blank" rel="noopener">' + IC.pin + '길찾기</a></div>\n' +
           '  </div>';
       }).join('\n  ') + '</div>\n' +
+      '</div></section>\n\n';
+  }
+
+  /* ---------- 처음 화면 (시안 C) ---------- */
+  /* 덴트마스터가 먼저 보는 것: 칠 상태로 방법을 정해요 */
+  function judgeSec() {
+    var J = [['칠이 멀쩡하면', '덴트', '원래 도장 그대로 · 보통 당일'], ['칠이 갈라졌으면', '도색', '펴고 칠해요 · 1~2일'], ['찢어지거나 접혔으면', '교체 상담', '꼭 필요한지 먼저 말씀드려요']];
+    return '<section class="cjudge" aria-label="수리 방법 고르는 기준"><div class="wrap">\n' +
+      '  <p class="ey">덴트마스터가 먼저 보는 것</p>\n' +
+      '  <ol>' + J.map(function (j) { return '<li><em>' + j[0] + '</em><b>' + j[1] + '</b><span>' + j[2] + '</span></li>'; }).join('') + '</ol>\n' +
+      '</div></section>\n\n';
+  }
+  /* 수리 전후 사진이 있는 사례(직접 넣은 사례 + 블로그 자동 사례)를 최신 순으로 */
+  function pairPool(X) {
+    var seen = {}, out = [];
+    function workTag(w) { var a = str(w).split(/\s*·\s*/).filter(Boolean); return a.filter(function (x) { return /덴트|도색|판금|복원|교정/.test(x); })[0] || a[0] || '외형복원'; }
+    function first(t) { return str(t).split(/,\s+|\s*\|\s*/)[0].trim(); }
+    var man = X.cases.filter(function (c) { return c.before && c.after && c.brand; }).map(function (c) {
+      return { brand: c.brand, store: c.store, date: c.date, title: first(c.title), work: workTag(c.work), before: c.before, after: c.after, img: c.before, url: safeUrl(c.url), alt: c.alt || c.title, k: 1 };
+    });
+    var au = X.auto.filter(function (it) { return it.before && it.after && it.brand; }).map(function (it) {
+      return { brand: it.brand, store: it.store, date: it.date, title: first(it.short), work: workTag(it.work), before: it.before, after: it.after, img: it.img, url: safeUrl(it.url), alt: it.short, k: 0 };
+    });
+    au.concat(man).sort(function (a, b) { return a.date !== b.date ? (a.date > b.date ? -1 : 1) : a.k - b.k; }).forEach(function (c) {
+      var key = c.before; if (seen[key]) return; seen[key] = 1; out.push(c);
+    });
+    return out;
+  }
+  function carSec(X) {
+    var pool = pairPool(X);
+    if (!pool.length) return '';
+    var cnt = {}; pool.forEach(function (c) { cnt[c.brand] = (cnt[c.brand] || 0) + 1; });
+    var FIRST = ['테슬라', '벤츠', 'BMW', '포르쉐'];
+    var rank = function (b) { var i = FIRST.indexOf(b); return i < 0 ? FIRST.length : i; };
+    var brands = Object.keys(cnt).sort(function (a, b) { return rank(a) - rank(b) || cnt[b] - cnt[a] || (a < b ? -1 : 1); });
+    function cap(c) { return '<span><b>' + esc(c.brand) + '</b> · ' + esc(X.store(c.store).name) + ' · ' + esc(c.work) + '</span>'; }
+    function link(c, inner) { return c.url ? '<a href="' + esc(c.url) + '" target="_blank" rel="noopener">' + inner + ' ↗</a>' : inner; }
+    function panel(key, list, on) {
+      var f = list[0], side = list.slice(1, 3);
+      return '<div class="cpanel' + (on ? ' on' : '') + '" data-carp="' + esc(key) + '">' +
+        '<p class="ccap">' + cap(f) + '</p>' + baSlider(f, 'big', !on) + '<h3>' + link(f, esc(f.title)) + '</h3>' +
+        (side.length ? '<div class="cside">' + side.map(function (c) { return '<div>' + baSlider(c, 'sm', true) + '<p><small>' + esc(c.brand) + ' · ' + esc(X.store(c.store).name) + '</small>' + link(c, esc(c.title)) + '</p></div>'; }).join('') + '</div>' : '') +
+        '<a class="more-line" href="cases.html' + (key ? '?brand=' + encodeURIComponent(key) : '') + '">' + (key ? esc(key) + ' 사례 전체 보기' : '수리 사례 전체 보기') + '</a></div>';
+    }
+    var mix = [pool[0]];
+    pool.slice(1).forEach(function (c) { if (mix.length < 3 && mix.every(function (m) { return m.brand !== c.brand; })) mix.push(c); });
+    return '<section id="cars" class="ccars"><div class="wrap">\n' +
+      '  <div class="ctop"><h2>내 차로<br>찾아보세요</h2><p>같은 차 사례가 제일 정확한 답이에요.</p></div>\n' +
+      '  <div class="cgrid"><div class="cbr" role="group" aria-label="차종">' +
+      ['전체'].concat(brands).map(function (b, i) { return '<button type="button" data-car="' + (i ? esc(b) : '') + '" aria-pressed="' + (i ? 'false' : 'true') + '"' + (i ? '' : ' class="on"') + '>' + esc(b) + '</button>'; }).join('') + '</div>\n' +
+      '  <div class="cpanels">' + panel('', mix, true) + brands.map(function (b) { return panel(b, pool.filter(function (c) { return c.brand === b; }), false); }).join('') + '</div></div>\n' +
+      '</div></section>\n\n';
+  }
+  /* 사진 두 장, 문자 한 번: 단계 + 문자 대화 예시 */
+  function msgSec(X) {
+    var ex = pairPool(X).filter(function (c) { return c.img && c.img !== c.before; })[0] || X.hero;
+    var phone = ex ? '<div class="phone" aria-hidden="true"><div class="pt">' + esc(X.site.name) + '</div>' +
+      '<div class="bub me ph2"><img src="' + esc(ex.img || ex.after) + '" width="320" height="320" loading="lazy" alt=""><img src="' + esc(ex.before) + '" width="320" height="320" loading="lazy" alt=""></div>' +
+      '<div class="bub me">앞범퍼 긁혔어요. 교체해야 하나요?</div><div class="bub you">교체 없이 도색으로 될 것 같아요.</div>' +
+      '<div class="bub me">수리 금액이랑 기간은 얼마나 돼요?</div><div class="bub you">가견적 000원, 기간은 1~2일 예상돼요.</div><p class="pex">답장 예시</p></div>' : '';
+    return '<section class="cmsg"><div class="wrap">\n' +
+      '  <div class="cml"><h2>사진 두 장,<br>문자 한 번이면 돼요</h2>\n' +
+      '  <ol class="csteps"><li><em>1</em><b>사진 두 장 보내기</b><span>차 전체 한 장, 가까이 한 장</span></li><li><em>2</em><b>방법 · 가견적 답장</b><span>덴트인지 도색인지 먼저 알려 드려요</span></li><li><em>3</em><b>가까운 매장 방문</b><span>' + esc(X.site.areas) + ' 중 편한 곳</span></li></ol>\n' +
+      '  <button class="btn solid" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자로 사진 보내기</button></div>\n' +
+      '  ' + phone + '\n' +
+      '</div></section>\n\n';
+  }
+  function storeSec(X) {
+    var n = esc(X.site.name);
+    return '<section id="stores" class="cstores"><div class="wrap">\n' +
+      '  <h2>어느 매장이 가까우세요?</h2>\n' +
+      '  <div class="crows">' + X.stores.map(function (s) {
+        return '<div class="crow"><a class="cph" href="stores/' + esc(s.id) + '.html"><img src="' + esc(s.photo || 'img/og2.jpg') + '" width="400" height="250" loading="lazy" alt="' + n + ' ' + esc(s.name) + ' 매장 앞모습"></a>' +
+          '<a class="cnm" href="stores/' + esc(s.id) + '.html"><b>' + esc(s.name) + '</b><span>' + esc(s.near) + '</span></a>' +
+          (s.tagline ? '<p class="cft">' + esc(s.tagline) + '</p>' : '<p class="cft"></p>') +
+          '<a class="ctel" href="tel:' + digits(s.tel) + '">' + esc(s.tel) + '</a>' +
+          '<a class="cgo" href="stores/' + esc(s.id) + '.html" aria-label="' + n + ' ' + esc(s.name) + ' 안내">→</a></div>';
+      }).join('') + '</div>\n' +
+      '</div></section>\n\n';
+  }
+  function shortFaqSec(X) {
+    var Q = (X.home.faq && X.home.faq.length ? X.home.faq : [
+      { q: '사진만 보내도 되나요?', a: '네, 두 장이면 먼저 알려 드려요.' },
+      { q: '얼마나 걸려요?', a: '덴트는 당일, 도색은 1~2일이에요.' },
+      { q: '보험 수리도 되나요?', a: '네, 처리 순서부터 안내해요.' },
+      { q: '주차되나요?', a: '세 매장 모두 앞에 주차돼요.' }]).filter(function (f) { return f && f.q && f.a; });
+    var s0 = X.stores[0];
+    return '<section class="cfaq"><div class="wrap">\n' +
+      '  <h2>짧게 답해 드려요</h2>\n' +
+      '  <dl class="cq">' + Q.map(function (f) { return '<div><dt>' + esc(f.q) + '</dt><dd>' + esc(f.a) + '</dd></div>'; }).join('') + '</dl>\n' +
+      (s0 ? '  <a class="call" href="#stores">매장별 자주 묻는 질문은 각 매장 페이지에 있어요 →</a>\n' : '') +
       '</div></section>\n\n';
   }
 
@@ -431,7 +524,7 @@
       head(X, { P: '', title: site.title, ogTitle: home.ogTitle, desc: home.description, canon: o + '/', ld: ld }) +
       '</head>\n<body class="home">\n' + top(X, '', '') +
       '<main id="main">\n\n' +
-      pickSec(X) + partsSec(X) + nearSec(X) + blogSec + infoSec + giantSec(X) +
+      pickSec(X) + judgeSec() + carSec(X) + partsSec(X) + msgSec(X) + storeSec(X) + blogSec + shortFaqSec(X) + giantSec(X) +
       '</main>\n' +
       bottom(X, '', mbarSheet()) +
       '\n</body></html>';

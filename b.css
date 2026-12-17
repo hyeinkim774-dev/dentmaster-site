@@ -6,7 +6,7 @@
    'html.b-dent body' 로 시작하고 필요한 곳만 !important 를 써요.
    ========================================================================= */
 html.b-dent body{
-  --paper:#FAFAF7;--ink:#111113;--mute:#5A5A5F;--soft:#8A8A8F;--line:#DCDAD3;--gold:#F5C400;--hover:#2B4A6B;
+  --paper:#FAFAF7;--ink:#111113;--navy:#102A43;--mute:#5A5A5F;--soft:#8A8A8F;--line:#DCDAD3;--gold:#F5C400;--hover:#2B4A6B;
   --r:0px;--ease-out:cubic-bezier(.23,1,.32,1);
   --t1:76px;--t2:52px;--t3:20px;--tb:16px;--tn:15px;--ts:14px;
   background:var(--paper)!important;color:var(--ink)}
@@ -32,7 +32,7 @@ html.b-dent body .card .ph,html.b-dent body .card .two,html.b-dent body .post .t
 html.b-dent body .btn,html.b-dent body a.more-line,html.b-dent body .more-btn,html.b-dent body .blinks a,html.b-dent body .num,html.b-dent body .acts a,html.b-dent body .sec-head .btn{
   border-radius:var(--r)!important;box-shadow:none!important;
   transition:transform 140ms var(--ease-out),background-color 200ms ease,color 200ms ease,border-color 200ms ease}
-html.b-dent body main .btn:not(.ghost):not(.line),html.b-dent body .consult .btn,html.b-dent body .btn.solid{background:var(--ink)!important;color:#fff!important;border:1px solid var(--ink)!important}
+html.b-dent body main .btn:not(.ghost):not(.line),html.b-dent body .consult .btn,html.b-dent body .btn.solid{background:var(--navy)!important;color:#fff!important;border:1px solid var(--ink)!important}
 html.b-dent body main .btn.ghost,html.b-dent body main .btn.line,html.b-dent body a.more-line,html.b-dent body .more-btn,html.b-dent body .blinks a,html.b-dent body .num,html.b-dent body .acts a{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
 html.b-dent body .btn:active,html.b-dent body a.more-line:active,html.b-dent body .num:active,html.b-dent body .acts a:active,html.b-dent body .grow:active{transform:scale(.97)}
 @media (hover:hover) and (pointer:fine){
@@ -45,7 +45,7 @@ html.b-dent body .ln::after{content:"→"}
 
 /* ---------- 머리: 검정 띠 + 노란 로고 ---------- */
 html.b-dent body .util{background:var(--paper)!important;color:var(--soft)!important;border-bottom:1px solid var(--line)}
-html.b-dent body .hd{background:var(--ink)!important;border:0!important}
+html.b-dent body .hd{background:var(--navy)!important;border:0!important}
 html.b-dent body .hd .nav a{color:rgba(255,255,255,.82)!important;font-weight:500!important}
 html.b-dent body .hd .nav a[aria-current]{color:#fff!important;box-shadow:inset 0 -1px 0 var(--gold)}
 html.b-dent body .hd .btn.y{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.5)!important;border-radius:0!important}
@@ -174,14 +174,14 @@ html.b-dent body .others a{border:0!important;border-top:1px solid var(--ink)!im
 
 /* 기업 제휴 페이지 */
 html.b-dent body .pts{border-top:1px solid var(--ink)}
-html.b-dent body .steps b,html.b-dent body .steps li::before{background:var(--ink)!important;color:#fff!important;border-radius:0!important}
+html.b-dent body .steps b,html.b-dent body .steps li::before{background:var(--navy)!important;color:#fff!important;border-radius:0!important}
 html.b-dent body .contact .ct{border-top:1px solid var(--ink)!important;border-left:0!important;border-right:0!important;border-bottom:0!important}
 
 /* 가이드 글 */
 html.b-dent body .art-list li,html.b-dent body .art-more li{border-color:var(--line)!important}
 
 /* ---------- 바닥 ---------- */
-html.b-dent body footer{background:var(--ink)!important}
+html.b-dent body footer{background:var(--navy)!important}
 
 /* ---------- 모바일 ---------- */
 @media (max-width:760px){
@@ -270,3 +270,126 @@ html.b-dent body .hd .nav .dd-m{background:#fff!important;border-radius:0!import
 html.b-dent body .hd .nav .dd-m a{color:var(--ink)!important;padding:12px 18px!important;border-radius:0!important;font-weight:500!important;display:block}
 @media (hover:hover){html.b-dent body .hd .nav .dd-m a:hover{background:var(--paper)!important;color:var(--ink)!important}}
 html.b-dent body .hd .nav .dd-m a::before{content:"덴트마스터 ";color:var(--soft);font-weight:400}
+
+
+/* =========================================================================
+   처음 화면 개편 (2026-12-18): 판단 기준 · 내 차로 찾기 · 문자 한 번 · 매장 줄 · 짧은 답
+   진한 바탕은 검정 대신 남색(--navy)
+   ========================================================================= */
+html.b-dent body .mbar,html.b-dent body .sheet .sa .p,html.b-dent body .hd .btn.y{}
+html.b-dent body .giant .grow{padding:26px 0!important}
+html.b-dent body .grow b{font-size:56px}
+html.b-dent body .grow i{font-size:36px}
+html.b-dent body .grow span{max-width:none;white-space:nowrap}
+/* 판단 기준 */
+html.b-dent body .cjudge{background:var(--navy)!important;color:#fff;margin-top:80px;padding:56px 0 60px!important}
+html.b-dent body .cjudge .ey{margin:0 0 26px;font-size:14px;color:#9FB0C2}
+html.b-dent body .cjudge .ey::before{content:"";display:inline-block;width:8px;height:8px;background:var(--gold);margin-right:10px;vertical-align:1px}
+html.b-dent body .cjudge ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #2A4560}
+html.b-dent body .cjudge li{padding:26px 28px 0 0;border-right:1px solid #2A4560;margin-right:28px}
+html.b-dent body .cjudge li:last-child{border:0;margin:0}
+html.b-dent body .cjudge em{display:block;font-style:normal;font-size:15px;color:#9FB0C2}
+html.b-dent body .cjudge b{display:block;font-size:40px;font-weight:300;letter-spacing:-.05em;margin:10px 0 12px;color:#fff}
+html.b-dent body .cjudge span{font-size:15px;color:#D2DAE3;white-space:nowrap}
+/* 내 차로 찾기 */
+html.b-dent body .ccars{padding:110px 0 70px!important}
+html.b-dent body .ctop{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:34px}
+html.b-dent body .ctop h2{margin:0}
+html.b-dent body .ctop p{color:var(--mute);font-size:16px;margin:0}
+html.b-dent body .cgrid{display:grid;grid-template-columns:300px 1fr;gap:56px;border-top:1px solid var(--ink)}
+html.b-dent body .cbr{display:flex;flex-direction:column}
+html.b-dent body .cbr button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:28px;font-weight:300;letter-spacing:-.05em;color:var(--soft);transition:color .2s}
+html.b-dent body .cbr button::after{content:"→";font-size:16px;opacity:0}
+html.b-dent body .cbr button:hover{color:var(--ink)}
+html.b-dent body .cbr button.on{color:var(--ink);font-weight:500}
+html.b-dent body .cbr button.on::after{opacity:1}
+html.b-dent body .cbr button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+html.b-dent body .cpanel{display:none;padding-top:24px}
+html.b-dent body .cpanel.on{display:block}
+html.b-dent body .ccap{font-size:14px;color:var(--mute);margin:0 0 12px}
+html.b-dent body .ccap b{color:var(--ink)}
+html.b-dent body .cpanel .ba{max-width:none!important;width:100%!important;aspect-ratio:16/9;height:auto!important}
+html.b-dent body .cpanel .ba img{width:100%;height:100%;object-fit:cover}
+html.b-dent body .cpanel .ba.sm{aspect-ratio:4/3}
+html.b-dent body .cpanel h3{font-size:24px!important;font-weight:400!important;letter-spacing:-.04em;margin:16px 0 24px!important}
+html.b-dent body .cpanel h3 a,html.b-dent body .cside a{color:inherit;text-decoration:none}
+html.b-dent body .cside{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--line);padding-top:22px}
+html.b-dent body .cside p{margin:10px 0 0;font-size:15px;line-height:1.45}
+html.b-dent body .cside small{display:block;font-size:12px;color:var(--soft);margin-bottom:2px}
+html.b-dent body .cpanel .more-line{margin-top:28px}
+/* 문자 한 번 */
+html.b-dent body .cmsg{padding:110px 0!important;background:#F1EFE8!important}
+html.b-dent body .cmsg .wrap{display:grid!important;grid-template-columns:1fr 380px;gap:90px;align-items:center}
+html.b-dent body .cmsg h2{margin:0}
+html.b-dent body .csteps{list-style:none;margin:36px 0 34px;padding:0;border-top:1px solid var(--ink)}
+html.b-dent body .csteps li{display:grid;grid-template-columns:44px 1fr;padding:18px 0;border-bottom:1px solid var(--line)}
+html.b-dent body .csteps em{grid-row:1/3;font-style:normal;width:28px;height:28px;border-radius:50%;border:1px solid var(--navy);color:var(--navy);display:grid;place-items:center;font-size:13px}
+html.b-dent body .csteps b{font-size:18px;font-weight:600;letter-spacing:-.02em}
+html.b-dent body .csteps span{color:var(--mute);font-size:15px;margin-top:4px}
+html.b-dent body .phone{background:#fff;border:1px solid var(--line);border-radius:34px;padding:22px 18px 26px;box-shadow:0 30px 60px -30px rgba(16,42,67,.35);position:relative}
+html.b-dent body .phone .pt{text-align:center;font-size:13px;color:var(--soft);padding-bottom:14px;border-bottom:1px solid #eee;margin-bottom:16px}
+html.b-dent body .bub{width:fit-content;max-width:100%;padding:11px 14px;border-radius:18px;font-size:14px;line-height:1.5;margin-bottom:10px}
+html.b-dent body .bub.me{margin-left:auto;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
+html.b-dent body .bub.you{background:#EEEDE8;color:var(--ink);border-bottom-left-radius:4px}
+html.b-dent body .bub.ph2{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;width:auto}
+html.b-dent body .bub.ph2 img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+html.b-dent body .pex{position:absolute;left:18px;bottom:-30px;margin:0;font-size:12px;color:var(--soft)}
+/* 매장 줄 */
+html.b-dent body .cstores{padding:110px 0!important}
+html.b-dent body .cstores h2{margin:0 0 28px}
+html.b-dent body .crows{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+html.b-dent body .crow{display:grid;grid-template-columns:200px 1.1fr 1.2fr auto 40px;gap:32px;align-items:center;padding:22px 0}
+html.b-dent body .crow+.crow{border-top:1px solid var(--line)}
+html.b-dent body .crow a{color:inherit;text-decoration:none}
+html.b-dent body .cph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+html.b-dent body .cnm b{display:block;font-size:30px;font-weight:300;letter-spacing:-.05em}
+html.b-dent body .cnm span{font-size:14px;color:var(--soft)}
+html.b-dent body .cft{margin:0;font-size:16px}
+html.b-dent body .cft:not(:empty)::before{content:"";display:inline-block;width:6px;height:6px;background:var(--gold);margin-right:10px;vertical-align:3px}
+html.b-dent body .ctel{font-size:15px;border:1px solid var(--navy);color:var(--navy)!important;padding:10px 14px;white-space:nowrap}
+html.b-dent body .cgo{font-size:24px;text-align:right}
+/* 짧은 답 */
+html.b-dent body .cfaq{padding:100px 0!important;border-top:1px solid var(--line)}
+html.b-dent body .cfaq h2{margin:0}
+html.b-dent body .cq{display:grid;grid-template-columns:repeat(4,1fr);margin:34px 0 0;border-top:1px solid var(--ink)}
+html.b-dent body .cq div{padding:24px 24px 26px 0;margin-right:24px;border-right:1px solid var(--line)}
+html.b-dent body .cq div:last-child{border:0;margin:0}
+html.b-dent body .cq dt{font-size:18px;font-weight:600;letter-spacing:-.03em}
+html.b-dent body .cq dd{margin:10px 0 0;color:var(--mute);font-size:15px;line-height:1.6}
+html.b-dent body .cfaq .call{display:inline-block;margin-top:26px;font-size:15px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:3px;text-decoration:none}
+@media (max-width:760px){
+  html.b-dent body .giant .grow{padding:18px 0!important;display:grid!important;grid-template-columns:1fr auto;gap:4px 12px}
+  html.b-dent body .grow b{font-size:28px!important;letter-spacing:-.05em}
+  html.b-dent body .grow span{display:block!important;grid-row:2;margin:0!important;text-align:left!important;font-size:13px!important;white-space:normal}
+  html.b-dent body .grow i{font-size:22px!important;grid-row:1/3;grid-column:2;align-self:center}
+  html.b-dent body .cjudge{margin-top:44px;padding:40px 0!important}
+  html.b-dent body .cjudge ol{grid-template-columns:1fr}
+  html.b-dent body .cjudge li{border-right:0;margin:0;padding:20px 0;border-bottom:1px solid #2A4560}
+  html.b-dent body .cjudge li:last-child{border-bottom:0}
+  html.b-dent body .cjudge b{font-size:30px;margin:6px 0 8px}
+  html.b-dent body .cjudge span{white-space:normal}
+  html.b-dent body .ccars,html.b-dent body .cmsg,html.b-dent body .cstores,html.b-dent body .cfaq{padding:64px 0!important}
+  html.b-dent body .ctop{display:block}html.b-dent body .ctop p{margin-top:14px}
+  html.b-dent body .cgrid{grid-template-columns:1fr;gap:0}
+  html.b-dent body .cbr{flex-direction:row;flex-wrap:wrap;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+  html.b-dent body .cbr button{border:1px solid var(--line);padding:9px 13px;font-size:15px;font-weight:400;letter-spacing:-.02em;min-height:44px;box-sizing:border-box}
+  html.b-dent body .cbr button::after{display:none}
+  html.b-dent body .cbr button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:500}
+  html.b-dent body .cpanel .ba{aspect-ratio:4/3}
+  html.b-dent body .cpanel h3{font-size:20px!important;margin:12px 0 20px!important}
+  html.b-dent body .cside{gap:12px}html.b-dent body .cside p{font-size:14px}
+  html.b-dent body .cmsg .wrap{grid-template-columns:1fr;gap:56px}
+  html.b-dent body .phone{margin:0 6px}
+  html.b-dent body .crow{grid-template-columns:110px 1fr 24px;gap:6px 14px;padding:16px 0}
+  html.b-dent body .cph{grid-row:1/4}
+  html.b-dent body .cnm b{font-size:22px}
+  html.b-dent body .cft{font-size:13px;grid-column:2}
+  html.b-dent body .ctel{grid-column:2;font-size:13px;padding:8px 10px;justify-self:start}
+  html.b-dent body .cgo{grid-row:1/4;grid-column:3;font-size:18px}
+  html.b-dent body .cq{grid-template-columns:1fr}
+  html.b-dent body .cq div{border-right:0;margin:0;padding:18px 0;border-bottom:1px solid var(--line)}
+  html.b-dent body .cq dt{font-size:16px}
+}
+html.b-dent body .cph img,html.b-dent body .bub.ph2 img{height:auto!important;max-height:none!important}
+html.b-dent body .cph{display:block;overflow:hidden}
+html.b-dent body .cpanel .ba.sm .lb{display:none}

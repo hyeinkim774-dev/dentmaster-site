@@ -384,3 +384,24 @@
   }, { rootMargin: '0px 0px -8% 0px' });
   els.forEach(function (e, i) { e.classList.add('rv'); if (e.classList.contains('grow')) e.style.transitionDelay = (i % 3) * 60 + 'ms'; io.observe(e); });
 })();
+
+/* 처음 화면: 차종 고르기 · 부위 타일을 누르면 부위 사례 칸 열기 */
+(function () {
+  var d = document, sec = d.getElementById('cars');
+  if (sec) sec.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-car]');
+    if (!b) return;
+    var v = b.getAttribute('data-car');
+    sec.querySelectorAll('[data-car]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    sec.querySelectorAll('[data-carp]').forEach(function (p) {
+      var on = p.getAttribute('data-carp') === v;
+      p.classList.toggle('on', on);
+      if (on) p.querySelectorAll('img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; });
+    });
+  });
+  d.addEventListener('click', function (e) {
+    var t = e.target.closest('.ptile');
+    var parts = d.getElementById('parts');
+    if (t && parts && parts.hidden) parts.hidden = false;
+  }, true);
+})();

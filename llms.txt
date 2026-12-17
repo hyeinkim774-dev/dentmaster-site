@@ -9,6 +9,7 @@
 
 ## 수리 가이드
 - [수리 전에 알아두기 (전체 목록과 자주 묻는 질문)](https://dentmaster.site/guides)
+- [우박 맞은 차, 덴트 복원](https://dentmaster.site/guides/hail-dent): 우박으로 생긴 작은 눌림을 덴트로 복원할 수 있는 경우와 보험 확인 포인트를 정리했어요.
 - [견적용 사진, 이렇게 찍어요](https://dentmaster.site/guides/photo-guide): 수리 방법을 안내받기 위한 사진을 어떻게 찍으면 좋은지 정리했어요.
 - [긁힘, 어디까지 고칠까요?](https://dentmaster.site/guides/parking-scratch): 차 표면이 긁혔을 때 깊이에 따라 광택, 부분 도색, 판금도색 중 어떤 방법이 맞는지 정리했어요.
 - [테슬라 수리 사례, 부위별로](https://dentmaster.site/guides/tesla-cases): 사이버트럭 · 모델Y · 모델3 수리 사례를 손상 부위와 작업 방법별로 정리했어요.

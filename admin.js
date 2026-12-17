@@ -324,6 +324,7 @@
     return '<details class="card"' + (S.openStore === s.id ? ' open' : '') + ' data-store="' + esc(s.id) + '"><summary><span><b>' + esc(n + ' ' + s.name) + '</b><small>' + esc(s.near || '가까운 곳을 적어 주세요') + '</small></span><span class="chev" aria-hidden="true">›</span></summary>' +
       '<div class="grid2">' + field({ label: '매장 이름', bind: b + 'name', value: s.name, hint: '“' + esc(n) + '” 뒤에 붙어요 (예: 강남점)' }) +
       field({ label: '가까운 곳', bind: b + 'near', value: s.near, ph: '예: 강남 · 역삼 · 선릉 인근' }) + '</div>' +
+      field({ label: '처음 화면 매장 특징 한 줄', bind: b + 'tagline', value: s.tagline, ph: '예: 수입차 · 테슬라가 많아요' }) +
       field({ label: '주소', bind: b + 'address', value: s.address, rows: 2, hint: '줄을 바꾸면 메인 화면 매장 안내에서만 그 자리에서 줄이 바뀌어요' }) +
       '<div class="grid2">' + field({ label: '전화', bind: b + 'tel', value: s.tel, type: 'tel', mode: 'tel' }) +
       field({ label: '휴대폰 (사진 문자 받는 번호)', bind: b + 'mobile', value: s.mobile, type: 'tel', mode: 'tel' }) + '</div>' +
