@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=2">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=3">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -287,7 +287,7 @@
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
       '  <nav><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + 'index.html#guides">수리 가이드</a></nav>\n' +
       '</div>\n' +
-      '<script src="' + P + 'site.js?v=9"></script>\n';
+      '<script src="' + P + 'site.js?v=10"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';

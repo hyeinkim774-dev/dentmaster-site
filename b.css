@@ -226,3 +226,42 @@ html.b-dent body .bhero .ptile img{aspect-ratio:auto!important;height:112px!impo
 html.b-dent body main .near-s .area{display:block;text-align:left!important;margin-left:0!important}
 @media (max-width:760px){html.b-dent body .bhero .ptile img{height:64px!important}}
 html.b-dent body .bhero .ba{max-width:none!important;width:100%!important}
+
+/* ===== 2차 다듬기 (전체 점검 후) ===== */
+/* 파란 글씨 → 회색 */
+html.b-dent body .area,html.b-dent body main .area{color:var(--soft)!important;font-weight:400!important}
+/* 큰 글씨 줄 · 바닥 선: 내용 폭에 맞추기 */
+html.b-dent body .giant .wrap{border-top:0!important}
+html.b-dent body .giant .grow:first-child{border-top:1px solid var(--ink)}
+/* 매장 이름: 가는 큰 글씨로 통일 */
+html.b-dent body main .near-s .scard h3 a,html.b-dent body main .near-s .scard h3 a span{font-size:28px!important;font-weight:400!important;letter-spacing:-.045em;color:var(--ink)!important}
+@media (max-width:760px){html.b-dent body main .near-s .scard h3 a,html.b-dent body main .near-s .scard h3 a span{font-size:24px!important}}
+/* 수리 사례 거르기: 밑줄 글자, 같은 간격 */
+html.b-dent body .frow .filters{gap:0 22px!important}
+html.b-dent body .frow .filters button,html.b-dent body .filters button{border:0!important;border-radius:0!important;background:none!important;color:var(--soft)!important;padding:8px 0!important;border-bottom:1px solid transparent!important;min-width:0!important;flex:0 0 auto!important}
+html.b-dent body .frow .filters button.on,html.b-dent body .filters .on{background:none!important;color:var(--ink)!important;border-bottom-color:var(--ink)!important;font-weight:600!important}
+@media (hover:hover){html.b-dent body .filters button:hover{color:var(--ink)!important}}
+@media (max-width:760px){html.b-dent body .frow+.frow .filters{justify-content:flex-start!important}}
+/* 카드 제목: 덜 굵게 */
+html.b-dent body main .card h3,html.b-dent body main .card h3 .cl{font-weight:500!important;letter-spacing:-.03em}
+html.b-dent body main .post h3{font-weight:500!important}
+/* 다른 매장 · 바로가기: 둥근 모양 걷기 */
+html.b-dent body .others a{border-radius:0!important;background:none!important;padding-left:0!important;padding-right:0!important}
+html.b-dent body .others a *{border-radius:0!important}
+html.b-dent body .others a span:last-child,html.b-dent body .others .go{background:none!important;border:0!important}
+/* 기업 제휴: 첫 칸 들여쓰기 맞추기 · 첫 화면 버튼 */
+html.b-dent body .biz-page .pt,html.b-dent body .biz-page .pt+.pt{padding-left:0!important;padding-right:28px!important}
+html.b-dent body .sub.biz .btn.y,html.b-dent body .sub.biz .btn.pri,html.b-dent body .sub.biz .btn:not(.ghost):not(.line){background:#fff!important;border:1px solid #fff!important;color:var(--ink)!important}
+html.b-dent body .sub.biz .btn.ghost,html.b-dent body .sub.biz .btn.line{background:transparent!important;border:1px solid rgba(255,255,255,.7)!important;color:#fff!important}
+/* 매장 페이지 정보 상자: 안쪽 여백 맞추기 */
+html.b-dent body .store-page .info .box{padding-left:0!important;padding-right:0!important}
+/* 손가락으로 누르기 쉽게 (모바일 최소 높이) */
+@media (max-width:760px){
+  html.b-dent body .bh-act .ln,html.b-dent body .near-s .acts a,html.b-dent body .g-more a,html.b-dent body .art-more a,html.b-dent body .art-list a{display:inline-flex;align-items:center;min-height:44px}
+  html.b-dent body .pair figcaption a{display:inline-flex;align-items:center;min-height:40px}
+}
+/* 스크롤로 나타나기: 섹션 제목과 사진이 한 번 살짝 올라와요 (site.js 가 .rv 를 붙여요) */
+html.b-dent body .rv{opacity:0;transform:translateY(18px);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out)}
+html.b-dent body .rv.in{opacity:1;transform:none}
+/* 사진 위 수리 전/후 글씨 */
+html.b-dent body .card .tag,html.b-dent body .card .ph span{font-size:12px!important;letter-spacing:.02em}

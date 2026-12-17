@@ -371,3 +371,16 @@
     });
   });
 })();
+
+/* 스크롤하면 섹션 제목 · 사진 묶음이 한 번만 살짝 올라와요 (동작 줄이기 설정이면 안 해요) */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sel = 'main > section:not(.bhero) h2, main .pgrid, main .scards, main .posts, main .g-grid, main .grid, main .pts, main .steps, main .giant .grow';
+  var els = [].slice.call(document.querySelectorAll(sel)).filter(function (e) { return e.getBoundingClientRect().top > window.innerHeight; });
+  if (!els.length) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e, i) { e.classList.add('rv'); if (e.classList.contains('grow')) e.style.transitionDelay = (i % 3) * 60 + 'ms'; io.observe(e); });
+})();
