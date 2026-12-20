@@ -9,6 +9,7 @@
 
 ## 수리 가이드
 - [수리 전에 알아두기 (전체 목록과 자주 묻는 질문)](https://dentmaster.site/guides)
+- [범퍼, 고칠까 바꿀까?](https://dentmaster.site/guides/bumper-repair): 범퍼가 긁히거나 깨졌을 때 수리로 되는 경우와 교체가 나은 경우를 정리했어요.
 - [칠 벗겨진 곳, 그냥 두면?](https://dentmaster.site/guides/rust-prevention): 칠이 벗겨진 곳을 방치하면 생기는 문제와 점검 시기를 정리했어요.
 - [우박 맞은 차, 덴트 복원](https://dentmaster.site/guides/hail-dent): 우박으로 생긴 작은 눌림을 덴트로 복원할 수 있는 경우와 보험 확인 포인트를 정리했어요.
 - [견적용 사진, 이렇게 찍어요](https://dentmaster.site/guides/photo-guide): 수리 방법을 안내받기 위한 사진을 어떻게 찍으면 좋은지 정리했어요.
