@@ -257,7 +257,7 @@ html.b-dent body .sub.biz .btn.ghost,html.b-dent body .sub.biz .btn.line{backgro
 html.b-dent body .store-page .info .box{padding-left:0!important;padding-right:0!important}
 /* 손가락으로 누르기 쉽게 (모바일 최소 높이) */
 @media (max-width:760px){
-  html.b-dent body .bh-act .ln,html.b-dent body .near-s .acts a,html.b-dent body .g-more a,html.b-dent body .art-more a,html.b-dent body .art-list a{display:inline-flex;align-items:center;min-height:44px}
+  html.b-dent body .bh-act .ln,html.b-dent body .near-s .acts a,html.b-dent body .g-more a,html.b-dent body .art-more a{display:inline-flex;align-items:center;min-height:44px}
   html.b-dent body .pair figcaption a{display:inline-flex;align-items:center;min-height:40px}
 }
 /* 스크롤로 나타나기: 섹션 제목과 사진이 한 번 살짝 올라와요 (site.js 가 .rv 를 붙여요) */

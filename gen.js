@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=5">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=6">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -624,6 +624,16 @@
     var aboutSec = str(s.about).trim() ? '<section class="store-about"><div class="wrap">\n  <h2 class="h2">' + esc(s.name) + ' 소개</h2>\n  <p>' + esc(flat(s.about)) + '</p>\n</div></section>\n\n' : '';
     var others = X.stores.filter(function (x) { return x.id !== s.id; });
     var blogBtn = b ? '<a class="btn line" href="' + esc(b) + '" target="_blank" rel="noopener">블로그 전체 보기</a>' : '';
+    /* 알아두기 글: 매장마다 고른 글(s.articles)을 카드로 보여 줘요. 아직 공개 전인 글은 저절로 빠져요 */
+    var arts = (s.articles || []).map(function (id) { return (X.data.articles || []).filter(function (a) { return a.id === id; })[0]; }).filter(Boolean);
+    var guideBtn = '<a class="btn line" href="../' + guideHref(X) + '">알아두기 글 전체 보기</a>';
+    var guideSec = arts.length ? '<section class="store-guides"><div class="wrap">\n' +
+      '  <div class="sec-head"><div><h2 class="h2">수리 전에 알아두기</h2></div>' + guideBtn + '</div>\n' +
+      '  <ul class="art-list">' + arts.map(function (a) {
+        return '<li><a href="../guides/' + esc(a.id) + '.html"><i>' + esc(a.tag) + '</i><b>' + esc(a.title) + '</b><span>' + esc(a.lead) + '</span></a></li>';
+      }).join('') + '</ul>\n' +
+      '  <div class="more m-only">' + guideBtn + '</div>\n' +
+      '</div></section>\n\n' : '';
     return DOC_TOP + head(X, { P: '../', title: title, desc: desc, canon: o + '/stores/' + s.id, ld: ld, page: 'stores' }) +
       '</head>\n<body>\n' + top(X, '../', 'stores') +
       '<main id="main" class="store-page">\n\n' +
@@ -660,7 +670,7 @@
       '  <div class="posts">' + postList(X.posts.filter(function (p) { return p.store === s.id && !shown[p.id]; }).slice(0, 8), X, '../', s.id, shown) + '</div>\n' +
       (blogBtn ? '  <div class="more m-only">' + blogBtn + '</div>\n' : '') +
       '</div></section>\n\n' +
-      faqSec +
+      faqSec + guideSec +
       '<section><div class="wrap">\n' +
       '  <h2 class="h2">다른 매장</h2>\n' +
       '  <div class="others' + (others.length <= 2 ? ' two' : '') + '">' + others.map(function (x) {
@@ -880,6 +890,9 @@
       if (aids[a.id]) errs.push('알아두기 글 주소가 겹쳐요: ' + a.id); aids[a.id] = 1;
       if (!a.title || !a.desc) errs.push('제목이나 설명이 빠진 알아두기 글: ' + a.id);
       if (a.publishAt && !/^\d{4}-\d{2}-\d{2}$/.test(a.publishAt)) errs.push('공개 예정일 형식(2026-12-20)을 확인해 주세요: ' + a.id);
+    });
+    (data.stores || []).forEach(function (s) {
+      (s.articles || []).forEach(function (id) { if (!aids[id]) warn.push(s.name + ' 페이지에 넣을 알아두기 글을 찾을 수 없어요: ' + id); });
     });
     var f = (data.home.featured || []).filter(function (id) { return cids[id]; }).length;
     if (f === 0) warn.push('메인 화면 대표 사례가 하나도 없어요');
