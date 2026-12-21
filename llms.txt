@@ -9,6 +9,7 @@
 
 ## 수리 가이드
 - [수리 전에 알아두기 (전체 목록과 자주 묻는 질문)](https://dentmaster.site/guides)
+- [새 차 흠집, 인수 전 확인](https://dentmaster.site/guides/new-car-check): 신차를 인수하기 전에 외관을 확인하는 순서와 흠집을 발견했을 때 할 일을 정리했어요.
 - [손잡이 주변 손톱 자국](https://dentmaster.site/guides/door-handle-scratch): 문 손잡이 주변에 생기는 손톱 자국이 왜 생기는지, 어떤 방법으로 고치는지 정리했어요.
 - [범퍼, 고칠까 바꿀까?](https://dentmaster.site/guides/bumper-repair): 범퍼가 긁히거나 깨졌을 때 수리로 되는 경우와 교체가 나은 경우를 정리했어요.
 - [칠 벗겨진 곳, 그냥 두면?](https://dentmaster.site/guides/rust-prevention): 칠이 벗겨진 곳을 방치하면 생기는 문제와 점검 시기를 정리했어요.
