@@ -444,3 +444,5 @@ html.b-dent body .g-qa dd{margin:0;line-height:1.75;color:var(--mute)}
   html.b-dent body .ga-grid .ld{margin-bottom:14px}
   html.b-dent body .g-qa{grid-template-columns:1fr}
 }
+/* '덴트마스터가 먼저 보는 것' 띠: 걸리는 시간 · 핵심 말은 노란색으로 */
+html.b-dent body .cjudge span strong{color:var(--gold);font-weight:700}

@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=8">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=9">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -395,10 +395,11 @@
   /* ---------- 처음 화면 (시안 C) ---------- */
   /* 덴트마스터가 먼저 보는 것: 칠 상태로 방법을 정해요 */
   function judgeSec() {
-    var J = [['칠이 멀쩡하면', '덴트', '원래 도장 그대로 · 보통 당일'], ['칠이 갈라졌으면', '도색', '펴고 칠해요 · 1~2일'], ['찢어지거나 접혔으면', '교체 상담', '꼭 필요한지 먼저 말씀드려요']];
+    /* 아래 줄에서 *별표* 사이 글자는 노란색으로 눈에 띄게 */
+    var J = [['칠이 멀쩡하면', '덴트', '원래 도장 그대로 · *보통 당일*'], ['칠이 갈라졌으면', '도색', '펴고 칠해요 · *1~2일*'], ['찢어지거나 접혔으면', '교체 상담', '*꼭 필요한지* 먼저 말씀드려요']];
     return '<section class="cjudge" aria-label="수리 방법 고르는 기준"><div class="wrap">\n' +
       '  <p class="ey">덴트마스터가 먼저 보는 것</p>\n' +
-      '  <ol>' + J.map(function (j) { return '<li><em>' + j[0] + '</em><b>' + j[1] + '</b><span>' + j[2] + '</span></li>'; }).join('') + '</ol>\n' +
+      '  <ol>' + J.map(function (j) { return '<li><em>' + esc(j[0]) + '</em><b>' + esc(j[1]) + '</b><span>' + esc(j[2]).replace(/\*([^*]+)\*/g, '<strong>$1</strong>') + '</span></li>'; }).join('') + '</ol>\n' +
       '</div></section>\n\n';
   }
   /* 수리 전후 사진이 있는 사례(직접 넣은 사례 + 블로그 자동 사례)를 최신 순으로 */
