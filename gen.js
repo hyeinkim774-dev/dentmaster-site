@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=9">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=10">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -370,7 +370,7 @@
   }
 
   function nums(s) {
-    return '<div class="nums"><a class="num" href="tel:' + digits(s.tel) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><span class="sr">매장</span><b>' + esc(s.tel) + '</b></a><a class="num" href="tel:' + digits(s.mobile) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span class="sr">휴대폰</span><b>' + esc(s.mobile) + '</b></a></div>';
+    return '<div class="nums"><a class="num tel" href="tel:' + digits(s.tel) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8"/><path d="M10 20v-5h4v5"/></svg><span class="sr">매장</span><b>' + esc(s.tel) + '</b></a><a class="num mob" href="tel:' + digits(s.mobile) + '">' + '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span class="sr">휴대폰</span><b>' + esc(s.mobile) + '</b></a></div>';
   }
 
   function nearSec(X) {
@@ -809,7 +809,6 @@
 
   /* 알아두기 목록: 주제 버튼(site.json guideGroups · 글마다 group, site.js 가 걸러요) + 세 칸 목록 */
   function daysBefore(ymd, n) { var t = Date.parse(ymd + 'T00:00:00Z'); return isNaN(t) ? '' : new Date(t - n * 864e5).toISOString().slice(0, 10); }
-  var G_ARR = '<svg class="g-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function pageGuidesIndex(X) {
     var site = X.site, o = site.origin, n = site.name, arts = X.data.articles || [], faq = X.data.faq || [];
     var newFrom = daysBefore(todayKST(), 2);  /* 오늘 포함 최근 3일 안에 올라온 글은 '새 글' */
@@ -832,7 +831,7 @@
       '<ul class="ga-grid">' + arts.map(function (a) {
         var fresh = newFrom && (a.publishAt || a.date || '') >= newFrom;
         return '<li' + (a.group ? ' data-g="' + esc(a.group) + '"' : '') + '><a href="' + esc(a.id) + '.html"><span class="tg">' + esc(a.tag) + (fresh ? '<i class="g-new">새 글</i>' : '') + '</span>' +
-          '<b>' + esc(a.title) + '</b><span class="ld">' + esc(a.lead) + '</span><span class="go">읽어 보기' + G_ARR + '</span></a></li>';
+          '<b>' + esc(a.title) + '</b><span class="ld">' + esc(a.lead) + '</span></a></li>';
       }).join('') + '</ul>\n' +
       '</div></section>\n' +
       (faq.length ? '<section class="g-faq"><div class="wrap">\n<h2 class="h2">자주 묻는 질문</h2>\n<dl class="g-qa">' +
