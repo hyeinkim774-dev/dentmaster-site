@@ -8,15 +8,15 @@
 html.b-dent body{
   --paper:#FAFAF7;--ink:#111113;--navy:#102A43;--mute:#5A5A5F;--soft:#8A8A8F;--line:#DCDAD3;--gold:#F5C400;--hover:#2B4A6B;
   --r:0px;--ease-out:cubic-bezier(.23,1,.32,1);
-  --t1:76px;--t2:52px;--t3:20px;--tb:16px;--tn:15px;--ts:14px;
+  --t1:76px;--t2:46px;--t3:20px;--tb:16px;--tn:15px;--ts:14px;
   background:var(--paper)!important;color:var(--ink)}
-@media (max-width:760px){html.b-dent body{--t1:42px;--t2:32px;--t3:18px;--tb:15px;--tn:15px;--ts:13px}}
+@media (max-width:760px){html.b-dent body{--t1:42px;--t2:28px;--t3:18px;--tb:15px;--tn:15px;--ts:13px}}
 html.b-dent body ::selection{background:var(--gold);color:var(--ink)}
 
-/* ---------- 글씨: 크고 가늘게, 강조만 굵게 ---------- */
+/* ---------- 글씨: 페이지 맨 위 큰 제목은 크고 가늘게, 섹션 제목 · 강조는 굵게 ---------- */
 html.b-dent body main h1,html.b-dent body main h1 em{font-weight:300!important;letter-spacing:-.06em;line-height:1.1!important}
 html.b-dent body main h1 em{font-style:normal;font-weight:600!important;color:inherit}
-html.b-dent body main h2,html.b-dent body .consult h2{font-weight:300!important;letter-spacing:-.055em;line-height:1.12;color:var(--ink)}
+html.b-dent body main h2,html.b-dent body .consult h2{font-weight:700!important;letter-spacing:-.045em!important;line-height:1.22!important;color:var(--ink)}
 html.b-dent body main h3{font-weight:500!important;letter-spacing:-.03em}
 html.b-dent body main p,html.b-dent body main dd{color:var(--mute)}
 html.b-dent body main .eyebrow{display:none!important}
@@ -394,15 +394,12 @@ html.b-dent body .cph img,html.b-dent body .bub.ph2 img{height:auto!important;ma
 html.b-dent body .cph{display:block;overflow:hidden}
 html.b-dent body .cpanel .ba.sm .lb{display:none}
 
-/* ---------- 메인 섹션 제목: 굵고 눈에 띄게 (맨 위 큰 문구는 그대로) ---------- */
-html.b-dent body .bpick h2,html.b-dent body .ctop h2,html.b-dent body .parts h2,html.b-dent body .cml h2,html.b-dent body .cstores h2,html.b-dent body .home-blog h2,html.b-dent body .cfaq h2,html.b-dent body .g-faq h2{font-weight:700!important;letter-spacing:-.045em!important;line-height:1.22!important}
-html.b-dent body .ctop h2,html.b-dent body .parts h2,html.b-dent body .cml h2,html.b-dent body .cstores h2,html.b-dent body .home-blog h2,html.b-dent body .cfaq h2,html.b-dent body .g-faq h2{font-size:46px!important}
-html.b-dent body .bpick h2{font-size:34px!important}
+/* ---------- 섹션 제목 굵게에 맞춘 메인 두 곳: '어디가 다쳤나요?' 줄 · '덴트마스터가 먼저 보는 것' 띠 제목 ---------- */
+html.b-dent body .bpick h2{font-size:34px!important;font-weight:700!important}
 html.b-dent body .bpick h2 small{font-weight:500!important}
 html.b-dent body main section.cjudge p.ey{font-size:28px!important;font-weight:700!important;color:#fff!important;letter-spacing:-.045em;margin:0 0 30px!important}
 html.b-dent body main section.cjudge p.ey::before{width:10px;height:10px;vertical-align:5px;margin-right:14px}
 @media (max-width:760px){
-  html.b-dent body .ctop h2,html.b-dent body .parts h2,html.b-dent body .cml h2,html.b-dent body .cstores h2,html.b-dent body .home-blog h2,html.b-dent body .cfaq h2,html.b-dent body .g-faq h2{font-size:28px!important}
   html.b-dent body .bpick h2{font-size:24px!important}
   html.b-dent body main section.cjudge p.ey{font-size:21px!important;margin-bottom:22px!important}
   html.b-dent body main section.cjudge p.ey::before{width:8px;height:8px;vertical-align:3px;margin-right:10px}
