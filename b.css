@@ -393,3 +393,57 @@ html.b-dent body .cfaq .call{display:inline-block;margin-top:26px;font-size:15px
 html.b-dent body .cph img,html.b-dent body .bub.ph2 img{height:auto!important;max-height:none!important}
 html.b-dent body .cph{display:block;overflow:hidden}
 html.b-dent body .cpanel .ba.sm .lb{display:none}
+
+/* ---------- 메인 섹션 제목: 굵고 눈에 띄게 (맨 위 큰 문구는 그대로) ---------- */
+html.b-dent body .bpick h2,html.b-dent body .ctop h2,html.b-dent body .parts h2,html.b-dent body .cml h2,html.b-dent body .cstores h2,html.b-dent body .home-blog h2,html.b-dent body .cfaq h2,html.b-dent body .g-faq h2{font-weight:700!important;letter-spacing:-.045em!important;line-height:1.22!important}
+html.b-dent body .ctop h2,html.b-dent body .parts h2,html.b-dent body .cml h2,html.b-dent body .cstores h2,html.b-dent body .home-blog h2,html.b-dent body .cfaq h2,html.b-dent body .g-faq h2{font-size:46px!important}
+html.b-dent body .bpick h2{font-size:34px!important}
+html.b-dent body .bpick h2 small{font-weight:500!important}
+html.b-dent body main section.cjudge p.ey{font-size:28px!important;font-weight:700!important;color:#fff!important;letter-spacing:-.045em;margin:0 0 30px!important}
+html.b-dent body main section.cjudge p.ey::before{width:10px;height:10px;vertical-align:5px;margin-right:14px}
+@media (max-width:760px){
+  html.b-dent body .ctop h2,html.b-dent body .parts h2,html.b-dent body .cml h2,html.b-dent body .cstores h2,html.b-dent body .home-blog h2,html.b-dent body .cfaq h2,html.b-dent body .g-faq h2{font-size:28px!important}
+  html.b-dent body .bpick h2{font-size:24px!important}
+  html.b-dent body main section.cjudge p.ey{font-size:21px!important;margin-bottom:22px!important}
+  html.b-dent body main section.cjudge p.ey::before{width:8px;height:8px;vertical-align:3px;margin-right:10px}
+}
+
+/* ---------- 수리 가이드(알아두기) 목록: 주제 버튼 + 세 칸 목록 (site.js 가 주제로 걸러요) ---------- */
+html.b-dent body .g-sec{padding-top:56px}
+html.b-dent body .g-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 40px}
+html.b-dent body .g-chips button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;letter-spacing:-.02em;cursor:pointer;transition:background-color 200ms ease,border-color 200ms ease,color 200ms ease}
+html.b-dent body .g-chips button b{font-size:13px;font-weight:600;color:var(--soft)}
+html.b-dent body .g-chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+html.b-dent body .g-chips button.on b{color:#C9D3DE}
+html.b-dent body .g-chips button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){html.b-dent body .g-chips button:not(.on):hover{border-color:var(--ink)}}
+html.b-dent body .g-new{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink);font-style:normal;letter-spacing:0}
+html.b-dent body .g-new::before{content:"";width:7px;height:7px;background:var(--gold)}
+html.b-dent body .ga-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;border-top:1px solid var(--ink)}
+html.b-dent body .ga-grid li{border-bottom:1px solid var(--line);margin:0}
+html.b-dent body .ga-grid li[hidden]{display:none}
+html.b-dent body .ga-grid a{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:28px 0 26px;color:var(--ink);text-decoration:none}
+html.b-dent body .ga-grid .tg{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px}
+html.b-dent body .ga-grid b{font-size:22px;font-weight:700;line-height:1.4;letter-spacing:-.035em;margin-bottom:8px}
+html.b-dent body .ga-grid .ld{font-size:15px;line-height:1.7;color:var(--mute);margin-bottom:22px}
+html.b-dent body .ga-grid .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink)}
+html.b-dent body .ga-grid .g-arr{width:16px;height:16px;flex:none;transition:transform 200ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  html.b-dent body .ga-grid a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+  html.b-dent body .ga-grid a:hover .g-arr{transform:translateX(4px)}
+}
+html.b-dent body .g-faq{padding-top:24px}
+html.b-dent body .g-qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:1px solid var(--ink);margin:0}
+html.b-dent body .g-qa div{padding:24px 0 26px;border-bottom:1px solid var(--line)}
+html.b-dent body .g-qa dt{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.03em;margin:0 0 8px}
+html.b-dent body .g-qa dd{margin:0;line-height:1.75;color:var(--mute)}
+@media (max-width:760px){
+  html.b-dent body .g-sec{padding-top:32px}
+  html.b-dent body .g-chips{gap:6px;margin-bottom:28px}
+  html.b-dent body .g-chips button{min-height:40px;padding:0 13px;font-size:14px}
+  html.b-dent body .ga-grid{grid-template-columns:1fr}
+  html.b-dent body .ga-grid a{padding:22px 0}
+  html.b-dent body .ga-grid b{font-size:19px}
+  html.b-dent body .ga-grid .ld{margin-bottom:14px}
+  html.b-dent body .g-qa{grid-template-columns:1fr}
+}

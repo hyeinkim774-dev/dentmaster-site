@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=6">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=7">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -288,7 +288,7 @@
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
       '  <nav><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + guideHref(X) + '">수리 가이드</a></nav>\n' +
       '</div>\n' +
-      '<script src="' + P + 'site.js?v=11"></script>\n';
+      '<script src="' + P + 'site.js?v=12"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -806,8 +806,15 @@
       '</body>\n</html>\n';
   }
 
+  /* 알아두기 목록: 주제 버튼(site.json guideGroups · 글마다 group, site.js 가 걸러요) + 세 칸 목록 */
+  function daysBefore(ymd, n) { var t = Date.parse(ymd + 'T00:00:00Z'); return isNaN(t) ? '' : new Date(t - n * 864e5).toISOString().slice(0, 10); }
+  var G_ARR = '<svg class="g-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function pageGuidesIndex(X) {
     var site = X.site, o = site.origin, n = site.name, arts = X.data.articles || [], faq = X.data.faq || [];
+    var newFrom = daysBefore(todayKST(), 2);  /* 오늘 포함 최근 3일 안에 올라온 글은 '새 글' */
+    var groups = (X.data.guideGroups || []).map(function (g) {
+      return { id: str(g.id), name: str(g.name), n: arts.filter(function (a) { return a.group === g.id; }).length };
+    }).filter(function (g) { return g.id && g.name && g.n; });
     var ld = [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: '수리 전에 알아두기', url: o + '/guides', inLanguage: 'ko',
       isPartOf: { '@id': o + '/#org' },
       hasPart: arts.map(function (a) { return { '@type': 'Article', headline: a.title, url: o + '/guides/' + a.id }; }) }];
@@ -818,12 +825,17 @@
       '</head>\n<body>\n' + top(X, '../', 'guides') +
       '<main id="main" class="guide-page">\n\n' +
       '<div class="sub"><div class="wrap">\n  <div class="eyebrow">수리 가이드</div><h1>수리 전에 알아두기</h1>\n  <p>맡기기 전에 궁금한 내용을 쉽게 정리했어요.</p>\n</div></div>\n\n' +
-      '<section><div class="wrap"><div class="art">\n' +
-      '<ul class="art-list">' + arts.map(function (a) {
-        return '<li><a href="' + esc(a.id) + '.html"><i>' + esc(a.tag) + '</i><b>' + esc(a.title) + '</b><span>' + esc(a.lead) + '</span></a></li>';
+      '<section class="g-sec"><div class="wrap">\n' +
+      (groups.length ? '<div class="g-chips" role="group" aria-label="주제로 골라 보기"><button type="button" class="on" aria-pressed="true" data-g="">전체 <b>' + arts.length + '</b></button>' +
+        groups.map(function (g) { return '<button type="button" aria-pressed="false" data-g="' + esc(g.id) + '">' + esc(g.name) + ' <b>' + g.n + '</b></button>'; }).join('') + '</div>\n' : '') +
+      '<ul class="ga-grid">' + arts.map(function (a) {
+        var fresh = newFrom && (a.publishAt || a.date || '') >= newFrom;
+        return '<li' + (a.group ? ' data-g="' + esc(a.group) + '"' : '') + '><a href="' + esc(a.id) + '.html"><span class="tg">' + esc(a.tag) + (fresh ? '<i class="g-new">새 글</i>' : '') + '</span>' +
+          '<b>' + esc(a.title) + '</b><span class="ld">' + esc(a.lead) + '</span><span class="go">읽어 보기' + G_ARR + '</span></a></li>';
       }).join('') + '</ul>\n' +
-      (faq.length ? '<h2>자주 묻는 질문</h2>\n' + faq.map(function (f) { return '<h3>' + esc(f.q) + '</h3>\n<p>' + esc(f.a) + '</p>\n'; }).join('') : '') +
-      '</div></div></section>\n' +
+      '</div></section>\n' +
+      (faq.length ? '<section class="g-faq"><div class="wrap">\n<h2 class="h2">자주 묻는 질문</h2>\n<dl class="g-qa">' +
+        faq.map(function (f) { return '<div><dt>' + esc(f.q) + '</dt><dd>' + esc(f.a) + '</dd></div>'; }).join('') + '</dl>\n</div></section>\n' : '') +
       consult(X, CONSULT_SHEET) +
       '</main>\n' +
       bottom(X, '../', mbarSheet()) +
@@ -894,6 +906,9 @@
     (data.stores || []).forEach(function (s) {
       (s.articles || []).forEach(function (id) { if (!aids[id]) warn.push(s.name + ' 페이지에 넣을 알아두기 글을 찾을 수 없어요: ' + id); });
     });
+    var gids = {};
+    (data.guideGroups || []).forEach(function (g) { if (g && g.id) gids[g.id] = 1; });
+    (data.articles || []).forEach(function (a) { if (a.group && !gids[a.group]) warn.push('알아두기 글의 주제(' + a.group + ')를 찾을 수 없어요: ' + a.id); });
     var f = (data.home.featured || []).filter(function (id) { return cids[id]; }).length;
     if (f === 0) warn.push('메인 화면 대표 사례가 하나도 없어요');
     if (!cids[data.home.heroCase]) warn.push('메인 첫 화면 사진으로 고른 사례가 없어서, 대표 사례 첫 번째를 보여 줘요');

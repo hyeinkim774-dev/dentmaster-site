@@ -405,3 +405,16 @@
     if (t && parts && parts.hidden) parts.hidden = false;
   }, true);
 })();
+
+/* 수리 가이드(알아두기) 목록: 주제 버튼을 누르면 그 주제 글만 보여요 */
+(function () {
+  var d = document, box = d.querySelector('.g-chips'), grid = d.querySelector('.ga-grid');
+  if (!box || !grid) return;
+  box.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-g]');
+    if (!btn) return;
+    var g = btn.getAttribute('data-g');
+    box.querySelectorAll('button[data-g]').forEach(function (x) { var on = x === btn; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    grid.querySelectorAll('li').forEach(function (li) { li.hidden = !!g && li.getAttribute('data-g') !== g; });
+  });
+})();
