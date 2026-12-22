@@ -469,3 +469,33 @@ html.b-dent body .cjudge span strong{color:var(--gold);font-weight:700}
   /* 차종 · 매장 고르기 글자 */
   html.b-dent body .cbr button:not(.on):hover,html.b-dent body .filters button:not(.on):hover{color:var(--navy)!important}
 }
+
+/* ---------- 알아두기 글 페이지: 본문은 제목 줄에 맞추고, 옆 칸에 '이 글에서' · 사진 상담 (PC), 함께 보면 좋은 글은 카드로 ---------- */
+html.b-dent body .art-sec{padding-top:56px}
+html.b-dent body .art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:80px;align-items:start}
+html.b-dent body .art-wrap .art{max-width:none;margin:0;padding:0;min-width:0}
+html.b-dent body main>section.art-sec .art-wrap .art>h2{font-size:28px!important;line-height:1.35!important;margin:56px 0 16px!important;scroll-margin-top:100px}
+html.b-dent body main>section.art-sec .art-wrap .art>h2:first-child{margin-top:0!important}
+html.b-dent body .art-wrap .art p.note{border-radius:0}
+html.b-dent body .art-side{position:sticky;top:100px;display:flex;flex-direction:column;gap:24px}
+html.b-dent body .as-box{border-top:1px solid var(--ink);padding-top:18px}
+html.b-dent body .as-box>b{display:block;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin-bottom:10px}
+html.b-dent body .as-toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+html.b-dent body .as-toc li{counter-increment:t;margin:0}
+html.b-dent body .as-toc a{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--mute);text-decoration:none;transition:color 200ms ease}
+html.b-dent body .as-toc a::before{content:counter(t,decimal-leading-zero);flex:none;font-size:12px;font-weight:700;color:var(--navy);padding-top:2px}
+html.b-dent body .as-cta{background:#EEF2F6;border-top:0;padding:24px}
+html.b-dent body .as-cta>b{font-size:19px;letter-spacing:-.035em}
+html.b-dent body .as-cta p{margin:0 0 18px;line-height:1.7}
+html.b-dent body .as-cta .btn{width:100%;justify-content:center}
+html.b-dent body .art-more-s{padding-top:24px}
+@media (hover:hover) and (pointer:fine){html.b-dent body .as-toc a:hover{color:var(--navy)}}
+@media (max-width:1024px){
+  html.b-dent body .art-wrap{grid-template-columns:minmax(0,1fr)}
+  html.b-dent body .art-side{display:none}
+}
+@media (max-width:760px){
+  html.b-dent body .art-sec{padding-top:32px}
+  html.b-dent body main>section.art-sec .art-wrap .art>h2{font-size:22px!important;margin:40px 0 12px!important}
+}
+html.b-dent body .art ol li::before{background:var(--navy)}

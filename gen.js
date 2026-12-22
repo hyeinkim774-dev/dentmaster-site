@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=10">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=11">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -767,8 +767,8 @@
     if (it && typeof it === 'object') return '<li><b>' + esc(it.t) + '</b> ' + esc(it.x) + '</li>';
     return '<li>' + esc(it) + '</li>';
   }
-  function artSection(sec) {
-    var h = '<h2>' + esc(sec.h) + '</h2>\n';
+  function artSection(sec, i) {
+    var h = '<h2 id="s' + (i + 1) + '">' + esc(sec.h) + '</h2>\n';
     (sec.p || []).forEach(function (t) { h += '<p>' + esc(t) + '</p>\n'; });
     if (sec.table) {
       h += '<div class="tbl"><table><thead><tr>' + (sec.table.head || []).map(function (c) { return '<th scope="col">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
@@ -788,9 +788,16 @@
       author: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o },
       publisher: { '@type': 'Organization', '@id': o + '/#org', name: n, url: o } };
     var live = (X.data.articles || []).filter(function (x) { return x.id !== a.id; }), more = [];
-    (a.related || []).forEach(function (id) { live.forEach(function (x) { if (x.id === id && more.length < 4) more.push(x); }); });
-    live.forEach(function (x) { if (more.length < 4 && more.indexOf(x) < 0) more.push(x); });
-    more.push({ id: 'index', title: '알아두기 글 전체 보기' });
+    (a.related || []).forEach(function (id) { live.forEach(function (x) { if (x.id === id && more.length < 3) more.push(x); }); });
+    live.forEach(function (x) { if (more.length < 3 && more.indexOf(x) < 0) more.push(x); });
+    /* 옆 칸: 이 글의 순서(소제목으로 바로 가기) + 사진 상담 — PC에서만 보이고, 읽는 동안 따라와요 */
+    var secs = a.sections || [];
+    var toc = secs.length > 1 ? '<nav class="as-box as-toc" aria-label="이 글에서"><b>이 글에서</b><ol>' +
+      secs.map(function (sec, i) { return '<li><a href="#s' + (i + 1) + '">' + esc(sec.h) + '</a></li>'; }).join('') + '</ol></nav>' : '';
+    var side = '<aside class="art-side">' + toc +
+      '<div class="as-box as-cta"><b>사진 두 장이면 돼요</b><p>다친 곳 가까이 한 장, 차 전체 한 장을 보내 주시면 수리 방법부터 알려 드려요.</p>' +
+      '<button class="btn" type="button" data-open="sheet" data-mode="photo">' + IC.sms + '문자 문의</button></div></aside>';
+    var allBtn = '<a class="btn line" href="index.html">알아두기 글 전체 보기</a>';
     return DOC_TOP + head(X, { P: '../', title: title, ogTitle: a.title, desc: a.desc, canon: canon, ld: ld, page: 'guides' }) +
       '</head>\n<body>\n' + top(X, '../', 'guides') +
       '<main id="main" class="guide-page">\n\n' +
@@ -798,9 +805,12 @@
       '  <div class="eyebrow">' + esc(a.tag) + '</div><h1>' + esc(a.title) + '</h1>\n' +
       '  <p>' + lines(a.lead) + '</p>\n' +
       '</div></div>\n\n' +
-      '<section><div class="wrap"><article class="art">\n' + (a.sections || []).map(artSection).join('') +
-      (more.length ? '<h2>함께 보면 좋은 글</h2>\n<ul class="art-more">' + more.map(function (x) { return '<li><a href="' + esc(x.id) + '.html">' + esc(x.title) + '</a></li>'; }).join('') + '</ul>\n' : '') +
-      '</article></div></section>\n' +
+      '<section class="art-sec"><div class="wrap art-wrap"><article class="art">\n' + secs.map(artSection).join('') + '</article>' + side + '</div></section>\n' +
+      (more.length ? '<section class="art-more-s"><div class="wrap">\n' +
+        '  <div class="sec-head"><div><h2 class="h2">함께 보면 좋은 글</h2></div>' + allBtn + '</div>\n' +
+        '  <ul class="ga-grid">' + more.map(function (x) { return '<li><a href="' + esc(x.id) + '.html"><span class="tg">' + esc(x.tag) + '</span><b>' + esc(x.title) + '</b><span class="ld">' + esc(x.lead) + '</span></a></li>'; }).join('') + '</ul>\n' +
+        '  <div class="more m-only">' + allBtn + '</div>\n' +
+        '</div></section>\n' : '') +
       consult(X, CONSULT_SHEET) +
       '</main>\n' +
       bottom(X, '../', mbarSheet()) +
