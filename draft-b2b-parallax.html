@@ -47,22 +47,28 @@ html.b-dent body .pxh .lead-m{display:none!important}
 html.b-dent body .pxh .cta{display:flex;gap:10px}
 html.b-dent body .pxh .cta .btn.y,html.b-dent body .pxh .cta button.btn.y{background:#fff!important;color:var(--navy,#102A43)!important;border-color:#fff!important}
 html.b-dent body .pxh .btn.ghost{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.6)!important}
-.pxh-strip{position:absolute;left:0;right:0;bottom:calc(50vh - 1px);display:grid;grid-template-columns:repeat(3,1fr);max-width:1160px;margin:0 auto;padding:0 24px;transform:translateY(60px);opacity:0;transition:none}
-.pxh-strip div{border-top:1px solid rgba(255,255,255,.35);padding:18px 24px 0 0}
-.pxh-strip b{display:block;font-size:20px;font-weight:500;letter-spacing:-.03em}
-.pxh-strip span{display:block;margin-top:6px;font-size:14px;color:rgba(255,255,255,.7)}
-.pxh-hint{position:absolute;left:50%;top:calc(100vh - 56px);transform:translateX(-50%);margin:0;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.6);animation:pxhUp .8s ease 2s both}
+.pxh-strip{position:absolute;left:0;right:0;bottom:calc(50vh - 1px);display:grid;grid-template-columns:repeat(3,1fr);max-width:1160px;margin:0 auto;padding:0 24px;transform:translateY(60px);opacity:0;}
+.pxh-strip{background:rgba(16,42,67,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:26px 32px 28px!important;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.pxh-strip div{border-left:1px solid rgba(255,255,255,.22);padding:0 24px}
+.pxh-strip div:first-child{border-left:0;padding-left:0}
+.pxh-strip b{display:block;font-size:20px;font-weight:600;color:#fff;letter-spacing:-.03em}
+.pxh-strip span{display:block;margin-top:6px;font-size:15px;color:rgba(255,255,255,.85)}
+.pxh-low{background:linear-gradient(0deg,rgba(16,42,67,.95) 0%,rgba(16,42,67,.6) 35%,transparent 65%);opacity:var(--low,0)}
+.pxh-hint{position:absolute;left:50%;top:calc(100vh - 56px);transform:translateX(-50%);margin:0;font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.6);animation:pxhIn .8s ease 2s both}
+@keyframes pxhIn{from{opacity:0}}
 .pxh-hint::after{content:"";display:block;width:1px;height:26px;margin:8px auto 0;background:linear-gradient(#fff,transparent);animation:pxhDrop 1.6s ease-in-out infinite}
 @keyframes pxhDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:760px){
   html.b-dent body .pxh .lead-pc{display:none!important}html.b-dent body .pxh .lead-m{display:block!important}
-  html.b-dent body .pxh{height:135vh;min-height:0}
+  html.b-dent body .pxh{height:160vh;min-height:0}
   .pxh-stage,.pxh-copy{min-height:560px}
   .pxh-copy{align-items:flex-end;padding-bottom:16vh}
   .pxh-shade{background:linear-gradient(0deg,rgba(16,42,67,.95) 10%,rgba(16,42,67,.5) 55%,rgba(16,42,67,.15))}
   .pxh-word{font-size:30vw;padding:0 4vw 72vh;align-items:flex-start}
   .pxh-strip{grid-template-columns:1fr;bottom:auto;top:calc(100vh + 2vh);gap:0}
-  .pxh-strip div{padding:14px 0}
+  .pxh-strip{padding:8px 22px!important;margin:0 16px}
+  .pxh-strip div{padding:14px 0;border-left:0;border-top:1px solid rgba(255,255,255,.18)}
+  .pxh-strip div:first-child{border-top:0}
   .pxh-hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pxh-photo{clip-path:none;animation:none}.pxh-sweep{display:none}.pxh-copy *{animation:none!important;opacity:1!important;transform:none!important}}
@@ -87,6 +93,7 @@ html.b-dent body .pxh .btn.ghost{background:transparent!important;color:#fff!imp
     <picture class="pxh-l pxh-photo" data-depth=".18" data-zoom=".12"><source media="(max-width:760px)" srcset="img/b2b-m.jpg"><img src="img/b2b.jpg" alt="여러 대의 수입차가 전시된 매장" width="1269" height="713" fetchpriority="high"></picture>
     <div class="pxh-l pxh-sweep" aria-hidden="true"></div>
     <div class="pxh-l pxh-shade" aria-hidden="true"></div>
+    <div class="pxh-l pxh-low" aria-hidden="true"></div>
     <div class="pxh-l pxh-word" data-depth="-.10" aria-hidden="true">BUSINESS</div>
   </div>
   <div class="pxh-copy" data-depth="-.32" data-fade="1">
@@ -141,25 +148,36 @@ html.b-dent body .pxh .btn.ghost{background:transparent!important;color:#fff!imp
 </div>
 <script src="site.js?v=12"></script>
 <script>
-/* 시안: 스크롤에 따라 층마다 다른 속도로 움직여요 (data-depth). 모션 줄이기 설정이면 멈춰요. */
+/* 시안: 스크롤을 부드럽게 따라가며(관성) 층마다 다른 속도로 움직여요 (data-depth). 동작 줄이기 설정이면 멈춰요. */
 (function(){
   var root=document.querySelector('[data-pxh]'); if(!root) return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var layers=[].slice.call(root.querySelectorAll('[data-depth]')), strip=root.querySelector('[data-strip]'), stage=root.querySelector('.pxh-stage'), raf=0;
-  function frame(){
-    raf=0;
-    var r=root.getBoundingClientRect(), H=innerHeight, run=Math.max(1,root.offsetHeight-H), p=Math.min(1,Math.max(0,-r.top/run));
+  var layers=[].slice.call(root.querySelectorAll('[data-depth]')), strip=root.querySelector('[data-strip]'), stage=root.querySelector('.pxh-stage');
+  var cur=0, raf=0, hint=root.querySelector('.pxh-hint');
+  function target(){ var r=root.getBoundingClientRect(), run=Math.max(1,root.offsetHeight-innerHeight); return Math.min(1,Math.max(0,-r.top/run)); }
+  function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+  function paint(p){
+    var H=innerHeight;
     layers.forEach(function(el){
       var d=parseFloat(el.dataset.depth)||0, z=parseFloat(el.dataset.zoom)||0, y=-p*H*d;
-      var t='translate3d(0,'+y.toFixed(1)+'px,0)'+(z?' scale('+(1+z*p).toFixed(4)+')':'');
-      if(el.tagName==='PICTURE'){ el.firstElementChild.style.transform; el.querySelector('img').style.transform=t; } else el.style.transform=t;
-      if(el.dataset.fade) el.style.opacity=(1-Math.min(1,p*1.7)).toFixed(3);
+      var t='translate3d(0,'+y.toFixed(2)+'px,0)'+(z?' scale('+(1+z*p).toFixed(4)+')':'');
+      (el.tagName==='PICTURE'?el.querySelector('img'):el).style.transform=t;
+      if(el.dataset.fade) el.style.opacity=(1-ease(Math.min(1,p*1.6))).toFixed(3);
     });
-    stage.style.setProperty('--shade',(0.9+p*0.1).toFixed(3));
-    if(strip){ var q=Math.min(1,Math.max(0,(p-.35)/.4)); strip.style.opacity=q.toFixed(3); strip.style.transform='translateY('+((1-q)*60).toFixed(1)+'px)'; }
+    var q=ease(Math.min(1,Math.max(0,(p-.3)/.45)));
+    stage.style.setProperty('--low',q.toFixed(3));
+    if(hint) hint.style.opacity=Math.max(0,1-p*4).toFixed(3);
+    if(strip){ strip.style.opacity=q.toFixed(3); strip.style.transform='translate3d(0,'+((1-q)*40).toFixed(2)+'px,0)'; }
   }
-  function req(){ if(!raf) raf=requestAnimationFrame(frame); }
-  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
+  function loop(){
+    var t=target(); cur+=(t-cur)*0.09;
+    if(Math.abs(t-cur)<0.0005) cur=t;
+    paint(cur);
+    raf=(cur!==t)?requestAnimationFrame(loop):0;
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+  addEventListener('scroll',kick,{passive:true}); addEventListener('resize',kick);
+  cur=target(); paint(cur);
 })();
 </script>
 </body>
