@@ -418,3 +418,37 @@
     grid.querySelectorAll('li').forEach(function (li) { li.hidden = !!g && li.getAttribute('data-g') !== g; });
   });
 })();
+
+
+/* 기업 제휴 첫 화면: 스크롤을 부드럽게 따라 층마다 다른 속도로 움직임 */
+/* 시안: 스크롤을 부드럽게 따라가며(관성) 층마다 다른 속도로 움직여요 (data-depth). 동작 줄이기 설정이면 멈춰요. */
+(function(){
+  var root=document.querySelector('[data-pxh]'); if(!root) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var layers=[].slice.call(root.querySelectorAll('[data-depth]')), strip=root.querySelector('[data-strip]'), stage=root.querySelector('.pxh-stage');
+  var cur=0, raf=0, hint=root.querySelector('.pxh-hint');
+  function target(){ var r=root.getBoundingClientRect(), run=Math.max(1,root.offsetHeight-innerHeight); return Math.min(1,Math.max(0,-r.top/run)); }
+  function ease(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; }
+  function paint(p){
+    var H=innerHeight;
+    layers.forEach(function(el){
+      var d=parseFloat(el.dataset.depth)||0, z=parseFloat(el.dataset.zoom)||0, y=-p*H*d;
+      var t='translate3d(0,'+y.toFixed(2)+'px,0)'+(z?' scale('+(1+z*p).toFixed(4)+')':'');
+      (el.tagName==='PICTURE'?el.querySelector('img'):el).style.transform=t;
+      if(el.dataset.fade) el.style.opacity=(1-ease(Math.min(1,p*1.6))).toFixed(3);
+    });
+    var q=ease(Math.min(1,Math.max(0,(p-.3)/.45)));
+    stage.style.setProperty('--low',q.toFixed(3));
+    if(hint) hint.style.opacity=Math.max(0,1-p*4).toFixed(3);
+    if(strip){ strip.style.opacity=q.toFixed(3); strip.style.transform='translate3d(0,'+((1-q)*40).toFixed(2)+'px,0)'; }
+  }
+  function loop(){
+    var t=target(); cur+=(t-cur)*0.09;
+    if(Math.abs(t-cur)<0.0005) cur=t;
+    paint(cur);
+    raf=(cur!==t)?requestAnimationFrame(loop):0;
+  }
+  function kick(){ if(!raf) raf=requestAnimationFrame(loop); }
+  addEventListener('scroll',kick,{passive:true}); addEventListener('resize',kick);
+  cur=target(); paint(cur);
+})();

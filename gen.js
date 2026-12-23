@@ -218,7 +218,7 @@
       '<link rel="stylesheet" href="' + P + 'dent.css">\n' +
       '<link rel="stylesheet" href="' + P + 'brand.css">\n' +
       '<link rel="stylesheet" href="' + P + 'c.css?v=83">\n' +
-      '<link rel="stylesheet" href="' + P + 'b.css?v=11">\n' + typo(X, o.page || 'index') +
+      '<link rel="stylesheet" href="' + P + 'b.css?v=12">\n' + typo(X, o.page || 'index') +
       (o.ld ? '<script type="application/ld+json">' + ldJson(o.ld) + '</script>\n' : '');
   }
 
@@ -288,7 +288,7 @@
       '  <div class="mhd"><a class="wm" href="' + P + 'index.html">' + wm(X) + '</a><button class="x" type="button" data-close aria-label="메뉴 닫기">' + IC.x + '</button></div>\n' +
       '  <nav><details class="msub"><summary>매장 안내</summary>' + storeLinks(X, P) + '</details><a href="' + P + 'cases.html">수리 사례</a><a href="' + P + 'business.html">기업 제휴</a><a href="' + P + guideHref(X) + '">수리 가이드</a></nav>\n' +
       '</div>\n' +
-      '<script src="' + P + 'site.js?v=12"></script>\n';
+      '<script src="' + P + 'site.js?v=13"></script>\n';
   }
 
   var MBAR_SHEET = '<button type="button" data-open="sheet" data-mode="call">__TEL__전화 문의</button><button class="k" type="button" data-open="sheet" data-mode="photo">__CAM__문자 문의</button>';
@@ -707,11 +707,17 @@
     return DOC_TOP + head(X, { P: '', title: '법인·렌터카 차량 덴트·판금도색 제휴 | ' + n, desc: plain(B.pageDescription), canon: o + '/business', page: 'business' }) +
       '</head>\n<body>\n' + top(X, '', 'business') +
       '<main id="main" class="biz-page">\n\n' +
-      '<div class="sub biz"><picture class="biz-bg"><source media="(max-width:760px)" srcset="img/b2b-m.jpg"><img src="img/b2b.jpg" alt="여러 대의 수입차가 전시된 매장" width="1269" height="713" fetchpriority="high"></picture><div class="wrap">\n' +
+      '<div class="pxh" data-pxh data-intro="zoom">\n  <div class="pxh-stage">\n' +
+      '    <picture class="pxh-l pxh-photo" data-depth=".18" data-zoom=".12"><source media="(max-width:760px)" srcset="img/b2b-m.jpg"><img src="img/b2b.jpg" alt="여러 대의 수입차가 전시된 매장" width="1269" height="713" fetchpriority="high"></picture>\n' +
+      '    <div class="pxh-l pxh-sweep" aria-hidden="true"></div><div class="pxh-l pxh-shade" aria-hidden="true"></div><div class="pxh-l pxh-low" aria-hidden="true"></div><div class="pxh-l pxh-word" data-depth="-.10" aria-hidden="true">BUSINESS</div>\n  </div>\n' +
+      '  <div class="pxh-copy" data-depth="-.32" data-fade="1"><div class="wrap">\n' +
       '  <div class="eyebrow">기업 제휴</div><h1>' + lines(B.title) + '</h1>\n' +
       (B.pageLeadMobile ? '  <p class="lead-pc">' + lines(B.pageLead) + '</p>\n  <p class="lead-m">' + lines(B.pageLeadMobile) + '</p>\n' : '  <p>' + lines(B.pageLead) + '</p>\n') +
       '  <div class="cta"><button class="btn y" type="button" data-open="sheet" data-mode="call">' + IC.tel + esc(B.callBtn || '매장에 전화로 문의') + '</button><button class="btn ghost" type="button" data-open="sheet" data-mode="photo">' + IC.sms + esc(B.photoBtn || '문자 문의') + '</button></div>\n' +
-      '</div></div>\n\n' +
+      '  </div></div>\n' +
+      '  <div class="pxh-strip" data-strip>' + (B.points || []).slice(0, 3).map(function (v) { return '<div><b>' + esc(v.title) + '</b><span>' + esc(str(v.text).split("\n")[0]) + '</span></div>'; }).join('') + '</div>\n' +
+      '  <p class="pxh-hint" aria-hidden="true">아래로 내려 보세요</p>\n' +
+      '</div>\n\n' +
       '<section><div class="wrap">\n' +
       '  <h2 class="h2">업체별 맞춤 관리</h2>\n' +
       '  <div class="pts">' + (B.points || []).map(function (v, i) {
