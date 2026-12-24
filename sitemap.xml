@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- 구글 · 네이버에 홈페이지 페이지 목록과 마지막으로 고친 날짜를 알려 주는 파일이에요. scripts/build.js 가 페이지를 만들 때 자동으로 채워요(손으로 안 고쳐도 돼요). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dentmaster.site/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://dentmaster.site/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://dentmaster.site/stores/gangnam</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://dentmaster.site/stores/seocho</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://dentmaster.site/stores/dongtan</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://dentmaster.site/cases</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://dentmaster.site/stores/seocho</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/stores/dongtan</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/cases</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://dentmaster.site/business</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://dentmaster.site/guides/lease-return</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://dentmaster.site/guides/resale-prep</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://dentmaster.site/guides/repair-time</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://dentmaster.site/guides/new-car-check</loc><lastmod>2026-12-23</lastmod></url>
@@ -17,11 +18,11 @@
   <url><loc>https://dentmaster.site/guides/photo-guide</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://dentmaster.site/guides/parking-scratch</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://dentmaster.site/guides/tesla-cases</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://dentmaster.site/guides/insurance-repair</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://dentmaster.site/guides/dent-vs-paint</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://dentmaster.site/guides/depreciation</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://dentmaster.site/guides/door-ding</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://dentmaster.site/guides/tesla-bumper</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://dentmaster.site/guides/wheel-repair</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://dentmaster.site/guides</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://dentmaster.site/guides/insurance-repair</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/guides/dent-vs-paint</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/guides/depreciation</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/guides/door-ding</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/guides/tesla-bumper</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/guides/wheel-repair</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://dentmaster.site/guides</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
