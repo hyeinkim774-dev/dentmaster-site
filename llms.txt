@@ -9,6 +9,7 @@
 
 ## 수리 가이드
 - [수리 전에 알아두기 (전체 목록과 자주 묻는 질문)](https://dentmaster.site/guides)
+- [교체 말고 복원이 되는 경우](https://dentmaster.site/guides/restore-or-replace): 문콕 · 찌그러짐 · 긁힘이 덴트나 부분 판금도색으로 복원되는 경우와 교체를 검토하는 경우를 정리했어요.
 - [사고 수리, 맡기기 전 순서](https://dentmaster.site/guides/accident-order): 방배 · 반포에서 접촉사고가 났을 때 사진 촬영부터 보험 접수, 수리 방법 확인, 입고까지의 순서를 정리했어요.
 - [리스·렌터카 반납 전 점검](https://dentmaster.site/guides/lease-return): 리스나 렌터카를 반납하기 전에 외관 손상을 점검하는 방법과 미리 고치면 좋은 흠을 정리했어요.
 - [중고차 팔기 전 외관 수리](https://dentmaster.site/guides/resale-prep): 차를 팔기 전에 덴트나 판금도색을 해야 할지 판단하는 기준을 정리했어요.
