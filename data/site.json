@@ -89,7 +89,9 @@
    ],
    "articles": [
     "door-ding",
-    "depreciation"
+    "depreciation",
+    "lease-return",
+    "resale-prep"
    ],
    "seo": "강남 · 역삼 · 선릉 · 송파",
    "cases": [
@@ -150,7 +152,9 @@
    ],
    "articles": [
     "insurance-repair",
-    "dent-vs-paint"
+    "dent-vs-paint",
+    "accident-order",
+    "restore-or-replace"
    ],
    "seo": "서초 · 반포 · 방배",
    "cases": [
@@ -169,6 +173,7 @@
     1064,
     798
    ],
+   "pageTitle": "동탄 테슬라 수리·덴트·판금도색 | 덴트마스터 동탄점",
    "name": "동탄점",
    "near": "동탄구청 · 동탄여울공원 인근",
    "tagline": "테슬라 모델Y · 3 수리가 많아요",
@@ -214,7 +219,9 @@
    ],
    "articles": [
     "tesla-bumper",
-    "tesla-cases"
+    "tesla-cases",
+    "bumper-repair",
+    "parking-scratch"
    ],
    "seo": "동탄 · 기흥 · 용인",
    "cases": [
