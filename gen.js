@@ -150,6 +150,7 @@
   function sameAs(s) {
     var a = [];
     if (digits(s.place)) a.push('https://m.place.naver.com/place/' + digits(s.place) + '/home');
+    if (digits(s.gcid)) a.push('https://www.google.com/maps?cid=' + digits(s.gcid));  /* 구글 지도(비즈니스 프로필) CID */
     if (blogLink(s)) a.push(blogLink(s));
     if (insta(s)) a.push(insta(s));
     return a;
