@@ -6,6 +6,46 @@
  ],
  "items": [
   {
+   "id": "224535454520",
+   "store": "dongtan",
+   "date": "2026.12.29",
+   "brand": "테슬라",
+   "title": "동탄 트렁크 덴트, 신형모델Y 윗선 바로 아래 세로눌림에서 칠 상태부터 본 이유",
+   "short": "트렁크 덴트, 신형모델Y 윗선 바로 아래 세로눌림에서 칠 상태부터 본 이유",
+   "work": "덴트 복원",
+   "url": "https://blog.naver.com/dent_dt/224535454520",
+   "img": "img/auto/224535454520.jpg",
+   "pairTried": true
+  },
+  {
+   "id": "224534150407",
+   "store": "gangnam",
+   "date": "2026.12.29",
+   "brand": "렉서스",
+   "title": "강남 렉서스 RX450h 뒷문 찌그러짐 판금도색, 문짝을 교체해야 할까?",
+   "short": "렉서스 RX450h 뒷문 찌그러짐 판금도색, 문짝을 교체해야 할까?",
+   "work": "판금도색",
+   "url": "https://blog.naver.com/dentmaster7/224534150407",
+   "img": "img/auto/224534150407.jpg",
+   "pairTried": true,
+   "before": "img/auto/224534150407_b.jpg",
+   "after": "img/auto/224534150407_a.jpg"
+  },
+  {
+   "id": "224533807105",
+   "store": "seocho",
+   "date": "2026.12.29",
+   "brand": "포르쉐",
+   "title": "서초 포르쉐 카이엔 휠아치 몰딩 긁힘 도색, 떼지 않고 칠해도 될까?",
+   "short": "포르쉐 카이엔 휠아치 몰딩 긁힘 도색, 떼지 않고 칠해도 될까?",
+   "work": "판금도색",
+   "url": "https://blog.naver.com/dentseocho/224533807105",
+   "img": "img/auto/224533807105.jpg",
+   "pairTried": true,
+   "before": "img/auto/224533807105_b.jpg",
+   "after": "img/auto/224533807105_a.jpg"
+  },
+  {
    "id": "224526505274",
    "store": "dongtan",
    "date": "2026.12.28",
