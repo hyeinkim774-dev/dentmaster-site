@@ -6,6 +6,44 @@
  ],
  "items": [
   {
+   "id": "224536715450",
+   "store": "dongtan",
+   "date": "2026.12.31",
+   "brand": "폭스바겐",
+   "title": "동탄 뒷문 도색, 끝선 칠이떨어진 티구안 운전석 뒷문을부분 대신 한 판으로 칠한 판단",
+   "short": "뒷문 도색, 끝선 칠이떨어진 티구안 운전석 뒷문을부분 대신 한 판으로 칠한 판단",
+   "work": "판금도색",
+   "url": "https://blog.naver.com/dent_dt/224536715450",
+   "img": "img/auto/224536715450.jpg",
+   "pairTried": true
+  },
+  {
+   "id": "224534222560",
+   "store": "gangnam",
+   "date": "2026.12.31",
+   "brand": "벤츠",
+   "title": "강남 벤츠 E250 문콕 덴트, 현금 합의 전 수리비부터 확인하세요 | 개포동",
+   "short": "벤츠 E250 문콕 덴트, 현금 합의 전 수리비부터 확인하세요",
+   "work": "덴트 복원",
+   "url": "https://blog.naver.com/dentmaster7/224534222560",
+   "img": "img/auto/224534222560.jpg",
+   "pairTried": true
+  },
+  {
+   "id": "224534212842",
+   "store": "seocho",
+   "date": "2026.12.31",
+   "brand": "벤츠",
+   "title": "서초 벤츠 GLE 쿠페 트렁크·휀더 찌그러짐, 두 곳 다 칠해야 할까?",
+   "short": "벤츠 GLE 쿠페 트렁크·휀더 찌그러짐, 두 곳 다 칠해야 할까?",
+   "work": "판금도색",
+   "url": "https://blog.naver.com/dentseocho/224534212842",
+   "img": "img/auto/224534212842.jpg",
+   "pairTried": true,
+   "before": "img/auto/224534212842_b.jpg",
+   "after": "img/auto/224534212842_a.jpg"
+  },
+  {
    "id": "224534160880",
    "store": "seocho",
    "date": "2026.12.30",
